@@ -22,6 +22,7 @@ REC_RUN = ROOT / "runs/gatsby_pipe_policy_next5_603_prev5next5"
 REC_RUN_POLICY = ROOT / "runs/gatsby_pipe_policy_next5_603_policysys"
 POLICY = ROOT / "data/book/gatsby/profile/gatsby_policy_for_engine_v0.md"
 FIRST, N_JUDGE = "S002016", 20      # 예시: 7장 주유소 장면(톰·윌슨 대화)부터 20문장 안팎(문단 끝까지). 짚인 문장이 고루 섞인 구간
+ORIG_ITEMS = ("pipe_policy_next5__target603_prev5next5.jsonl", "pipe_policy_next5__target603_prev5next5_policysys.jsonl")
 HEADER = ["번호", "장", "문단", "원문", "번역", "제외"]
 CONF_ROWS = [("자료명", "문서나 책 이름"), ("저자·기관", "없으면 비워 둠"), ("장르", "예: 출판 콘텐츠, 계약서, 안내문, 교재"),
              ("출처", "없으면 비워 둠"), ("독자", "비우면: 한국어 일반 독자"), ("목적", "비우면: 문서의 내용과 기능을 원문대로 이해"),
@@ -110,6 +111,14 @@ NOTEBOOK = [
     ("code", "import glob, os\nfrom IPython.display import HTML\nlatest = max(glob.glob('결과/*_poc.html'), key=os.path.getmtime)\nprint(latest)\nHTML(open(latest, encoding='utf-8').read())"),
     ("code", "from google.colab import files\nfiles.download(latest)\nfiles.download(latest.replace('_poc.html', '_poc_review.xlsx'))"),
     ("markdown", "다른 파일을 검증하려면 3번 칸부터 다시 실행합니다. 같은 파일을 다시 올리면 이미 판정한 문장은 다시 부르지 않습니다."),
+    ("markdown", "## 5. (선택) 11/28 개츠비 시험을 같은 명령으로 다시 돌리기\n민서가 돌린 명령과 문항 파일 그대로입니다. 1·2번 칸을 먼저 실행해 두어야 합니다.\n\n"
+                 "아래 첫 칸은 2문장만 돌립니다(약 0.1달러). 603문장 전체는 그 아래 칸이고 약 7달러, 15분쯤 걸립니다."),
+    ("code", "!python -m bridgecore.cli run --items-file data/book/gatsby/eval/pipe_policy_next5__target603_prev5next5.jsonl --items GF1346,GF1366 --model claude-sonnet-5-5 --version v1_1 --live --name gatsby_2\n"
+             "!python -m bridgecore.cli poc runs/gatsby_2 --title '개츠비 2문장'\n"
+             "from IPython.display import HTML\nHTML(open('reports/gatsby_2_poc.html', encoding='utf-8').read())"),
+    ("code", "# 603문장 전체 (약 7달러). 돌리려면 아래 두 줄 맨 앞의 # 를 지우고 실행합니다.\n"
+             "#!python -m bridgecore.cli run --items-file data/book/gatsby/eval/pipe_policy_next5__target603_prev5next5.jsonl --model claude-sonnet-5-5 --version v1_1 --live --workers 4 --name gatsby_603\n"
+             "#!python -m bridgecore.cli poc runs/gatsby_603 --title '개츠비 603문장'"),
 ]
 
 
@@ -131,6 +140,9 @@ def main(argv=None):
     shutil.copy(KIT / "verify.py", kit / "verify.py")
     shutil.copy(KIT / "사용법.md", kit / "사용법.md")
     shutil.copy(POLICY, kit / "방침_예시_개츠비.md")
+    (kit / "data/book/gatsby/eval").mkdir(parents=True)
+    for f in ORIG_ITEMS:                                   # 11/28 시험에 쓴 문항 파일 — 같은 명령으로 그대로 다시 돌릴 수 있게
+        shutil.copy(EV / f, kit / "data/book/gatsby/eval" / f)
     gconf = {"자료명": "The Great Gatsby", "저자·기관": "F. Scott Fitzgerald", "장르": "출판 콘텐츠",
              "출처": "Project Gutenberg #64317 (1925, 퍼블릭 도메인)", "목적": "책의 내용과 서술의 기능을 이해", "매체": "출판물 본문"}
     ex, judged = example_rows()
@@ -157,6 +169,18 @@ def main(argv=None):
             sys.exit("요청이 다릅니다. 묶음을 만들지 않습니다.")
         shutil.rmtree(kit / "runs" / "chk")
         (kit / "runs" / "chk__items.jsonl").unlink()
+
+    for f, rec in zip(ORIG_ITEMS, (REC_RUN, REC_RUN_POLICY)):
+        subprocess.run([sys.executable, "-m", "bridgecore.cli", "run", "--items-file", f"data/book/gatsby/eval/{f}",
+                        "--model", "claude-sonnet-5-5", "--version", "v1_1", "--name", "chk"], cwd=kit, check=True,
+                       stdout=subprocess.DEVNULL)
+        mine = {r["item_id"]: r["request"] for r in rows(kit / "runs/chk/requests.jsonl")}
+        ref = {r["item_id"]: r["request"] for r in rows(rec / "requests.jsonl")}
+        same = sum(mine.get(i) == ref[i] for i in ref)
+        print(f"원래 명령 대조({f}): {len(ref)}문장 중 {same}문장이 시험 때 요청과 같음")
+        if same != len(ref) or len(mine) != len(ref):
+            sys.exit("요청이 다릅니다. 묶음을 만들지 않습니다.")
+        shutil.rmtree(kit / "runs/chk")
 
     # 예시 결과: 같은 요청으로 돌렸던 기록에서 만든다 (API 호출 없음)
     sys.path.insert(0, str(kit))
