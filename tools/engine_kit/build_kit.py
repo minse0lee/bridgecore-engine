@@ -111,7 +111,7 @@ NOTEBOOK = [
     ("code", "import glob, os\nfrom IPython.display import HTML\nlatest = max(glob.glob('결과/*_poc.html'), key=os.path.getmtime)\nprint(latest)\nHTML(open(latest, encoding='utf-8').read())"),
     ("code", "from google.colab import files\nfiles.download(latest)\nfiles.download(latest.replace('_poc.html', '_poc_review.xlsx'))"),
     ("markdown", "다른 파일을 검증하려면 3번 칸부터 다시 실행합니다. 같은 파일을 다시 올리면 이미 판정한 문장은 다시 부르지 않습니다."),
-    ("markdown", "## 5. (선택) 11/28 개츠비 시험을 같은 명령으로 다시 돌리기\n민서가 돌린 명령과 문항 파일 그대로입니다. 1·2번 칸을 먼저 실행해 두어야 합니다.\n\n"
+    ("markdown", "## 5. (선택) 11/28 개츠비 시험을 같은 명령으로 다시 돌리기\n민서가 돌린 명령과 문항 파일 그대로입니다. 문항 파일이 zip 안에 들어 있어서 엑셀을 올릴 필요가 없습니다. 1번(zip 올리기)과 2번(API 키) 칸만 먼저 실행해 두면 됩니다.\n\n"
                  "아래 첫 칸은 2문장만 돌립니다(약 0.1달러). 603문장 전체는 그 아래 칸이고 약 7달러, 15분쯤 걸립니다."),
     ("code", "!python -m bridgecore.cli run --items-file data/book/gatsby/eval/pipe_policy_next5__target603_prev5next5.jsonl --items GF1346,GF1366 --model claude-sonnet-5-5 --version v1_1 --live --name gatsby_2\n"
              "!python -m bridgecore.cli poc runs/gatsby_2 --title '개츠비 2문장'\n"
