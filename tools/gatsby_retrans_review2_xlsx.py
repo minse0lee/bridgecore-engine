@@ -4,7 +4,7 @@
 
 1차(tools/gatsby_retrans_review_xlsx.py)와 다른 점
 - 대상: "Claude '나아짐'만 교체" 규칙이 처음 보는 문장에서도 맞는지 보려는 것이라 '나아짐' 문장만 뽑는다(평가자는 이를 모른다).
-- 문맥: 1차 평가자가 맥락이 부족하다고 해서 앞 5문장·뒤 3문장의 원문을 넣는다(같은 장 안에서). 번역은 넣지 않는다 — 넣으면 한쪽 번역에 유리해질 수 있다.
+- 문맥: 1차 평가자가 맥락이 부족하다고 해서 앞 5문장·뒤 5문장의 원문을 넣는다(같은 장 안에서). 번역은 넣지 않는다 — 넣으면 한쪽 번역에 유리해질 수 있다.
 - 정답 키는 폼과 다른 파일로 만든다(폼에는 전후를 알 수 있는 내용을 넣지 않는다). 걸린 시간을 적는 칸을 둔다.
 """
 import csv
@@ -19,7 +19,7 @@ from openpyxl.worksheet.datavalidation import DataValidation
 D = 'data/book/gatsby/'
 SEED1, N1 = 20261128, 50          # 1차 표본을 똑같이 다시 뽑아 제외한다
 SEED2, N2 = 20261202, 30
-N_PREV, N_NEXT = 5, 3
+N_PREV, N_NEXT = 5, 5          # 엔진에 준 문맥(앞 5·뒤 5문장)과 같은 범위
 FONT, BOLD = Font(name='Arial', size=10), Font(name='Arial', size=10, bold=True)
 HEAD = PatternFill('solid', start_color='D9E1F2'); FILL = PatternFill('solid', start_color='FFFF00')
 WRAP = Alignment(wrap_text=True, vertical='top')
