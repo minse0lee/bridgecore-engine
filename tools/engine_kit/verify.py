@@ -257,6 +257,12 @@ def main(argv=None):
           f"(치명 {sev.get('critical', 0)} · 중대 {sev.get('major', 0)} · 경미 {sev.get('minor', 0)}) · 문제없음 {s['n_clean']}"
           + (f" · 실제 비용 {s['cost_usd']:.2f}달러" if s.get("cost_usd") is not None else ""))
     print(f"■ 결과: {res / (name + '_poc.html')}  (브라우저로 열기)\n         {res / (name + '_poc_review.xlsx')}  (검토용 표)")
+    from bridgecore.span_check import span_problems
+    by_id = {it["item_id"]: it for it in items}
+    odd = [(i, w) for i, r in latest_records(out).items() if i in by_id for w in span_problems(r.get("output"), by_id[i])]
+    if odd:
+        print(f"■ 엔진이 인용한 구간이 원문·번역문에 그대로 없는 지적 {len(odd)}건 (그 지적은 직접 확인하세요): "
+              + ", ".join(sorted({i for i, _ in odd})[:10]))
     if s["n_ok"] < s["n"]:
         print("판정하지 못한 문장이 있습니다. 같은 명령을 다시 실행하면 그 문장만 다시 부릅니다.")
     return 0
