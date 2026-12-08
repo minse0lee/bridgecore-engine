@@ -175,8 +175,13 @@ def test_merge_drafts_majority_split_single():
     assert PL._norm("Mr. McKee") == PL._norm("McKee") == "mckee"                          # 경칭만 다른 것은 같은 항목
     owl = [r for r in rep["items"]["names"] if "Owl" in r["item"]][0]
     assert owl["status"] == "split" and owl["listed"] == 2                                # 'the'를 떼고 같은 항목으로 센다
-    items = [x["item"] for x in out["decide"]]
+    items = [x["item"] for x in out["review"]]                                            # 사람이 볼 것: 갈린 말투와 말버릇
     assert any("닉" in i and "데이지" in i for i in items) and any("old sport" in i for i in items) and not any("톰" in i for i in items)
+    assert not any("이름" in i for i in items) and out["decide"] == []
+    assert [x["options"] for x in out["review"] if "old sport" in x["item"]] == ["이보게 / 친구 / 형씨"]
+    assert sorted(x["item"] for x in out["auto_voted"]) == ["이름 표기: Michaelis", "이름 표기: the Owl Eyes"]   # 표기는 다수결로 자동
+    md = PL.render_decide(out)
+    assert md.index("사람이 볼 항목") < md.index("말투: 닉") < md.index("초안이 스스로 올린") < md.index("이름 표기: Michaelis")
 
 
 def test_prepare_runs_three_calls_then_merges(tmp_path):
@@ -190,3 +195,15 @@ def test_prepare_runs_three_calls_then_merges(tmp_path):
     assert v["n_runs"] == 3 and v["counts"]["speech"] == {"unanimous": 1}
     assert "닉 → 톰: 반말" in (W / "policy_translate.txt").read_text(encoding="utf-8")
     assert all((W / f"out/0_prepare_run{i}.json").exists() for i in (1, 2, 3))
+
+
+def test_hold_for_review_stops_before_translation_once(tmp_path):
+    W = _work(tmp_path)
+    for f in ("policy_translate.txt", "policy_engine.md"):
+        (W / f).unlink()
+    api = PL.FakeAPI()
+    assert PL.run(W, ["I"], limit=3, mt_kind="fake", client=api, hold_for_review=True) == {}
+    assert not (W / "out/1_translation.jsonl").exists()                                   # 말버릇(old sport)이 있어 번역 전에 멈춤
+    assert "말버릇: 개츠비의 old sport" in (W / "decide.md").read_text(encoding="utf-8")
+    PL.run(W, ["I"], limit=3, mt_kind="fake", client=api, hold_for_review=True, stop_after="translate")
+    assert (W / "out/1_translation.jsonl").exists()                                       # 방침이 생긴 뒤에는 멈추지 않고 진행

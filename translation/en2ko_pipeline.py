@@ -317,12 +317,24 @@ def render_policy(d: dict) -> str:
 
 
 def render_decide(d: dict) -> str:
-    rows = []
-    for x in d.get("decide", []):
-        ev = ", ".join(x.get("evidence_ids") or [])
-        rows.append(f"- **{x['item']}**\n  - 선택지: {x['options']}\n  - 초안에서 고른 쪽: {x['draft_choice']}\n  - 이유: {x['why']}"
-                    + (f"\n  - 근거 문장: {ev}" if ev else ""))
-    return "\n".join(rows) or "(초안에서 사람이 정할 항목을 찾지 못했습니다)"
+    def block(xs):
+        rows = []
+        for x in xs:
+            ev = ", ".join(x.get("evidence_ids") or [])
+            rows.append(f"- **{x['item']}**" + (f"\n  - 선택지: {x['options']}" if x.get("options") else "")
+                        + f"\n  - 초안에서 고른 쪽: {x['draft_choice']}\n  - 이유: {x['why']}" + (f"\n  - 근거 문장: {ev}" if ev else ""))
+        return "\n".join(rows)
+    review = d.get("review")
+    if review is None:
+        review = catch_review(d.get("catchphrases", []))
+    out = ["## 1. 사람이 볼 항목 (초안끼리 갈린 말투, 말버릇)",
+           block(review) or "(없습니다)",
+           "\n## 2. 초안이 스스로 올린 항목 (참고)",
+           block(d.get("decide", [])) or "(없습니다)"]
+    if d.get("auto_voted"):
+        out += ["\n## 3. 표기가 갈려 다수결로 정한 것 (참고, 보지 않아도 됩니다)", block(d["auto_voted"])]
+    out.append("\n고칠 것이 있으면 policy_translate.txt와 policy_engine.md를 직접 고친 뒤 같은 명령으로 다시 실행합니다.")
+    return "\n".join(out)
 
 
 def _norm(t: str) -> str:
@@ -336,11 +348,24 @@ VOTED = {"names": (lambda x: _norm(x["src"]), "ko"), "era_words": (lambda x: _no
 STATUS_KO = {"unanimous": "모두 일치", "majority": "다수결", "split": "갈림(과반 없음)", "single": "한 번만 나옴"}
 
 
+def catch_review(catch: list, votes: dict | None = None) -> list:
+    out = []
+    for x in catch:
+        v = (votes or {}).get(x["src"])
+        out.append({"item": f"말버릇: {x['who']}의 {x['src']}", "options": " / ".join(v) if v and len(v) > 1 else "",
+                    "draft_choice": x["ko"], "evidence_ids": [],
+                    "why": "작품 전체에 되풀이되는 말이라 초안이 일치해도 사람이 확인합니다."
+                           + (" 초안별: " + ", ".join(f"{a} {b}표" for a, b in v.items()) + "." if v else "")})
+    return out
+
+
 def merge_drafts(drafts: list) -> tuple:
     """초안 여러 개 → 다수결로 합친 초안 하나와 개표 기록.
     표를 셀 수 있는 것(이름·시대 어휘·말버릇의 번역어, 인물 쌍의 말투)만 센다. 글로 된 항목(책 소개, 서술, 호칭, 관계어,
     인물 관계, 사람이 정할 항목)은 셀 수 없어서 다수결 결과와 가장 많이 일치한 초안(기준 초안)의 것을 쓴다.
-    한 초안에만 나온 항목: 이름·시대 어휘·말투는 넣고, 말버릇은 뺀다(잘못 잡은 말버릇은 번역을 고정시켜 해롭다)."""
+    한 초안에만 나온 항목: 이름·시대 어휘·말투는 넣고, 말버릇은 뺀다(잘못 잡은 말버릇은 번역을 고정시켜 해롭다).
+    사람이 볼 것(review): 초안끼리 갈린 말투, 그리고 말버릇 전부(일치해도 — 작품 전체에 되풀이되는 말이라서).
+    이름·시대 어휘는 갈려도 다수결로 정하고 참고로만 남긴다(auto_voted). 어느 쪽이든 책 전체에서 하나로 통일되면 된다."""
     from collections import Counter
     N = len(drafts)
     # 말하는 사람과 듣는 사람의 영어 이름이 같게 적힌 항목(모델의 실수)은 다른 항목에서 본 한국어→영어 이름 짝으로 바로잡는다
@@ -387,6 +412,7 @@ def merge_drafts(drafts: list) -> tuple:
     base = max(range(N), key=lambda i: (agree[i], -i))
     out = {k: drafts[base].get(k) for k in ("book_intro", "narration", "address", "relations", "people")}
     out["decide"] = list(drafts[base].get("decide", []))
+    out["review"], out["auto_voted"] = [], []          # 사람이 볼 것(갈린 말투) / 표기가 갈려 다수결로 정한 것(참고)
     report = {"n_runs": N, "base_run": base + 1, "agree_with_majority": {str(i + 1): agree[i] for i in range(N)}, "counts": {}, "items": {}}
     label = {"names": "이름 표기", "era_words": "시대 어휘", "catchphrases": "말버릇", "speech": "말투"}
     for kind, (keyf, vf) in VOTED.items():
@@ -404,13 +430,16 @@ def merge_drafts(drafts: list) -> tuple:
                 chosen.append(dict(src, **{vf: val}))
             shown = f"{src['speaker']} → {src['to']}" if kind == "speech" else src["src"]
             rep_rows.append({"item": shown, "chosen": val if keep else None, "votes": r["votes"], "listed": r["listed"], "status": r["status"]})
-            if r["status"] in ("majority", "split") and len(r["votes"]) > 1:
-                out["decide"].append({"item": f"{label[kind]}: {shown}", "options": " / ".join(r["votes"]),
+            if r["status"] in ("majority", "split") and len(r["votes"]) > 1 and kind != "catchphrases":   # 말버릇은 아래에서 전부 올린다
+                out["review" if kind == "speech" else "auto_voted"].append(
+                                     {"item": f"{label[kind]}: {shown}", "options": " / ".join(r["votes"]),
                                       "draft_choice": val, "evidence_ids": [],
                                       "why": f"자동 초안 {N}개가 서로 달랐습니다(" + ", ".join(f"{v} {n}표" for v, n in r["votes"].items())
                                              + (f", {N - r['listed']}개는 이 항목을 적지 않음" if r["listed"] < N else "") + "). "
                                              + ("다수결로 정했습니다." if r["status"] == "majority" else "과반이 없어 기준 초안의 것을 썼습니다.")})
         out[kind] = chosen
+        if kind == "catchphrases":
+            out["review"] += catch_review(chosen, {r["item"]: r["votes"] for r in rep_rows})
         report["items"][kind] = rep_rows
         report["counts"][kind] = dict(Counter(r["status"] for r in rep_rows))
     return out, report
@@ -489,8 +518,10 @@ def stage_prepare(W: Path, rows, book: dict, client, yes: bool, force: bool = Fa
     put("decide.md", render_decide(draft))
     put("triage/book_intro.txt", f"{draft.get('book_intro', '').strip()} 이 글을 한국어 출판용으로 번역한 문장들입니다.\n{TRIAGE_TASK}")
     put("triage/people.txt", "\n".join(f"- {x['name']}: {x['desc']}" for x in draft.get("people", [])))
-    say(f"  초안: 이름 {len(draft.get('names', []))} · 말투 {len(draft.get('speech', []))}쌍 · 사람이 정할 항목 {len(draft.get('decide', []))}"
-        f" · 새로 쓴 파일 {made or '없음'}")
+    if draft.get("review") is None:
+        draft["review"] = catch_review(draft.get("catchphrases", []))
+    say(f"  초안: 이름 {len(draft.get('names', []))} · 말투 {len(draft.get('speech', []))}쌍 · 사람이 볼 항목 {len(draft['review'])}"
+        f" · 초안이 올린 항목 {len(draft.get('decide', []))} · 새로 쓴 파일 {made or '없음'}")
     return draft
 
 
@@ -908,7 +939,7 @@ def init_gatsby(W: Path):
 
 def run(W: Path, chapters=None, limit=0, mt_kind="gemma", api_kind="live", bs=4, workers=4, yes=False,
         use_triage=True, spec="v0", stop_after=None, replay=None, client=None, edit=False, redo_prepare=False,
-        prepare_runs=1) -> dict:
+        prepare_runs=1, hold_for_review=False) -> dict:
     W = Path(W)
     rows = G.read_jsonl(W / "sentences.jsonl")
     allb, idx = gt.blocks(rows, set(chapters) if chapters else None)
@@ -935,7 +966,13 @@ def run(W: Path, chapters=None, limit=0, mt_kind="gemma", api_kind="live", bs=4,
             return True
         return False
 
-    stage_prepare(W, rows, book, client, yes, redo_prepare, prepare_runs)
+    made = stage_prepare(W, rows, book, client, yes, redo_prepare, prepare_runs)
+    if hold_for_review and made and made.get("review"):
+        say(f"사람이 볼 항목 {len(made['review'])}개가 있어 번역 전에 멈춥니다(--hold-for-review). {W}/decide.md 의 1번을 보고")
+        say("  고칠 것은 policy_translate.txt·policy_engine.md에서 고친 뒤 같은 명령으로 다시 실행하세요. 그대로 두고 다시 실행하면 초안대로 진행합니다.")
+        for x in made["review"]:
+            say(f"   - {x['item']}: 초안 {x['draft_choice']}" + (f" (선택지 {x['options']})" if x.get("options") else ""))
+        return {}
     if stop("prepare"):
         return {}
     pol_t, pol_e = read_opt(W / "policy_translate.txt"), read_opt(W / "policy_engine.md")
@@ -981,6 +1018,7 @@ def main(argv=None):
     ap.add_argument("--edit", action="store_true", help="한국어 편집 단계를 실행(기본은 끔)")
     ap.add_argument("--redo-prepare", action="store_true", help="준비 단계를 다시 하고 방침 파일을 새 초안으로 덮어씀")
     ap.add_argument("--prepare-runs", type=int, default=1, help="준비 단계에서 초안을 이 수만큼 만들어 다수결로 합침(기본 1)")
+    ap.add_argument("--hold-for-review", action="store_true", help="준비 단계가 새 초안을 만들었고 사람이 볼 항목이 있으면 번역 전에 멈춤")
     ap.add_argument("--stop-after", choices=STAGES[:-1], help="이 단계까지만 실행")
     ap.add_argument("--bs", type=int, default=4); ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--yes", action="store_true", help="비용 확인 질문 없이 진행")
@@ -991,7 +1029,8 @@ def main(argv=None):
     if not (W / "sentences.jsonl").exists():
         sys.exit(f"{W}/sentences.jsonl 이 없습니다. 개츠비라면 --init-gatsby 로 먼저 채우세요.")
     run(W, a.chapters.split(",") if a.chapters else None, a.limit, a.mt, a.api, a.bs, a.workers, a.yes,
-        not a.no_triage, a.spec, a.stop_after, edit=a.edit, redo_prepare=a.redo_prepare, prepare_runs=a.prepare_runs)
+        not a.no_triage, a.spec, a.stop_after, edit=a.edit, redo_prepare=a.redo_prepare, prepare_runs=a.prepare_runs,
+        hold_for_review=a.hold_for_review)
 
 
 if __name__ == "__main__":
