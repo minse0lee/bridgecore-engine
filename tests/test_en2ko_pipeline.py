@@ -95,3 +95,53 @@ def test_stages_reproduce_recorded_gatsby_results():
                 if 0 <= k < len(table) and k != pos[i] and table[k]["chapter"] == table[pos[i]]["chapter"]]
     mine = {i: PL.triage.render_item(want[i], near(i, -5, 0), near(i, 1, 6)) for i in want if i in pos and i in sent}
     assert len(mine) >= 60 and all(mine[i] == sent[i] for i in mine)
+
+
+def test_prepare_drafts_policy_only_when_missing(tmp_path):
+    W = _work(tmp_path)
+    for f in ("policy_translate.txt", "policy_engine.md", "triage/book_intro.txt", "triage/people.txt"):
+        (W / f).unlink()
+    (W / "decide.md").write_text("사람이 이미 정한 내용\n", encoding="utf-8")
+    api = PL.FakeAPI()
+    PL.run(W, ["I"], limit=5, mt_kind="fake", client=api, stop_after="prepare")
+    assert [c for c in api.calls if c[0] == "prepare"] == [("prepare", "")]
+    pol = (W / "policy_translate.txt").read_text(encoding="utf-8")
+    assert "고유명사 표기: Gatsby 개츠비." in pol and "닉 → 톰: 반말" in pol and 'old sport는 언제나 "친구"로' in pol
+    assert (W / "terms.tsv").read_text(encoding="utf-8").splitlines()[1:] == ["Gatsby\t개츠비", "old sport\t친구"]
+    assert (W / "decide.md").read_text(encoding="utf-8") == "사람이 이미 정한 내용\n"          # 있던 파일은 그대로
+    assert "닉: 이야기를 들려주는 사람" in (W / "triage/people.txt").read_text(encoding="utf-8")
+    PL.run(W, ["I"], limit=5, mt_kind="fake", client=api, stop_after="prepare")                # 방침이 있으면 다시 부르지 않는다
+    assert len([c for c in api.calls if c[0] == "prepare"]) == 1
+
+
+def test_generic_system_for_other_books_and_gatsby_unchanged():
+    other = {"conf": {"자료명": "Some Book", "저자·기관": "A. Writer"}}
+    t = PL.translate_system("9. 서술: '-다'체", other)
+    assert "A. Writer의 『Some Book』" in t and "Gatsby" not in t and t.endswith(PL.gt.FORMAT) and "9. 서술" in t
+    assert PL.translate_system("", {"base_prompt": "gatsby"}) == PL.gt.SYSTEM + PL.gt.FORMAT
+
+
+def test_edit_stage_changes_some_and_reverts_when_worse(tmp_path):
+    W = _work(tmp_path)
+    s = PL.run(W, ["I"], limit=60, mt_kind="fake", client=PL.FakeAPI(), edit=True)
+    fin = PL.jl(W / "out/6_final.jsonl")
+    kept = [r for r in fin if r["edit"] == "채택"]
+    rev = [r for r in fin if r["edit"] == "되돌림"]
+    same = [r for r in fin if r["edit"] == ""]
+    assert kept and rev and same and s["edit"] == {"채택": len(kept), "되돌림": len(rev)}
+    assert all(r["mt"].startswith("편집:") for r in kept) and not any(r["mt"].startswith("편집:") for r in rev + same)
+    assert all(int(r["id"][-1]) % 2 == 0 for r in same)                 # 가짜 편집은 짝수 번호를 그대로 둔다
+    # 가짜 엔진은 always가 든 편집문을 새로 짚는다. 채택된 재번역을 다듬은 문장도 다시 짚여, 재번역 상태로 되돌아간다.
+    assert all("always" in r["en"] or r["status"] == "채택" for r in rev)
+    assert all(r["mt"].startswith("재번역:") for r in rev if r["status"] == "채택") and all("재검증에서 짚임" in r["edit_why"] for r in rev)
+    text = (W / "out/7_정해야_할_것.md").read_text(encoding="utf-8")
+    assert "다듬었지만 되돌린 문장" in text and all(r["id"] in text for r in rev)
+
+
+def test_edit_input_has_no_source_text():
+    rows = PL.G.read_jsonl(D / "sentences.jsonl")
+    allb, idx = PL.gt.blocks(rows, {"I"})
+    k = idx[3]
+    cur = {s["id"]: "번역 " + s["id"] for b in allb for s in b["sents"] if s["translate"]}
+    sents, text = PL.edit_user_text(allb, k, cur, 5)
+    assert sents and all(s["en"] not in text for s in sents) and all(s["id"] + "\t번역 " + s["id"] in text for s in sents)

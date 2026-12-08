@@ -15,17 +15,21 @@
     out/                   단계별 결과. 중간에 끊겨도 같은 명령으로 이어서 한다.
 
 단계와 결과 파일
+    0 준비        Claude가 원문을 읽고 방침 초안과 사람이 정할 항목을 만듦  out/0_prepare.json (+ 작업 폴더에 없는 파일만 채움)
     1 번역        Gemma, 문단 단위, 앞 5문단·뒤 5문단 문맥, 방침        out/1_translation.jsonl
     2 검증        6축 엔진(v1.1), 앞뒤 5문장, 방침                     out/2_verify/  out/2_flags.jsonl
     3 선별        짚인 문장을 다시 번역시킬지 정함(재번역은 보지 않음)   out/3_triage/  out/3_selected.jsonl
     4 재번역      고른 문장만. 지적한 부분만 고치고 따옴표를 지키게 함   out/4_retrans.jsonl
-    6 최종 확인   코드 점검(따옴표·용어) + 엔진 재검증 → 채택/되돌림     out/6_recheck/ out/6_final.jsonl
+    5 한국어 편집 원문 없이 한국어만 다듬음(--edit 를 줄 때만)          out/5_edit.jsonl
+    6 최종 확인   코드 점검(따옴표·용어) + 엔진 재검증 → 채택/되돌림     out/6_recheck/ out/6b_recheck_edit/ out/6_final.jsonl
     7 산출        번역본, 검증 보고서, 정해야 할 것, 요약              out/7_*
-  (0 준비는 작업 폴더의 방침 파일을 읽는 것으로 대신한다. 5 한국어 편집은 아직 없다.)
+  0 준비는 작업 폴더에 policy_translate.txt 가 없을 때만 실행한다. 사람이 고친 파일은 덮어쓰지 않는다.
+  5 한국어 편집은 효과를 사람 확인으로 보기 전이라 기본으로는 꺼 둔다.
 
 지금 한계
-- 번역 지침의 책 소개 문장(gemma_translate.SYSTEM)은 개츠비로 고정돼 있다. 다른 책은 그 부분을 바꿔야 한다.
-- 재번역 지침에 더한 따옴표 문장과 최종 확인의 채택 규칙은 GPU에서 돌려 본 적이 없다(연결만 확인).
+- 개츠비는 11/28에 시험한 번역 지침(gemma_translate.SYSTEM + 방침)을 그대로 쓴다. 다른 책은 일반 지침(GENERIC_SYSTEM)에
+  준비 단계가 만든 방침을 붙여 쓰는데, 이 조합으로 번역해 본 적은 없다.
+- 재번역 지침에 더한 따옴표 문장, 한국어 편집 지침, 최종 확인의 채택 규칙은 GPU에서 돌려 본 적이 없다(연결만 확인).
 """
 from __future__ import annotations
 
@@ -55,7 +59,82 @@ MODEL = "claude-sonnet-5-5"
 RANK = {None: 0, "minor": 1, "major": 2, "critical": 3}
 QUOTES = "\"“”„‟«»「」『』"
 KEEP_QUOTES = ("- 원문에 따옴표가 있으면 번역에도 따옴표를 둡니다. 현재 번역에 있는 따옴표를 없애지 않습니다.\n")
-STAGES = ["translate", "verify", "triage", "retranslate", "final", "output"]
+STAGES = ["prepare", "translate", "verify", "triage", "retranslate", "final", "output"]
+
+GENERIC_SYSTEM = """당신은 문학·출판 전문 번역가입니다. {author}{title}을(를) 한국어 독자를 위한 출판용 번역으로 옮깁니다.
+
+원칙
+1. 의미 보존: 원문의 내용·뉘앙스·인물의 의도를 빠짐없이 옮기고, 원문에 없는 내용을 덧붙이지 않습니다.
+2. 문체: 자연스러운 한국어 문장으로 씁니다. 영어 어순·구문을 그대로 따르는 직역투(예: "~하는 것은 ~이다", 과도한 대명사 "그것", 무생물 주어)를 피합니다.
+3. 서술: 서술 문장의 문체는 아래 방침을 따르고, 방침에 없으면 '-다'체로 씁니다.
+4. 대사: 인물의 관계·성격·상황에 맞는 구어체로 씁니다(친한 사이는 반말, 처음 만난 사이·격식 있는 자리는 존댓말 등). 대사에서 "~는가?", "~하라" 같은 문어체를 쓰지 않습니다.
+5. 시대 어휘: 작품이 쓰인 시대와 장소의 뜻으로 옮깁니다.
+6. 호칭: Miss ○○은 "○○ 양"으로, Mr. ○○은 "○○ 씨"로 옮깁니다. 직업 호칭(선생님 등)으로 바꾸지 않습니다. 아래 방침에 다른 규칙이 있으면 그것을 따릅니다.
+7. 고유명사 표기: 아래 방침에 정한 표기를 따릅니다. 방침에 없는 이름은 외래어 표기법에 맞게 적고 작품 안에서 한 가지로 통일합니다.
+8. 정렬: 입력의 각 문장(id)마다 번역을 정확히 하나씩 돌려줍니다. 문장을 합치거나 나누거나 순서를 바꾸지 않습니다. 한국어 어순에 맞게 한 문장 안에서 재배열하는 것은 괜찮습니다. 따옴표("…")와 대사 구분은 원문을 따릅니다.
+"""
+
+EDIT_SYSTEM = """당신은 한국어 문학 편집자입니다. 영어로 쓰인 글을 한국어로 옮긴 번역문을, 원문 없이 한국어만 보고 다듬습니다.
+
+원칙
+1. 뜻을 바꾸지 않습니다. 내용을 더하거나 빼지 않고, 사실·수량·인물·일의 순서를 그대로 둡니다. 뜻이 분명하지 않은 곳은 고치지 않습니다.
+2. 고칠 것: 영어 어순을 그대로 따른 어색한 문장, 불필요한 대명사("그것", "그녀의" 등), 어색한 조사와 어미, 겹치는 표현, 앞뒤 문장과 맞지 않는 말투.
+3. 고치지 않을 것: 고유명사 표기, 정해진 호칭과 말투(존댓말·반말), 따옴표와 대사 구분, 문장의 개수와 순서.
+4. 이미 자연스러운 문장은 글자 하나 바꾸지 않고 그대로 냅니다.
+5. 정렬: 입력의 각 문장(id)마다 문장을 정확히 하나씩 돌려줍니다. 문장을 합치거나 나누지 않습니다.
+"""
+
+PREPARE_SYSTEM = """영어로 쓰인 책을 한국어로 번역하기 전에, 번역 전체에 일관되게 적용할 방침의 초안을 만듭니다.
+입력은 책의 원문입니다(문장마다 id가 붙어 있습니다). 번역자와 검증자가 이 방침을 그대로 받아 씁니다.
+
+만들 것
+- book_intro: 이 책이 어떤 글인지 한두 문장(저자, 장르, 시대, 서술 방식).
+- narration: 서술 문장의 문체 방침 한 줄(예: 1인칭 회고 서술, '-다'체).
+- names: 본문에 두 번 이상 나오는 인물·장소·기관 이름과 한국어 표기. 통용 표기가 있으면 그것을 씁니다.
+- address: 호칭 규칙(Mr.·Miss·Mrs., 직함, 이름만 부를 때).
+- relations: 번역어를 통일해야 하는 가족·친족·관계 표현(예: cousin, sister의 손위·손아래).
+- catchphrases: 한 인물이 작품 전체에서 세 번 이상 되풀이하는 말버릇과 그 번역. 한두 번 나오는 대사는 넣지 않습니다.
+- era_words: 오늘날과 뜻이 다른 시대 어휘와 그 번역.
+- speech: 대화하는 주요 인물 쌍마다 누가 누구에게 어떤 말투(반말, -요, -습니다)를 쓰는지. 한 방향씩 적습니다.
+- people: 주요 인물과 관계를 한 줄씩(번역을 검토하는 사람이 읽을 인물 관계표).
+- decide: 본문만으로 정할 수 없거나 여러 선택이 가능해서 편집자나 출판사가 정해야 하는 항목. 항목마다 선택지, 초안에서 고른 쪽, 그렇게 고른 이유, 근거가 되는 문장 id를 적습니다.
+
+지킬 것
+- 본문에 근거가 있는 것만 적습니다. 본문에 없는 인물이나 관계를 만들지 않습니다.
+- 정할 수 없는 것을 억지로 정하지 않습니다. 초안에서는 한쪽을 고르되 decide에 올립니다.
+- 말투는 인물의 관계와 원문의 어조에서 추정한 초안입니다. 확실하지 않은 쌍은 decide에도 올립니다.
+- names·catchphrases·era_words의 ko 칸에는 번역어만 적습니다. 설명이나 괄호 풀이를 넣지 않습니다.
+- 같은 내용을 두 항목에 겹쳐 적지 않습니다(예: 말버릇은 catchphrases에만).
+- 모든 설명은 한국어로 씁니다.
+"""
+
+PREPARE_SCHEMA = {
+    "type": "object", "additionalProperties": False,
+    "required": ["book_intro", "narration", "names", "address", "relations", "catchphrases", "era_words", "speech", "people", "decide"],
+    "properties": {
+        "book_intro": {"type": "string"}, "narration": {"type": "string"},
+        "names": {"type": "array", "items": {"type": "object", "additionalProperties": False, "required": ["src", "ko"],
+                                              "properties": {"src": {"type": "string"}, "ko": {"type": "string"}}}},
+        "address": {"type": "array", "items": {"type": "string"}},
+        "relations": {"type": "array", "items": {"type": "string"}},
+        "catchphrases": {"type": "array", "items": {"type": "object", "additionalProperties": False, "required": ["who", "src", "ko"],
+                                                     "properties": {"who": {"type": "string"}, "src": {"type": "string"}, "ko": {"type": "string"}}}},
+        "era_words": {"type": "array", "items": {"type": "object", "additionalProperties": False, "required": ["src", "ko"],
+                                                  "properties": {"src": {"type": "string"}, "ko": {"type": "string"}}}},
+        "speech": {"type": "array", "items": {"type": "object", "additionalProperties": False, "required": ["speaker", "to", "level"],
+                                               "properties": {"speaker": {"type": "string"}, "to": {"type": "string"}, "level": {"type": "string"}}}},
+        "people": {"type": "array", "items": {"type": "object", "additionalProperties": False, "required": ["name", "desc"],
+                                               "properties": {"name": {"type": "string"}, "desc": {"type": "string"}}}},
+        "decide": {"type": "array", "items": {"type": "object", "additionalProperties": False,
+                                               "required": ["item", "options", "draft_choice", "why", "evidence_ids"],
+                                               "properties": {"item": {"type": "string"}, "options": {"type": "string"},
+                                                              "draft_choice": {"type": "string"}, "why": {"type": "string"},
+                                                              "evidence_ids": {"type": "array", "items": {"type": "string"}}}}},
+    },
+}
+TRIAGE_TASK = ("문장마다 번역과, 검증엔진이 그 번역에 대해 지적한 내용이 있습니다. 지적받은 문장을 다시 번역시킬지 정하는 일입니다.\n"
+               "다시 번역하면 지적한 부분은 고쳐지지만 문장의 다른 부분이 어색해질 수 있으므로, 고칠 가치가 있는 지적만 고릅니다.")
+MAX_PREPARE_CHARS = 700_000
 
 
 def jl(p):
@@ -116,7 +195,11 @@ class FakeMT:
         tag = "번역:" if kind == "translate" else "재번역:"
         res = []
         for sents, _ in packs:
-            content = json.dumps({"translations": [{"id": s["id"], "ko": tag + s["en"]} for s in sents]}, ensure_ascii=False)
+            if kind == "edit":                       # 번호 끝자리가 짝수인 문장은 그대로 두고, 나머지는 '편집:'을 붙인다
+                tr = [{"id": s["id"], "ko": s["cur"] if int(s["id"][-1]) % 2 == 0 else "편집:" + s["cur"]} for s in sents]
+            else:
+                tr = [{"id": s["id"], "ko": tag + s["en"]} for s in sents]
+            content = json.dumps({"translations": tr}, ensure_ascii=False)
             res.append(G._check(gt, sents, content, content, 0, 10))
         return res
 
@@ -134,6 +217,8 @@ class ReplayMT(FakeMT):
         self.t, self.r, self.meta = translations, retrans, {"model": "replay", "runtime": "replay"}
 
     def gen(self, system, packs, sample=False, kind="translate"):
+        if kind == "edit":
+            return super().gen(system, packs, sample, kind)
         src = self.t if kind == "translate" else self.r
         res = []
         for sents, _ in packs:
@@ -174,22 +259,126 @@ def _generate(mt, system, packs: dict, kind: str, on_ok, raw_log: Path):
     return left
 
 
-def translate_system(policy: str) -> str:
-    return gt.SYSTEM + (("\n" + policy + "\n") if policy else "") + gt.FORMAT
+def base_system(book: dict | None = None) -> str:
+    """번역 기본 지침. book.json에 base_prompt가 "gatsby"면 11/28에 시험한 글 그대로, 아니면 일반 지침."""
+    book = book or {"base_prompt": "gatsby"}
+    if book.get("base_prompt") == "gatsby":
+        return gt.SYSTEM
+    conf = book.get("conf", {})
+    author = (conf.get("저자·기관") + "의 ") if conf.get("저자·기관") else ""
+    return GENERIC_SYSTEM.format(author=author, title=f"『{conf.get('자료명') or '이 책'}』")
 
 
-def retrans_system(policy: str) -> str:
-    return gt.SYSTEM + (("\n" + policy + "\n") if policy else "") + R.REVISE["reason"] + KEEP_QUOTES + gt.FORMAT
+def _pol(policy: str) -> str:
+    return ("\n" + policy + "\n") if policy else ""
+
+
+def translate_system(policy: str, book: dict | None = None) -> str:
+    return base_system(book) + _pol(policy) + gt.FORMAT
+
+
+def retrans_system(policy: str, book: dict | None = None) -> str:
+    return base_system(book) + _pol(policy) + R.REVISE["reason"] + KEEP_QUOTES + gt.FORMAT
+
+
+def edit_system(policy: str) -> str:
+    return EDIT_SYSTEM + _pol(policy) + gt.FORMAT
+
+
+# ───────────────────────── 0 준비 ─────────────────────────
+def render_policy(d: dict) -> str:
+    """준비 단계의 초안(JSON) → 번역 지침에 붙일 방침 글. 번호는 기본 지침(1~8) 뒤를 잇는다."""
+    out = ["이 작품에 한한 추가 방침 (기본 지침의 원칙 3·4·5·6·7을 보충합니다)"]
+    n = 9
+
+    def add(title, body):
+        nonlocal n
+        if body:
+            out.append(f"{n}. {title}: {body}"); n += 1
+    add("서술", d.get("narration", "").strip())
+    add("고유명사 표기", ", ".join(f"{x['src']} {x['ko']}" for x in d.get("names", [])) + ("." if d.get("names") else ""))
+    add("호칭", " ".join(d.get("address", [])))
+    add("관계어", " ".join(d.get("relations", [])))
+    add("말버릇", " ".join(f"{x['who']}의 {x['src']}는 언제나 \"{x['ko']}\"로 옮깁니다." for x in d.get("catchphrases", [])))
+    add("시대 어휘", ", ".join(f"{x['src']} = {x['ko']}" for x in d.get("era_words", [])) + ("." if d.get("era_words") else ""))
+    if d.get("speech"):
+        out.append(f"{n}. 말투: 인물 사이의 말투를 아래대로 지키고 한 장면 안에서 바꾸지 않습니다.")
+        out += [f" - {x['speaker']} → {x['to']}: {x['level']}" for x in d["speech"]]
+        out.append(" - 여기에 없는 관계는 원칙 4를 따릅니다.")
+    return "\n".join(out)
+
+
+def render_decide(d: dict) -> str:
+    rows = []
+    for x in d.get("decide", []):
+        ev = ", ".join(x.get("evidence_ids") or [])
+        rows.append(f"- **{x['item']}**\n  - 선택지: {x['options']}\n  - 초안에서 고른 쪽: {x['draft_choice']}\n  - 이유: {x['why']}"
+                    + (f"\n  - 근거 문장: {ev}" if ev else ""))
+    return "\n".join(rows) or "(초안에서 사람이 정할 항목을 찾지 못했습니다)"
+
+
+def stage_prepare(W: Path, rows, book: dict, client, yes: bool, force: bool = False):
+    """Claude가 원문을 읽고 방침 초안을 만든다. 작업 폴더에 이미 있는 파일은 덮어쓰지 않는다."""
+    if (W / "policy_translate.txt").exists() and not force:
+        say("0 준비: 작업 폴더에 방침이 있어 건너뜁니다(policy_translate.txt)")
+        return None
+    outp = W / "out/0_prepare.json"
+    if outp.exists() and not force:
+        draft = json.loads(outp.read_text(encoding="utf-8"))
+        say("0 준비: 이미 만든 초안을 씁니다(out/0_prepare.json)")
+    else:
+        sents = [r for r in rows if r["kind"] == "body" and r.get("translate")]
+        lines, ch, n = [], None, 0
+        for r in sents:
+            if r["chapter"] != ch:
+                ch = r["chapter"]; lines.append(f"\n[장 {ch}]")
+            lines.append(f"{r['id']}\t{r['en']}"); n += len(r["en"])
+            if n > MAX_PREPARE_CHARS:
+                lines.append("(분량이 길어 여기까지만 넣었습니다)"); break
+        conf = book.get("conf", {})
+        head = "\n".join(f"{k}: {v}" for k, v in conf.items() if v)
+        text = f"[책 정보]\n{head or '(없음)'}\n\n[원문]" + "\n".join(lines)
+        say(f"0 준비: 원문 {len(sents)}문장({n:,}자)을 읽혀 방침 초안을 만듭니다")
+        confirm_cost(1, n / 3.0 * 2e-6 + 0.2, "준비 비용(대략)", yes, client)
+        req = {"model": MODEL, "max_tokens": 16000, "system": PREPARE_SYSTEM,
+               "messages": [{"role": "user", "content": text}],
+               "output_config": {"format": {"type": "json_schema", "schema": PREPARE_SCHEMA}, "effort": "medium"}}
+        from bridgecore.runner import _dump, _get
+        resp = client.messages.create(**req)
+        outp.parent.mkdir(parents=True, exist_ok=True)
+        (W / "out/0_prepare_raw.json").write_text(_dump(resp) if not isinstance(resp, dict) else json.dumps(resp, ensure_ascii=False), encoding="utf-8")
+        parts = [_get(b, "text") or "" for b in (_get(resp, "content") or []) if _get(b, "type") == "text"]
+        if _get(resp, "stop_reason") == "max_tokens":
+            sys.exit("0 준비: 답이 길어 잘렸습니다(max_tokens). 다시 실행해 보세요.")
+        draft = json.loads("".join(parts))
+        outp.write_text(json.dumps(draft, ensure_ascii=False, indent=1), encoding="utf-8")
+    conf = book.get("conf", {})
+    made = []
+
+    def put(rel, text):
+        p = W / rel
+        if not p.exists() or force:
+            p.parent.mkdir(parents=True, exist_ok=True); p.write_text(text.rstrip() + "\n", encoding="utf-8"); made.append(rel)
+    pol = render_policy(draft)
+    put("policy_translate.txt", pol)
+    put("policy_engine.md", pol)                      # 엔진에는 일반 머리말(verify.POLICY_HEAD)이 자동으로 붙는다
+    put("terms.tsv", "# 원문 낱말<TAB>정한 번역어\n" + "\n".join(f"{x['src']}\t{x['ko']}" for x in draft.get("names", []) + draft.get("catchphrases", [])))
+    put("decide.md", render_decide(draft))
+    put("triage/book_intro.txt", f"{draft.get('book_intro', '').strip()} 이 글을 한국어 출판용으로 번역한 문장들입니다.\n{TRIAGE_TASK}")
+    put("triage/people.txt", "\n".join(f"- {x['name']}: {x['desc']}" for x in draft.get("people", [])))
+    say(f"  초안: 이름 {len(draft.get('names', []))} · 말투 {len(draft.get('speech', []))}쌍 · 사람이 정할 항목 {len(draft.get('decide', []))}"
+        f" · 새로 쓴 파일 {made or '없음'}")
+    return draft
 
 
 # ───────────────────────── 1 번역 ─────────────────────────
-def stage_translate(W: Path, make_mt, allb, idx, policy: str, limit: int = 0):
+def stage_translate(W: Path, make_mt, allb, idx, policy: str, limit: int = 0, book: dict | None = None):
     out = W / "out/1_translation.jsonl"
     done = {r["id"]: r for r in jl(out)}
     ks = idx[:limit] if limit else idx
     want = [s["id"] for k in ks for s in allb[k]["sents"] if s["translate"]]
     todo = [k for k in ks if any(s["translate"] and s["id"] not in done for s in allb[k]["sents"])]
-    system = translate_system(policy)
+    system = translate_system(policy, book)
     say(f"1 번역: 문단 {len(ks)}(문장 {len(want)}) · 이미 한 문장 {len(set(want) & set(done))} · 이번에 할 문단 {len(todo)}"
         f" · 방침 {'있음' if policy else '없음'} · 지침 지문 {hashlib.sha256(system.encode()).hexdigest()[:12]}")
     if todo:
@@ -304,13 +493,13 @@ def stage_triage(W: Path, table, flags, client, workers, spec_name, yes, enabled
 
 
 # ───────────────────────── 4 재번역 ─────────────────────────
-def stage_retranslate(W: Path, make_mt, allb, idx, cur: dict, selected, policy: str):
+def stage_retranslate(W: Path, make_mt, allb, idx, cur: dict, selected, policy: str, book: dict | None = None):
     out = W / "out/4_retrans.jsonl"
     flags = {f["id"]: f for f in selected}
     done = {r["id"]: r for r in jl(out) if r["id"] in flags and r["mt_prev"] == cur.get(r["id"])}
     todo_f = {i: f for i, f in flags.items() if i not in done}
     ks = [k for k in idx if any(s["translate"] and s["id"] in todo_f for s in allb[k]["sents"])]
-    system = retrans_system(policy)
+    system = retrans_system(policy, book)
     say(f"4 재번역: 고른 문장 {len(flags)} · 이미 한 문장 {len(done)} · 이번에 할 문단 {len(ks)}")
     if ks:
         mt = make_mt()
@@ -351,51 +540,123 @@ def load_terms(p: Path) -> list[tuple[str, str]]:
     return [tuple(x.strip() for x in ln.split("\t")[:2]) for ln in read_opt(p).splitlines() if "\t" in ln and not ln.startswith("#")]
 
 
-def stage_final(W: Path, table, conf, policy_engine, flags, retrans: dict, client, workers, yes):
-    terms = load_terms(W / "terms.tsv")
-    before = {f["id"]: f["top_severity"] for f in flags}
-    cand, decided = {}, {}
-    for i, r in retrans.items():
-        if not r["changed"]:
-            decided[i] = ("그대로", "모델이 번역을 바꾸지 않음")
-            continue
+def recheck(W: Path, name: str, what: str, table, conf, policy_engine, cand: dict, before: dict, rule: str,
+            client, workers, yes, terms) -> tuple[dict, dict]:
+    """바뀐 문장(cand: id → {en, mt_prev, mt})을 코드 점검과 엔진 재검증으로 확인한다.
+    rule "improve": 재검증에서 짚인 것이 없거나 심각도가 낮아져야 채택(재번역용).
+    rule "not_worse": 재검증 심각도가 이전보다 높아지지 않으면 채택(편집용).
+    돌려주는 값: id → (채택 여부, 이유), id → 재검증 심각도(채택된 문장만 뜻이 있다)."""
+    decided, after_sev, todo = {}, {}, {}
+    for i, r in cand.items():
         bad = code_checks(r["en"], r["mt_prev"], r["mt"], terms)
         if bad:
-            decided[i] = ("되돌림", "코드 점검: " + "; ".join(bad))
+            decided[i] = (False, "코드 점검: " + "; ".join(bad))
         else:
-            cand[i] = r
-    say(f"6 최종 확인: 바뀐 문장 {sum(r['changed'] for r in retrans.values())} · 코드 점검에서 되돌림 {sum(v[0] == '되돌림' for v in decided.values())}"
-        f" · 엔진으로 다시 볼 문장 {len(cand)}")
-    if cand:
-        t2 = [dict(r, tgt=cand[r["id"]]["mt"]) if r["id"] in cand else r for r in table]
-        items = [it for it in V.build_items(t2, conf, policy_engine, N_SENT_CTX) if it["item_id"] in cand]
-        wl(W / "out/6_items.jsonl", items)
+            todo[i] = r
+    say(f"  {what}: 바뀐 문장 {len(cand)} · 코드 점검에서 되돌림 {len(cand) - len(todo)} · 엔진으로 다시 볼 문장 {len(todo)}")
+    if todo:
+        t2 = [dict(r, tgt=todo[r["id"]]["mt"]) if r["id"] in todo else r for r in table]
+        items = [it for it in V.build_items(t2, conf, policy_engine, N_SENT_CTX) if it["item_id"] in todo]
+        wl(W / f"out/{name}_items.jsonl", items)
         from bridgecore.runner import _ok, latest_records
-        have = latest_records(W / "out/6_recheck")
-        todo = sum(1 for it in items if not _ok(have.get(it["item_id"])))
-        confirm_cost(todo, V.USD_PER_SENTENCE, "재검증 비용", yes, client)
-        _, recs = run_engine(W, "6_recheck", items, client, workers)
+        have = latest_records(W / "out" / name)
+        n_new = sum(1 for it in items if not _ok(have.get(it["item_id"])))
+        confirm_cost(n_new, V.USD_PER_SENTENCE, "재검증 비용", yes, client)
+        _, recs = run_engine(W, name, items, client, workers)
         fl2, noj = flags_from(items, recs)
-        after = {f["id"]: f for f in fl2}
-        for i in cand:
+        after = {f["id"]: f["top_severity"] for f in fl2}
+        for i in todo:
+            b4, af = before.get(i), after.get(i)
             if i in noj:
-                decided[i] = ("되돌림", "재검증에서 판정을 받지 못함")
-            elif i not in after:
-                decided[i] = ("채택", "재검증에서 짚인 것이 없음")
-            elif RANK[after[i]["top_severity"]] < RANK[before.get(i)]:
-                decided[i] = ("채택", f"재검증 심각도가 낮아짐({before.get(i)}→{after[i]['top_severity']})")
+                decided[i] = (False, "재검증에서 판정을 받지 못함")
+            elif af is None:
+                decided[i] = (True, "재검증에서 짚인 것이 없음")
+            elif RANK[af] < RANK[b4]:
+                decided[i] = (True, f"재검증 심각도가 낮아짐({b4}→{af})")
+            elif rule == "not_worse" and RANK[af] == RANK[b4]:
+                decided[i] = (True, f"재검증 심각도가 그대로임({af})")
             else:
-                decided[i] = ("되돌림", f"재검증에서도 짚임({before.get(i)}→{after[i]['top_severity']})")
+                decided[i] = (False, f"재검증에서{'도' if b4 else ''} 짚임({b4 or '없음'}→{af})")
+            after_sev[i] = af
+    return decided, after_sev
+
+
+def stage_final(W: Path, table, conf, policy_engine, flags, retrans: dict, client, workers, yes):
+    """재번역 결과를 확인해 채택하거나 되돌린다. 돌려주는 값: 문장별 기록 목록(순서는 table과 같다)."""
+    terms = load_terms(W / "terms.tsv")
+    before = {f["id"]: f["top_severity"] for f in flags}
+    say("6 최종 확인")
+    cand = {i: r for i, r in retrans.items() if r["changed"]}
+    decided, after = recheck(W, "6_recheck", "재번역", table, conf, policy_engine, cand, before, "improve", client, workers, yes, terms)
     final = []
     for r in table:
         i = r["id"]
-        st, why = decided.get(i, ("처음 번역", ""))
-        use_new = st == "채택"
-        final.append({"id": i, "chapter": r["chapter"], "en": r["src"], "mt": retrans[i]["mt"] if use_new else r["tgt"],
-                      "status": st, "why": why, "flagged": i in before, "top_severity": before.get(i)})
-    wl(W / "out/6_final.jsonl", final)
+        if i in decided:
+            ok, why = decided[i]
+            st = "채택" if ok else "되돌림"
+        elif i in retrans:
+            ok, st, why = False, "그대로", "모델이 번역을 바꾸지 않음"
+        else:
+            ok, st, why = False, "처음 번역", ""
+        final.append({"id": i, "chapter": r["chapter"], "en": r["src"], "mt": retrans[i]["mt"] if ok else r["tgt"],
+                      "status": st, "why": why, "flagged": i in before, "top_severity": before.get(i),
+                      "severity_now": after.get(i) if ok else before.get(i), "edit": "", "edit_why": ""})
+    return final
+
+
+# ───────────────────────── 5 한국어 편집 ─────────────────────────
+def edit_user_text(allb, k, cur: dict, n_ctx: int):
+    """원문 없이 번역만 준다. 돌려주는 sents에는 현재 번역(cur)을 함께 담는다."""
+    def para(b):
+        return " ".join(cur[s["id"]] for s in b["sents"] if s["translate"] and s["id"] in cur)
+    ctx = [t for t in (para(x) for x in allb[max(0, k - n_ctx):k]) if t]
+    sents = [dict(s, cur=cur[s["id"]]) for s in allb[k]["sents"] if s["translate"] and s["id"] in cur]
+    text = ("[앞 문단 번역 — 참고용, 고치지 마세요]\n" + ("\n\n".join(ctx) if ctx else "(없음)") +
+            "\n\n[다듬을 문단 — id마다 하나씩]\n" + "\n".join(f'{s["id"]}\t{s["cur"]}' for s in sents))
+    return sents, text
+
+
+def stage_edit(W: Path, make_mt, allb, idx, final, table, conf, policy_t, policy_engine, client, workers, yes):
+    """최종 확인을 거친 번역을 한국어만 보고 다듬은 뒤, 바뀐 문장을 다시 확인해 채택하거나 되돌린다."""
+    out = W / "out/5_edit.jsonl"
+    cur = {r["id"]: r["mt"] for r in final}
+    done = {r["id"]: r for r in jl(out) if cur.get(r["id"]) == r["mt_prev"]}
+    ks = [k for k in idx if any(s["translate"] and s["id"] in cur and s["id"] not in done for s in allb[k]["sents"])]
+    say(f"5 한국어 편집: 문장 {len(cur)} · 이미 한 문장 {len(done)} · 이번에 할 문단 {len(ks)}")
+    if ks:
+        mt = make_mt()
+        packs = {k: edit_user_text(allb, k, cur, N_CTX) for k in ks}
+
+        def ok(r, sampled):
+            with open(out, "a", encoding="utf-8") as f:
+                for s in r["sents"]:
+                    if s["id"] in done:
+                        continue
+                    new = r["got"][s["id"]]
+                    rec = {"id": s["id"], "en": s["en"], "mt_prev": s["cur"], "mt": new, "changed": new != s["cur"]}
+                    f.write(json.dumps(rec, ensure_ascii=False) + "\n"); done[s["id"]] = rec
+        out.parent.mkdir(parents=True, exist_ok=True)
+        _generate(mt, edit_system(policy_t), packs, "edit", ok, W / "out/5_raw_fail.jsonl")
+    cand = {i: r for i, r in done.items() if r["changed"]}
+    for i, r in list(cand.items()):                   # 길이가 크게 줄면 내용이 빠졌을 수 있다
+        if len(r["mt"]) < 0.6 * len(r["mt_prev"]):
+            cand.pop(i); done[i] = dict(r, short=True)
+    base = [dict(r, tgt=cur[r["id"]]) for r in table]
+    before = {r["id"]: r["severity_now"] for r in final}
+    decided, after = recheck(W, "6b_recheck_edit", "편집", base, conf, policy_engine, cand, before, "not_worse",
+                             client, workers, yes, load_terms(W / "terms.tsv"))
+    for r in final:
+        i = r["id"]
+        d = done.get(i)
+        if d and d.get("short"):
+            r["edit"], r["edit_why"] = "되돌림", "편집 뒤 길이가 크게 줄어듦"
+        elif i in decided:
+            ok_, why = decided[i]
+            r["edit"], r["edit_why"] = ("채택" if ok_ else "되돌림"), why
+            if ok_:
+                r["mt"], r["severity_now"] = cand[i]["mt"], after.get(i)
     from collections import Counter
-    say("  결과:", dict(Counter(f["status"] for f in final)))
+    say("  편집 결과:", dict(Counter(r["edit"] or "그대로" for r in final)))
     return final
 
 
@@ -407,23 +668,25 @@ def stage_output(W: Path, conf, items, final, flags, tri: dict, noj, miss):
     from openpyxl.styles import Alignment, Font, PatternFill
     title = conf.get("자료명") or "번역"
     wb = Workbook(); ws = wb.active; ws.title = "번역본"
-    ws.append(["번호", "장", "원문", "번역", "상태", "엔진 지적(처음 번역)", "선별", "비고"])
+    ws.append(["번호", "장", "원문", "번역", "상태", "엔진 지적(처음 번역)", "선별", "비고", "편집"])
     fl = {f["id"]: f for f in flags}
     for r in final:
         f = fl.get(r["id"])
         note = "\n".join(triage.flag_lines(f)) if f else ""
         dec = (tri.get(r["id"], {}).get("output") or {}).get("decision", "") if f else ""
-        ws.append([r["id"], r["chapter"], r["en"], r["mt"], r["status"], note, dec, r["why"]])
+        ws.append([r["id"], r["chapter"], r["en"], r["mt"], r["status"], note, dec, r["why"],
+                   (r["edit"] + (": " + r["edit_why"] if r["edit"] == "되돌림" else "")) if r.get("edit") else ""])
     for row in ws.iter_rows():
         for c in row:
             c.font, c.alignment = Font(name="Arial", size=10, bold=c.row == 1), Alignment(wrap_text=True, vertical="top")
     for c in ws[1]:
         c.fill = PatternFill("solid", start_color="D9E1F2")
-    for col, w in zip("ABCDEFGH", (10, 6, 50, 50, 10, 46, 8, 30)):
+    for col, w in zip("ABCDEFGHI", (10, 6, 50, 50, 10, 46, 8, 30, 24)):
         ws.column_dimensions[col].width = w
     ws.freeze_panes = "A2"
     wb.save(W / "out/7_번역본.xlsx")
-    wl(W / "out/7_translation.jsonl", [{"id": r["id"], "en": r["en"], "mt": r["mt"], "status": r["status"]} for r in final])
+    wl(W / "out/7_translation.jsonl", [{"id": r["id"], "en": r["en"], "mt": r["mt"], "status": r["status"], "edit": r.get("edit", "")} for r in final])
+    wl(W / "out/6_final.jsonl", final)
 
     try:
         from bridgecore.poc_report import make_poc_report
@@ -438,12 +701,17 @@ def stage_output(W: Path, conf, items, final, flags, tri: dict, noj, miss):
     lines += ["## 번역 방침에서 사람이 정할 항목", "", dec or "(작업 폴더에 decide.md가 없습니다)", ""]
     rev = [r for r in final if r["status"] == "되돌림"]
     lines += ["## 다시 번역했지만 되돌린 문장 (직접 확인 필요)", ""] + ([f"- {r['id']}: {r['why']}" for r in rev] or ["(없음)"]) + [""]
+    erev = [r for r in final if r.get("edit") == "되돌림"]
+    if any(r.get("edit") for r in final):
+        lines += ["## 다듬었지만 되돌린 문장", ""] + ([f"- {r['id']}: {r['edit_why']}" for r in erev] or ["(없음)"]) + [""]
     lines += ["## 판정을 받지 못한 문장", ""] + ([f"- {i}" for i in noj] or ["(없음)"]) + [""]
     if miss:
         lines += ["## 번역되지 않은 문장", ""] + [f"- {i}" for i in miss] + [""]
     (W / "out/7_정해야_할_것.md").write_text("\n".join(lines), encoding="utf-8")
     summary = {"sentences": len(final), "flagged": len(flags), "selected": sum(1 for t in tri.values() if t.get("fix")) if tri else len(flags),
                "status": dict(st), "unjudged": len(noj), "untranslated": len(miss)}
+    if any(r.get("edit") for r in final):
+        summary["edit"] = dict(Counter(r["edit"] for r in final if r.get("edit")))
     (W / "out/7_요약.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
     say(f"7 산출: {W / 'out'} 의 7_번역본.xlsx · 7_검증보고서_poc.html · 7_정해야_할_것.md · 7_요약.json")
     return summary
@@ -467,12 +735,21 @@ class FakeAPI:
         schema = req["output_config"]["format"]["schema"]
         content = req["messages"][0]["content"]
         text = content if isinstance(content, str) else content[-1]["text"]
-        if "axes" in schema.get("properties", {}):
+        if "names" in schema.get("properties", {}):
+            self.calls.append(("prepare", ""))
+            out = {"book_intro": "가짜 책 소개입니다.", "narration": "1인칭 서술, '-다'체", "names": [{"src": "Gatsby", "ko": "개츠비"}],
+                   "address": ["Mr. ○○은 \"○○ 씨\"로 옮깁니다."], "relations": [], "catchphrases": [{"who": "개츠비", "src": "old sport", "ko": "친구"}],
+                   "era_words": [], "speech": [{"speaker": "닉", "to": "톰", "level": "반말"}],
+                   "people": [{"name": "닉", "desc": "이야기를 들려주는 사람"}],
+                   "decide": [{"item": "old sport의 번역", "options": "친구 / 형씨", "draft_choice": "친구", "why": "가짜 이유", "evidence_ids": ["S000729"]}]}
+        elif "axes" in schema.get("properties", {}):
             iid = text.split("[문항 ID] ")[1].split("\n")[0].strip()
             src, tgt = self._field(text, "평가대상 원문"), self._field(text, "평가대상 번역문")
             sev = "major" if re.search(r"\d", src) else "minor" if re.search(r"\b(not|never)\b", src) else None
             if tgt.startswith("재번역:") and "never" not in src:
                 sev = None
+            if tgt.startswith("편집:") and re.search(r"\balways\b", src):
+                sev = "major"                       # 편집이 뜻을 바꾼 경우를 흉내 낸다
             self.calls.append(("engine", iid))
             axes = {ax: {"judgment": "보존", "severity": None, "error_ids": [], "reason": "가짜 근거 문장입니다"} for ax in AXES}
             errors = []
@@ -497,7 +774,7 @@ def init_gatsby(W: Path):
     shutil.copy(D / "sentences.jsonl", W / "sentences.jsonl")
     conf = {"자료명": "The Great Gatsby", "저자·기관": "F. Scott Fitzgerald", "장르": "출판 콘텐츠",
             "출처": "Project Gutenberg #64317 (1925, 퍼블릭 도메인)", "목적": "책의 내용과 서술의 기능을 이해", "매체": "출판물 본문"}
-    (W / "book.json").write_text(json.dumps({"conf": conf}, ensure_ascii=False, indent=1), encoding="utf-8")
+    (W / "book.json").write_text(json.dumps({"conf": conf, "base_prompt": "gatsby"}, ensure_ascii=False, indent=1), encoding="utf-8")
     (W / "policy_translate.txt").write_text(P.POLICY.strip() + "\n", encoding="utf-8")
     assert translate_system(read_opt(W / "policy_translate.txt")) == P.system_text(gt, "policy_next5")
     shutil.copy(D / "profile/gatsby_policy_for_engine_v0.md", W / "policy_engine.md")
@@ -507,12 +784,12 @@ def init_gatsby(W: Path):
 
 
 def run(W: Path, chapters=None, limit=0, mt_kind="gemma", api_kind="live", bs=4, workers=4, yes=False,
-        use_triage=True, spec="v0", stop_after=None, replay=None, client=None) -> dict:
+        use_triage=True, spec="v0", stop_after=None, replay=None, client=None, edit=False, redo_prepare=False) -> dict:
     W = Path(W)
     rows = G.read_jsonl(W / "sentences.jsonl")
     allb, idx = gt.blocks(rows, set(chapters) if chapters else None)
-    conf = json.loads(read_opt(W / "book.json") or "{}").get("conf", {})
-    pol_t, pol_e = read_opt(W / "policy_translate.txt"), read_opt(W / "policy_engine.md")
+    book = json.loads(read_opt(W / "book.json") or "{}")
+    conf = book.get("conf", {})
     box = {}
 
     def make_mt():
@@ -534,7 +811,11 @@ def run(W: Path, chapters=None, limit=0, mt_kind="gemma", api_kind="live", bs=4,
             return True
         return False
 
-    mt, miss = stage_translate(W, make_mt, allb, idx, pol_t, limit)
+    stage_prepare(W, rows, book, client, yes, redo_prepare)
+    if stop("prepare"):
+        return {}
+    pol_t, pol_e = read_opt(W / "policy_translate.txt"), read_opt(W / "policy_engine.md")
+    mt, miss = stage_translate(W, make_mt, allb, idx, pol_t, limit, book)
     if miss:
         say(f"  번역되지 않은 문장 {len(miss)}개 — 같은 명령으로 다시 실행하면 이어서 합니다")
     if stop("translate"):
@@ -547,10 +828,17 @@ def run(W: Path, chapters=None, limit=0, mt_kind="gemma", api_kind="live", bs=4,
     selected, tri = stage_triage(W, table, flags, client, workers, spec, yes, use_triage)
     if stop("triage"):
         return {}
-    retrans = stage_retranslate(W, make_mt, allb, ks, mt, selected, pol_t)
+    retrans = stage_retranslate(W, make_mt, allb, ks, mt, selected, pol_t, book)
     if stop("retranslate"):
         return {}
     final = stage_final(W, table, conf, pol_e, flags, retrans, client, workers, yes)
+    if edit:
+        final = stage_edit(W, make_mt, allb, ks, final, table, conf, pol_t, pol_e, client, workers, yes)
+    else:
+        say("5 한국어 편집: 끔(--edit 를 주면 실행)")
+    wl(W / "out/6_final.jsonl", final)
+    from collections import Counter
+    say("  최종:", dict(Counter(f["status"] for f in final)))
     if stop("final"):
         return {}
     return stage_output(W, conf, items, final, flags, tri, noj, miss)
@@ -566,6 +854,8 @@ def main(argv=None):
     ap.add_argument("--api", default="live", choices=["live", "fake"], help="검증·선별 호출. fake는 API 없이 연결만 확인")
     ap.add_argument("--no-triage", action="store_true", help="선별을 건너뛰고 짚인 문장을 모두 다시 번역")
     ap.add_argument("--spec", default="v0", help="선별 사양(이름 또는 폴더)")
+    ap.add_argument("--edit", action="store_true", help="한국어 편집 단계를 실행(기본은 끔)")
+    ap.add_argument("--redo-prepare", action="store_true", help="준비 단계를 다시 하고 방침 파일을 새 초안으로 덮어씀")
     ap.add_argument("--stop-after", choices=STAGES[:-1], help="이 단계까지만 실행")
     ap.add_argument("--bs", type=int, default=4); ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--yes", action="store_true", help="비용 확인 질문 없이 진행")
@@ -576,7 +866,7 @@ def main(argv=None):
     if not (W / "sentences.jsonl").exists():
         sys.exit(f"{W}/sentences.jsonl 이 없습니다. 개츠비라면 --init-gatsby 로 먼저 채우세요.")
     run(W, a.chapters.split(",") if a.chapters else None, a.limit, a.mt, a.api, a.bs, a.workers, a.yes,
-        not a.no_triage, a.spec, a.stop_after)
+        not a.no_triage, a.spec, a.stop_after, edit=a.edit, redo_prepare=a.redo_prepare)
 
 
 if __name__ == "__main__":
