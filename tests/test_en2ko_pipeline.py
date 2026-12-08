@@ -1,4 +1,5 @@
 """영→한 파이프라인(translation/en2ko_pipeline.py): 모델·API 없이 연결을 확인하고, 기록된 개츠비 결과와 대조한다."""
+import json
 import sys
 from pathlib import Path
 
@@ -145,3 +146,46 @@ def test_edit_input_has_no_source_text():
     cur = {s["id"]: "번역 " + s["id"] for b in allb for s in b["sents"] if s["translate"]}
     sents, text = PL.edit_user_text(allb, k, cur, 5)
     assert sents and all(s["en"] not in text for s in sents) and all(s["id"] + "\t번역 " + s["id"] in text for s in sents)
+
+
+def _draft(names, speech, catch=(), intro="소개"):
+    return {"book_intro": intro, "narration": "서술", "address": [], "relations": [], "people": [], "decide": [],
+            "names": [{"src": a, "ko": b} for a, b in names], "era_words": [],
+            "catchphrases": [{"who": "개츠비", "src": a, "ko": b} for a, b in catch],
+            "speech": [{"speaker": a, "to": b, "speaker_src": c, "to_src": d, "level": e, "note": ""} for a, b, c, d, e in speech]}
+
+
+def test_merge_drafts_majority_split_single():
+    d1 = _draft([("Nick", "닉"), ("Michaelis", "미컬리스")], [("닉", "데이지", "Nick", "Daisy", "반말"), ("닉", "톰", "Nick", "Tom", "반말")],
+                [("old sport", "이보게"), ("I'm p-paralyzed", "마비됐어")], intro="첫째")
+    d2 = _draft([("Nick", "닉"), ("Michaelis", "미카엘리스"), ("the Owl Eyes", "올빼미 눈")],
+                [("닉 캐러웨이", "데이지", "nick", "Daisy", "-요"), ("닉", "톰", "Nick", "Tom", "반말")], [("old sport", "친구")], intro="둘째")
+    d3 = _draft([("Nick", "닉"), ("Michaelis", "미카엘리스"), ("Owl Eyes", "부엉이 눈")],
+                [("닉", "데이지", "Nick", "Daisy", "-요"), ("닉", "톰", "Nick", "Tom", "반말"), ("톰", "윌슨", "Tom", "Wilson", "반말")],
+                [("old sport", "형씨")], intro="셋째")
+    out, rep = PL.merge_drafts([d1, d2, d3])
+    names = {x["src"]: x["ko"] for x in out["names"]}
+    assert names["Nick"] == "닉" and names["Michaelis"] == "미카엘리스"                    # 2:1 다수결
+    sp = {(x["speaker_src"].lower(), x["to_src"]): x["level"] for x in out["speech"]}
+    assert sp[("nick", "Daisy")] == "-요" and sp[("nick", "Tom")] == "반말" and sp[("tom", "Wilson")] == "반말"   # 한 번만 나온 말투도 넣는다
+    assert rep["base_run"] in (2, 3) and out["book_intro"] in ("둘째", "셋째")              # 다수결과 가장 많이 일치한 초안의 글
+    assert [x["src"] for x in out["catchphrases"]] == ["old sport"]                       # 한 번만 나온 말버릇은 뺀다
+    st = {r["item"]: r["status"] for k in rep["items"] for r in rep["items"][k]}
+    assert st["old sport"] == "split" and st["닉 → 톰"] == "unanimous" and st["톰 → 윌슨"] == "single"
+    owl = [r for r in rep["items"]["names"] if "Owl" in r["item"]][0]
+    assert owl["status"] == "split" and owl["listed"] == 2                                # 'the'를 떼고 같은 항목으로 센다
+    items = [x["item"] for x in out["decide"]]
+    assert any("닉" in i and "데이지" in i for i in items) and any("old sport" in i for i in items) and not any("톰" in i for i in items)
+
+
+def test_prepare_runs_three_calls_then_merges(tmp_path):
+    W = _work(tmp_path)
+    for f in ("policy_translate.txt", "policy_engine.md"):
+        (W / f).unlink()
+    api = PL.FakeAPI()
+    PL.run(W, ["I"], limit=5, mt_kind="fake", client=api, stop_after="prepare", prepare_runs=3)
+    assert len([c for c in api.calls if c[0] == "prepare"]) == 3
+    v = json.loads((W / "out/0_prepare_votes.json").read_text(encoding="utf-8"))
+    assert v["n_runs"] == 3 and v["counts"]["speech"] == {"unanimous": 1}
+    assert "닉 → 톰: 반말" in (W / "policy_translate.txt").read_text(encoding="utf-8")
+    assert all((W / f"out/0_prepare_run{i}.json").exists() for i in (1, 2, 3))

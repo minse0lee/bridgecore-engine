@@ -95,7 +95,10 @@ PREPARE_SYSTEM = """영어로 쓰인 책을 한국어로 번역하기 전에, �
 - relations: 번역어를 통일해야 하는 가족·친족·관계 표현(예: cousin, sister의 손위·손아래).
 - catchphrases: 한 인물이 작품 전체에서 세 번 이상 되풀이하는 말버릇과 그 번역. 한두 번 나오는 대사는 넣지 않습니다.
 - era_words: 오늘날과 뜻이 다른 시대 어휘와 그 번역.
-- speech: 대화하는 주요 인물 쌍마다 누가 누구에게 어떤 말투(반말, -요, -습니다)를 쓰는지. 한 방향씩 적습니다.
+- speech: 대화하는 주요 인물 쌍마다 누가 누구에게 어떤 말투를 쓰는지. 한 방향씩 적습니다.
+  level은 반말 / -요 / -습니다 / 바뀜 중 하나입니다. 작품 대부분에서 쓰는 말투 하나를 고르고, 관계가 변해 도중에 말투가 달라지는 쌍만 '바뀜'으로 적습니다.
+  note에는 덧붙일 말만 짧게 적습니다('바뀜'이면 언제 무엇에서 무엇으로 바뀌는지). 없으면 빈칸으로 둡니다.
+  speaker·to에는 한국어 표기를, speaker_src·to_src에는 원문에서 그 인물을 가장 자주 부르는 영어 이름 하나를 적습니다(성과 이름 중 본문에 더 자주 나오는 쪽).
 - people: 주요 인물과 관계를 한 줄씩(번역을 검토하는 사람이 읽을 인물 관계표).
 - decide: 본문만으로 정할 수 없거나 여러 선택이 가능해서 편집자나 출판사가 정해야 하는 항목. 항목마다 선택지, 초안에서 고른 쪽, 그렇게 고른 이유, 근거가 되는 문장 id를 적습니다.
 
@@ -108,6 +111,7 @@ PREPARE_SYSTEM = """영어로 쓰인 책을 한국어로 번역하기 전에, �
 - 모든 설명은 한국어로 씁니다.
 """
 
+SPEECH_LEVELS = ["반말", "-요", "-습니다", "바뀜"]
 PREPARE_SCHEMA = {
     "type": "object", "additionalProperties": False,
     "required": ["book_intro", "narration", "names", "address", "relations", "catchphrases", "era_words", "speech", "people", "decide"],
@@ -121,8 +125,11 @@ PREPARE_SCHEMA = {
                                                      "properties": {"who": {"type": "string"}, "src": {"type": "string"}, "ko": {"type": "string"}}}},
         "era_words": {"type": "array", "items": {"type": "object", "additionalProperties": False, "required": ["src", "ko"],
                                                   "properties": {"src": {"type": "string"}, "ko": {"type": "string"}}}},
-        "speech": {"type": "array", "items": {"type": "object", "additionalProperties": False, "required": ["speaker", "to", "level"],
-                                               "properties": {"speaker": {"type": "string"}, "to": {"type": "string"}, "level": {"type": "string"}}}},
+        "speech": {"type": "array", "items": {"type": "object", "additionalProperties": False,
+                                               "required": ["speaker", "to", "speaker_src", "to_src", "level", "note"],
+                                               "properties": {"speaker": {"type": "string"}, "to": {"type": "string"},
+                                                              "speaker_src": {"type": "string"}, "to_src": {"type": "string"},
+                                                              "level": {"type": "string", "enum": SPEECH_LEVELS}, "note": {"type": "string"}}}},
         "people": {"type": "array", "items": {"type": "object", "additionalProperties": False, "required": ["name", "desc"],
                                                "properties": {"name": {"type": "string"}, "desc": {"type": "string"}}}},
         "decide": {"type": "array", "items": {"type": "object", "additionalProperties": False,
@@ -303,7 +310,8 @@ def render_policy(d: dict) -> str:
     add("시대 어휘", ", ".join(f"{x['src']} = {x['ko']}" for x in d.get("era_words", [])) + ("." if d.get("era_words") else ""))
     if d.get("speech"):
         out.append(f"{n}. 말투: 인물 사이의 말투를 아래대로 지키고 한 장면 안에서 바꾸지 않습니다.")
-        out += [f" - {x['speaker']} → {x['to']}: {x['level']}" for x in d["speech"]]
+        out += [f" - {x['speaker']} → {x['to']}: {'도중에 바뀜' if x['level'] == '바뀜' else x['level']}"
+                + (f" ({x['note'].strip()})" if (x.get("note") or "").strip() else "") for x in d["speech"]]
         out.append(" - 여기에 없는 관계는 원칙 4를 따릅니다.")
     return "\n".join(out)
 
@@ -317,7 +325,81 @@ def render_decide(d: dict) -> str:
     return "\n".join(rows) or "(초안에서 사람이 정할 항목을 찾지 못했습니다)"
 
 
-def stage_prepare(W: Path, rows, book: dict, client, yes: bool, force: bool = False):
+def _norm(t: str) -> str:
+    t = re.sub(r"\s+", " ", (t or "").strip().lower())
+    return t[4:] if t.startswith("the ") else t
+
+
+VOTED = {"names": (lambda x: _norm(x["src"]), "ko"), "era_words": (lambda x: _norm(x["src"]), "ko"),
+         "catchphrases": (lambda x: _norm(x["src"]), "ko"),
+         "speech": (lambda x: _norm(x.get("speaker_src") or x["speaker"]) + " → " + _norm(x.get("to_src") or x["to"]), "level")}
+STATUS_KO = {"unanimous": "모두 일치", "majority": "다수결", "split": "갈림(과반 없음)", "single": "한 번만 나옴"}
+
+
+def merge_drafts(drafts: list) -> tuple:
+    """초안 여러 개 → 다수결로 합친 초안 하나와 개표 기록.
+    표를 셀 수 있는 것(이름·시대 어휘·말버릇의 번역어, 인물 쌍의 말투)만 센다. 글로 된 항목(책 소개, 서술, 호칭, 관계어,
+    인물 관계, 사람이 정할 항목)은 셀 수 없어서 다수결 결과와 가장 많이 일치한 초안(기준 초안)의 것을 쓴다.
+    한 초안에만 나온 항목: 이름·시대 어휘·말투는 넣고, 말버릇은 뺀다(잘못 잡은 말버릇은 번역을 고정시켜 해롭다)."""
+    from collections import Counter
+    N = len(drafts)
+    tally = {}
+    for kind, (keyf, vf) in VOTED.items():
+        seen = {}
+        for i, d in enumerate(drafts):
+            got = set()
+            for x in d.get(kind, []):
+                k = keyf(x)
+                if not k or k in got:
+                    continue
+                got.add(k); seen.setdefault(k, []).append((i, x))
+        rows = []
+        for k, lst in seen.items():
+            c = Counter((x[vf] or "").strip() for _, x in lst)
+            top, n = c.most_common(1)[0]
+            status = ("single" if len(lst) == 1 else "unanimous" if len(c) == 1 and len(lst) == N
+                      else "majority" if n > N / 2 else "split")
+            rows.append({"key": k, "listed": len(lst), "votes": dict(c), "top": top, "status": status, "items": lst})
+        tally[kind] = rows
+    agree = Counter()
+    for kind, (_, vf) in VOTED.items():
+        for r in tally[kind]:
+            if r["status"] in ("unanimous", "majority"):
+                for i, x in r["items"]:
+                    agree[i] += (x[vf] or "").strip() == r["top"]
+    base = max(range(N), key=lambda i: (agree[i], -i))
+    out = {k: drafts[base].get(k) for k in ("book_intro", "narration", "address", "relations", "people")}
+    out["decide"] = list(drafts[base].get("decide", []))
+    report = {"n_runs": N, "base_run": base + 1, "agree_with_majority": {str(i + 1): agree[i] for i in range(N)}, "counts": {}, "items": {}}
+    label = {"names": "이름 표기", "era_words": "시대 어휘", "catchphrases": "말버릇", "speech": "말투"}
+    for kind, (keyf, vf) in VOTED.items():
+        rows = sorted(tally[kind], key=lambda r: (min(i for i, _ in r["items"]) != base, min(i for i, _ in r["items"])))
+        chosen, rep_rows = [], []
+        for r in rows:
+            by = {i: x for i, x in r["items"]}
+            if r["status"] in ("unanimous", "majority"):
+                val = r["top"]
+            else:
+                val = (by[base] if base in by else r["items"][0][1])[vf].strip()
+            src = next((x for i, x in sorted(r["items"], key=lambda t: (t[0] != base, t[0])) if (x[vf] or "").strip() == val), r["items"][0][1])
+            keep = not (kind == "catchphrases" and r["status"] == "single")
+            if keep:
+                chosen.append(dict(src, **{vf: val}))
+            shown = f"{src['speaker']} → {src['to']}" if kind == "speech" else src["src"]
+            rep_rows.append({"item": shown, "chosen": val if keep else None, "votes": r["votes"], "listed": r["listed"], "status": r["status"]})
+            if r["status"] in ("majority", "split") and len(r["votes"]) > 1:
+                out["decide"].append({"item": f"{label[kind]}: {shown}", "options": " / ".join(r["votes"]),
+                                      "draft_choice": val, "evidence_ids": [],
+                                      "why": f"자동 초안 {N}개가 서로 달랐습니다(" + ", ".join(f"{v} {n}표" for v, n in r["votes"].items())
+                                             + (f", {N - r['listed']}개는 이 항목을 적지 않음" if r["listed"] < N else "") + "). "
+                                             + ("다수결로 정했습니다." if r["status"] == "majority" else "과반이 없어 기준 초안의 것을 썼습니다.")})
+        out[kind] = chosen
+        report["items"][kind] = rep_rows
+        report["counts"][kind] = dict(Counter(r["status"] for r in rep_rows))
+    return out, report
+
+
+def stage_prepare(W: Path, rows, book: dict, client, yes: bool, force: bool = False, n_runs: int = 1):
     """Claude가 원문을 읽고 방침 초안을 만든다. 작업 폴더에 이미 있는 파일은 덮어쓰지 않는다."""
     if (W / "policy_translate.txt").exists() and not force:
         say("0 준비: 작업 폴더에 방침이 있어 건너뜁니다(policy_translate.txt)")
@@ -339,19 +421,43 @@ def stage_prepare(W: Path, rows, book: dict, client, yes: bool, force: bool = Fa
         head = "\n".join(f"{k}: {v}" for k, v in conf.items() if v)
         text = f"[책 정보]\n{head or '(없음)'}\n\n[원문]" + "\n".join(lines)
         say(f"0 준비: 원문 {len(sents)}문장({n:,}자)을 읽혀 방침 초안을 만듭니다")
-        confirm_cost(1, n / 3.0 * 2e-6 + 0.2, "준비 비용(대략)", yes, client)
-        req = {"model": MODEL, "max_tokens": 16000, "system": PREPARE_SYSTEM,
-               "messages": [{"role": "user", "content": text}],
-               "output_config": {"format": {"type": "json_schema", "schema": PREPARE_SCHEMA}, "effort": "medium"}}
+        n_runs = max(1, n_runs)
+        tok = n / 2.4                                  # 12/9 실측: 26만 자 → 약 10.9만 토큰
+        est = tok * 2e-6 * (1 if n_runs == 1 else 1.25 + 0.1 * (n_runs - 1)) + 0.05 * n_runs
+        confirm_cost(n_runs, est / n_runs, f"준비 비용(대략, 초안 {n_runs}개)", yes, client)
         from bridgecore.runner import _dump, _get
-        resp = client.messages.create(**req)
+        # 초안을 여러 개 만들 때는 같은 원문을 되풀이해 보내므로 캐시를 써서 둘째부터 입력 비용을 줄인다(차례로 부름)
+        block = {"type": "text", "text": text}
+        if n_runs > 1:
+            block["cache_control"] = {"type": "ephemeral"}
+        req = {"model": MODEL, "max_tokens": 16000, "system": PREPARE_SYSTEM,
+               "messages": [{"role": "user", "content": [block]}],
+               "output_config": {"format": {"type": "json_schema", "schema": PREPARE_SCHEMA}, "effort": "medium"}}
         outp.parent.mkdir(parents=True, exist_ok=True)
-        (W / "out/0_prepare_raw.json").write_text(_dump(resp) if not isinstance(resp, dict) else json.dumps(resp, ensure_ascii=False), encoding="utf-8")
-        parts = [_get(b, "text") or "" for b in (_get(resp, "content") or []) if _get(b, "type") == "text"]
-        if _get(resp, "stop_reason") == "max_tokens":
-            sys.exit("0 준비: 답이 길어 잘렸습니다(max_tokens). 다시 실행해 보세요.")
-        draft = json.loads("".join(parts))
-        outp.write_text(json.dumps(draft, ensure_ascii=False, indent=1), encoding="utf-8")
+        drafts = []
+        for i in range(1, n_runs + 1):
+            tag = "" if n_runs == 1 else f"_run{i}"
+            one = W / f"out/0_prepare{tag}.json"
+            if n_runs > 1 and one.exists() and not force:
+                drafts.append(json.loads(one.read_text(encoding="utf-8"))); continue
+            resp = client.messages.create(**req)
+            (W / f"out/0_prepare{tag}_raw.json").write_text(_dump(resp) if not isinstance(resp, dict) else json.dumps(resp, ensure_ascii=False), encoding="utf-8")
+            parts = [_get(b, "text") or "" for b in (_get(resp, "content") or []) if _get(b, "type") == "text"]
+            if _get(resp, "stop_reason") == "max_tokens":
+                sys.exit("0 준비: 답이 길어 잘렸습니다(max_tokens). 다시 실행해 보세요.")
+            d = json.loads("".join(parts))
+            one.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+            drafts.append(d)
+            if n_runs > 1:
+                say(f"  초안 {i}/{n_runs}: 이름 {len(d.get('names', []))} · 말투 {len(d.get('speech', []))}쌍")
+        if n_runs == 1:
+            draft = drafts[0]
+        else:
+            draft, votes = merge_drafts(drafts)
+            (W / "out/0_prepare_votes.json").write_text(json.dumps(votes, ensure_ascii=False, indent=1), encoding="utf-8")
+            outp.write_text(json.dumps(draft, ensure_ascii=False, indent=1), encoding="utf-8")
+            say(f"  다수결: 기준 초안 {votes['base_run']}번 · " + " · ".join(
+                f"{k} {dict((STATUS_KO[a], b) for a, b in c.items())}" for k, c in votes["counts"].items()))
     conf = book.get("conf", {})
     made = []
 
@@ -739,7 +845,7 @@ class FakeAPI:
             self.calls.append(("prepare", ""))
             out = {"book_intro": "가짜 책 소개입니다.", "narration": "1인칭 서술, '-다'체", "names": [{"src": "Gatsby", "ko": "개츠비"}],
                    "address": ["Mr. ○○은 \"○○ 씨\"로 옮깁니다."], "relations": [], "catchphrases": [{"who": "개츠비", "src": "old sport", "ko": "친구"}],
-                   "era_words": [], "speech": [{"speaker": "닉", "to": "톰", "level": "반말"}],
+                   "era_words": [], "speech": [{"speaker": "닉", "to": "톰", "speaker_src": "Nick", "to_src": "Tom", "level": "반말", "note": ""}],
                    "people": [{"name": "닉", "desc": "이야기를 들려주는 사람"}],
                    "decide": [{"item": "old sport의 번역", "options": "친구 / 형씨", "draft_choice": "친구", "why": "가짜 이유", "evidence_ids": ["S000729"]}]}
         elif "axes" in schema.get("properties", {}):
@@ -784,7 +890,8 @@ def init_gatsby(W: Path):
 
 
 def run(W: Path, chapters=None, limit=0, mt_kind="gemma", api_kind="live", bs=4, workers=4, yes=False,
-        use_triage=True, spec="v0", stop_after=None, replay=None, client=None, edit=False, redo_prepare=False) -> dict:
+        use_triage=True, spec="v0", stop_after=None, replay=None, client=None, edit=False, redo_prepare=False,
+        prepare_runs=1) -> dict:
     W = Path(W)
     rows = G.read_jsonl(W / "sentences.jsonl")
     allb, idx = gt.blocks(rows, set(chapters) if chapters else None)
@@ -811,7 +918,7 @@ def run(W: Path, chapters=None, limit=0, mt_kind="gemma", api_kind="live", bs=4,
             return True
         return False
 
-    stage_prepare(W, rows, book, client, yes, redo_prepare)
+    stage_prepare(W, rows, book, client, yes, redo_prepare, prepare_runs)
     if stop("prepare"):
         return {}
     pol_t, pol_e = read_opt(W / "policy_translate.txt"), read_opt(W / "policy_engine.md")
@@ -856,6 +963,7 @@ def main(argv=None):
     ap.add_argument("--spec", default="v0", help="선별 사양(이름 또는 폴더)")
     ap.add_argument("--edit", action="store_true", help="한국어 편집 단계를 실행(기본은 끔)")
     ap.add_argument("--redo-prepare", action="store_true", help="준비 단계를 다시 하고 방침 파일을 새 초안으로 덮어씀")
+    ap.add_argument("--prepare-runs", type=int, default=1, help="준비 단계에서 초안을 이 수만큼 만들어 다수결로 합침(기본 1)")
     ap.add_argument("--stop-after", choices=STAGES[:-1], help="이 단계까지만 실행")
     ap.add_argument("--bs", type=int, default=4); ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--yes", action="store_true", help="비용 확인 질문 없이 진행")
@@ -866,7 +974,7 @@ def main(argv=None):
     if not (W / "sentences.jsonl").exists():
         sys.exit(f"{W}/sentences.jsonl 이 없습니다. 개츠비라면 --init-gatsby 로 먼저 채우세요.")
     run(W, a.chapters.split(",") if a.chapters else None, a.limit, a.mt, a.api, a.bs, a.workers, a.yes,
-        not a.no_triage, a.spec, a.stop_after, edit=a.edit, redo_prepare=a.redo_prepare)
+        not a.no_triage, a.spec, a.stop_after, edit=a.edit, redo_prepare=a.redo_prepare, prepare_runs=a.prepare_runs)
 
 
 if __name__ == "__main__":
