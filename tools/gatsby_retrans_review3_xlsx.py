@@ -1,6 +1,6 @@
 """재번역 전후 확인(3차): 선별 단계가 처음 보는 문장에서도 맞는지 본다. 2026-12-09.
 
-    python tools/gatsby_retrans_review3_xlsx.py <폼.xlsx> <정답키.xlsx>
+    python tools/gatsby_retrans_review3_xlsx.py <폼.xlsx> <정답키.xlsx> [문장 수, 기본 40]
 
 대상: 재번역으로 실제 바뀐 142문장 가운데 사람이 아직 안 본 62문장.
       선별 단계(사양 v0, 두 번 실행)가 한 번이라도 '고침'으로 본 문장 전부 + '유지' 문장에서 무작위로 채워 40문장.
@@ -27,7 +27,9 @@ def jl(p):
     return [json.loads(x) for x in open(p, encoding="utf-8")]
 
 
-def main(out_form, out_key):
+def main(out_form, out_key, n=None):
+    global N3
+    N3 = int(n or N3)
     rev = {r["id"]: r for r in csv.DictReader(open(D + "retrans/review_claude_pipe_policy_next5.tsv", encoding="utf-8"), delimiter="\t")}
     re_ = {r["id"]: r for r in jl(D + "retrans/retrans_reason_pipe_policy_next5.jsonl")}
     seen = {r["id"] for r in jl(D + "retrans/human_check_80_2026-12-02.jsonl")}
@@ -106,4 +108,4 @@ def main(out_form, out_key):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    main(*sys.argv[1:4])
