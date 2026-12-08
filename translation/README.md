@@ -39,3 +39,4 @@ python translation/en2ko_pipeline.py --work WORK --chapters I                   
 - `--hold-for-review`를 주면 사람이 볼 항목이 있을 때 번역 전에 멈춘다. 방침 파일을 고치거나 그대로 두고 같은 명령으로 다시 실행하면 진행한다.
 - 한국어 편집은 `--edit`를 줄 때만 실행한다.
 - 아직 GPU에서 돌려 보지 않았다. Gemma가 하는 번역·재번역·편집은 가짜 응답으로 연결만 확인했다.
+- GPU 서버에서 돌릴 때는 `python tools/gpu_day/make_bundle.py`로 묶음을 만들어 올리고 `GPU_DAY.md`의 순서대로 `bash gpu_day.sh check → smoke → a`를 실행한다.
