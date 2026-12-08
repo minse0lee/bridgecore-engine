@@ -1,0 +1,20 @@
+{
+ "type": "object",
+ "properties": {
+  "decision": {
+   "type": "string",
+   "enum": [
+    "고침",
+    "유지"
+   ]
+  },
+  "reason": {
+   "type": "string"
+  }
+ },
+ "required": [
+  "decision",
+  "reason"
+ ],
+ "additionalProperties": false
+}
