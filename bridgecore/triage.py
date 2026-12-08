@@ -93,3 +93,62 @@ def is_fix(spec: dict, out: dict | None) -> bool | None:
     if not out or spec["decision_key"] not in out:
         return None
     return out[spec["decision_key"]] in spec["fix_values"]
+
+
+def run_items(client, spec: dict, book_intro: str, people: str, texts: dict[str, str], model: str,
+              out_dir: Path, workers: int = 4, log=print, extra_meta: dict | None = None) -> dict[str, dict]:
+    """문장 id → 입력 글(render_item 결과)을 받아 문장마다 호출한다. 결과는 out_dir/outputs.jsonl에 쌓고,
+    오류 없이 판정된 문장은 다시 부르지 않는다. 돌려주는 값: id → 기록(output, fix, errors, usage)."""
+    import time
+    from concurrent.futures import ThreadPoolExecutor
+
+    from .runner import USAGE_KEYS, _dump, _get
+
+    out_dir = Path(out_dir)
+    (out_dir / "raw").mkdir(parents=True, exist_ok=True)
+    fp = fingerprint(spec, book_intro, people)
+    mp = out_dir / "meta.json"
+    if mp.exists() and json.loads(mp.read_text(encoding="utf-8")).get("fingerprint") != fp:
+        raise SystemExit(f"같은 폴더에 다른 사양의 결과가 있습니다: {out_dir}")
+    mp.write_text(json.dumps({"spec": spec["name"], "fingerprint": fp, "model": model, "n": len(texts), "effort": "medium",
+                              **(extra_meta or {})},
+                             ensure_ascii=False, indent=1), encoding="utf-8")
+    reqs = {i: build_request(spec, book_intro, people, t, model) for i, t in texts.items()}
+    with open(out_dir / "requests.jsonl", "w", encoding="utf-8") as f:
+        for i in texts:
+            f.write(json.dumps({"id": i, "request": reqs[i]}, ensure_ascii=False) + "\n")
+    op, done = out_dir / "outputs.jsonl", {}
+    if op.exists():
+        for line in open(op, encoding="utf-8"):
+            r = json.loads(line)
+            if r.get("output") and not r.get("errors") and r["id"] in texts:
+                done[r["id"]] = r
+    todo = [i for i in texts if i not in done]
+    if client is None:                      # 요청만 만든다
+        return done
+
+    def one(i):
+        t0 = time.time()
+        try:
+            resp = client.messages.create(**reqs[i])
+        except Exception as e:
+            return {"id": i, "output": None, "fix": None, "errors": [f"API 오류 {e.__class__.__name__}: {e}"], "usage": None}
+        (out_dir / "raw" / f"{i}.json").write_text(_dump(resp), encoding="utf-8")
+        parts = [_get(b, "text") or "" for b in (_get(resp, "content") or []) if _get(b, "type") == "text"]
+        output, errs = parse_output(spec, "".join(parts)) if parts else (None, ["text 블록 없음"])
+        if _get(resp, "stop_reason") == "max_tokens":
+            errs.append("max_tokens에서 잘림")
+        u = _get(resp, "usage")
+        usage = {k: (_get(u, k) or 0) for k in USAGE_KEYS} if u is not None else None
+        return {"id": i, "model": _get(resp, "model"), "output": output, "fix": is_fix(spec, output),
+                "errors": errs, "usage": usage, "seconds": round(time.time() - t0, 1)}
+
+    with ThreadPoolExecutor(max(1, workers)) as ex, open(op, "a", encoding="utf-8") as f:
+        for n, rec in enumerate(ex.map(one, todo), 1):
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n"); f.flush()
+            u = rec.get("usage") or {}
+            what = "오류 " + rec["errors"][0][:80] if rec["errors"] else (rec["output"] or {}).get(spec["decision_key"])
+            log(f"[{n}/{len(todo)}] {rec['id']} {what} · in {u.get('input_tokens', 0)} out {u.get('output_tokens', 0)}")
+            if not rec["errors"]:
+                done[rec["id"]] = rec
+    return done

@@ -18,3 +18,20 @@
 - `06_개츠비번역_gemma_설정실험.ipynb`: 문맥 문단 수(2→5)·생각 모드 실험, 설정마다 결과 저장 (`build_notebook_06.py`)
 - `07_학습_gemma4_31b_QLoRA.ipynb`: Gemma 4 31B QLoRA 학습(A100 40GB, `splits_v1` 같은 데이터, 개츠비와 같은 문단+JSON 형식), 학습 전후 비교·AI Hub 평가 500 chrF (`build_notebook_07.py`, 실제 GPU 미검증)
 - `09_검증엔진_gemma4_31b_dev100.ipynb` (`build_notebook_09.py`): Gemma 4 31B를 검증엔진으로 — 골든셋 dev 100 판정. 입력·변환은 `tools/gemma_judge_io.py`
+
+
+---
+
+# 영→한 파이프라인 한 번에 실행 (시험판, 2026-12-09)
+
+`en2ko_pipeline.py`가 번역 → 검증 → 선별 → 재번역 → 최종 확인 → 산출을 차례로 실행한다. 파일 머리말에 작업 폴더 구성과 단계별 결과 파일이 적혀 있다.
+
+```bash
+python translation/en2ko_pipeline.py --work WORK --init-gatsby                       # 작업 폴더를 개츠비 자료로 채움
+python translation/en2ko_pipeline.py --work WORK --chapters I --mt fake --api fake   # 모델·API 없이 연결만 확인
+python translation/en2ko_pipeline.py --work WORK --chapters I                        # 실제 실행: GPU 서버 + .env의 API 키
+```
+
+- 끊기면 같은 명령으로 다시 실행한다. 끝난 단계와 문장은 다시 하지 않는다.
+- 비용이 드는 단계(검증, 선별, 재검증) 앞에서 예상 비용을 보여 주고 묻는다. `--yes`를 주면 묻지 않는다.
+- 아직 GPU에서 돌려 보지 않았다. 준비(방침 자동 초안)와 한국어 편집 단계는 없다.

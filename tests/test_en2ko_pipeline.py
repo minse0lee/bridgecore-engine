@@ -1,0 +1,97 @@
+"""영→한 파이프라인(translation/en2ko_pipeline.py): 모델·API 없이 연결을 확인하고, 기록된 개츠비 결과와 대조한다."""
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "translation"))
+import en2ko_pipeline as PL  # noqa: E402
+
+D = ROOT / "data/book/gatsby"
+
+
+def _work(tmp_path):
+    W = tmp_path / "w"
+    PL.init_gatsby(W)
+    return W
+
+
+def test_fake_end_to_end_and_resume(tmp_path):
+    W = _work(tmp_path)
+    api = PL.FakeAPI()
+    s = PL.run(W, ["I"], limit=40, mt_kind="fake", client=api)
+    assert s["sentences"] == 108 and s["flagged"] == 8 and s["selected"] == 1 and s["status"] == {"처음 번역": 107, "채택": 1}
+    for f in ("1_translation.jsonl", "2_flags.jsonl", "3_selected.jsonl", "4_retrans.jsonl", "6_final.jsonl",
+              "7_번역본.xlsx", "7_translation.jsonl", "7_정해야_할_것.md", "7_요약.json", "7_검증보고서_poc.html"):
+        assert (W / "out" / f).exists(), f
+    fin = {r["id"]: r for r in PL.jl(W / "out/6_final.jsonl")}
+    got = [r for r in fin.values() if r["status"] == "채택"]
+    assert got[0]["mt"].startswith("재번역:") and all(r["mt"].startswith("번역:") for r in fin.values() if r["status"] != "채택")
+    n = len(api.calls)
+    s2 = PL.run(W, ["I"], limit=40, mt_kind="fake", client=api)       # 이어하기: 새 호출이 없어야 한다
+    assert len(api.calls) == n and s2 == s
+
+
+def test_no_triage_retranslates_every_flag_and_reverts_when_still_flagged(tmp_path):
+    W = _work(tmp_path)
+    s = PL.run(W, ["I"], limit=40, mt_kind="fake", client=PL.FakeAPI(), use_triage=False)
+    assert s["selected"] == 8 and s["status"] == {"처음 번역": 100, "채택": 4, "되돌림": 4}     # 'never'가 든 문장은 재검증에서도 짚인다
+    rev = [r for r in PL.jl(W / "out/6_final.jsonl") if r["status"] == "되돌림"]
+    assert all(r["mt"].startswith("번역:") and "재검증에서도 짚임" in r["why"] for r in rev)
+    text = (W / "out/7_정해야_할_것.md").read_text(encoding="utf-8")
+    assert all(r["id"] in text for r in rev)
+
+
+def test_code_checks():
+    en = "“Yes,” he said."
+    assert PL.code_checks(en, "“네,” 그가 말했다.", "“그래요,” 그가 말했다.", []) == []
+    assert PL.code_checks(en, "“네,” 그가 말했다.", "네, 그가 말했다.", [])[0].startswith("따옴표가 줄어듦")
+    assert PL.code_checks("He left.", "그는 떠났다.", "그가 떠났다.", []) == []          # 원문에 따옴표가 없으면 보지 않는다
+    terms = [("old sport", "친구")]
+    assert PL.code_checks("Hello, old sport.", "안녕, 친구.", "안녕, 형씨.", terms) == ["정한 번역어 '친구'(old sport)가 빠짐"]
+    assert PL.code_checks("Hello, old sport.", "안녕하세요.", "안녕.", terms) == []      # 기존 번역에도 없던 것은 따지지 않는다
+    assert PL.code_checks("Hi.", "안녕.", " ", []) == ["번역이 비어 있음"]
+
+
+def test_prompts_keep_the_tested_translation_prompt_and_add_quote_rule():
+    pol = PL.P.POLICY.strip()
+    assert PL.translate_system(pol) == PL.P.system_text(PL.gt, "policy_next5")
+    assert PL.translate_system("") == PL.gt.SYSTEM + PL.gt.FORMAT
+    assert PL.KEEP_QUOTES in PL.retrans_system(pol) and PL.R.REVISE["reason"] in PL.retrans_system(pol)
+
+
+def test_stages_reproduce_recorded_gatsby_results():
+    """기록된 번역(11/28, 방침+뒤 문맥)을 넣으면 검증 문항·짚인 문장·선별 입력이 기록과 같아야 한다(1·3장)."""
+    rows = PL.G.read_jsonl(D / "sentences.jsonl")
+    allb, idx = PL.gt.blocks(rows, {"I", "III"})
+    mt = {r["id"]: r["mt"] for r in PL.jl(D / "mt/policy_policy_next5.jsonl")}
+    table = PL.sentence_table(allb, idx, mt)
+    assert len(table) == 638
+    conf = {"자료명": "The Great Gatsby", "저자·기관": "F. Scott Fitzgerald", "장르": "출판 콘텐츠",
+            "출처": "Project Gutenberg #64317 (1925, 퍼블릭 도메인)", "목적": "책의 내용과 서술의 기능을 이해", "매체": "출판물 본문"}
+    pol = (D / "profile/gatsby_policy_for_engine_v0.md").read_text(encoding="utf-8").strip()
+    items = {it["item_id"]: it for it in PL.V.build_items(table, conf, pol, 5)}
+    ref = [r for r in PL.jl(D / "eval/pipe_policy_next5__target603_prev5next5_policysys.jsonl") if r["book_sentence_id"] in items]
+    fields = ("doc_info", "brief", "src_paragraph", "tgt_paragraph", "src", "tgt", "system_extra")
+    assert len(ref) == 300 and all(items[r["book_sentence_id"]].get(f) == r.get(f) for r in ref for f in fields)
+
+    # 짚인 문장: 기록된 엔진 결과를 넣으면 기록된 목록과 같다
+    from bridgecore.runner import latest_records
+    ref_items = PL.jl(D / "eval/pipe_policy_next5__target603_prev5next5.jsonl")
+    sid = {r["item_id"]: r["book_sentence_id"] for r in ref_items}
+    flags, noj = PL.flags_from(ref_items, latest_records(ROOT / "runs/gatsby_pipe_policy_next5_603_prev5next5"))
+    want = {r["id"]: r for r in PL.jl(D / "retrans/flags_pipe_policy_next5.jsonl")}
+    got = {sid[f["item_id"]]: f for f in flags}
+    assert set(got) == set(want) and all(got[i]["flags"] == want[i]["flags"] and got[i]["errors"] == want[i]["errors"] for i in want)
+
+    # 선별 입력: 12/9 실행 때 보낸 글과 같다
+    sent = {}
+    for run in ("triage_v0_seen", "triage_v0_unseen"):
+        for r in PL.jl(ROOT / "runs" / run / "requests.jsonl"):
+            sent[r["id"]] = r["request"]["messages"][0]["content"]
+    pos = {r["id"]: n for n, r in enumerate(table)}
+
+    def near(i, lo, hi):
+        return [{"en": table[k]["src"], "mt": table[k]["tgt"]} for k in range(pos[i] + lo, pos[i] + hi)
+                if 0 <= k < len(table) and k != pos[i] and table[k]["chapter"] == table[pos[i]]["chapter"]]
+    mine = {i: PL.triage.render_item(want[i], near(i, -5, 0), near(i, 1, 6)) for i in want if i in pos and i in sent}
+    assert len(mine) >= 60 and all(mine[i] == sent[i] for i in mine)
