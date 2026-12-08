@@ -1,0 +1,602 @@
+{
+ "book_intro": "F. 스콧 피츠제럴드가 1925년에 발표한 장편소설이다. 1922년 여름 롱아일랜드와 뉴욕을 배경으로, 화자 닉 캐러웨이가 이웃인 부자 개츠비의 몰락을 1인칭으로 회고한다.",
+ "narration": "1인칭 회고 서술, 서정적이고 아이러니한 어조의 '-다'체(문어체 평서문)",
+ "address": [
+  "Mr.·Mrs.·Miss + 성은 '씨'가 아니라 '~ 씨/부인/양'으로 옮긴다(예: 개츠비 씨, 윌슨 부인, 베이커 양).",
+  "닉과 톰, 데이지, 조던은 서로 이름을 부른다. 머틀과 닉은 술자리 뒤 이름으로 부른다.",
+  "개츠비는 거의 모든 상대를 'old sport'로 부르고 정중한 격식을 갖춘다.",
+  "하인은 개츠비에게 'sir'로 호칭한다(주인님/손님은 문맥에 맞게 처리)."
+ ],
+ "relations": [
+  "cousin: 데이지는 닉의 '육촌'(second cousin once removed)이나 본문에서는 '사촌'으로 통일한다.",
+  "sister: 캐서린은 머틀의 '동생'이다(S000432 'my sister Catherine'; 손위·손아래는 본문에 명시 없음).",
+  "great-uncle: 닉 집안 창업자는 '할아버지의 형제'이므로 '종조부'로 옮긴다.",
+  "Aunt Jordan: 패미가 조던을 부르는 말은 '조던 이모'로 한다."
+ ],
+ "people": [
+  {
+   "name": "닉 캐러웨이",
+   "desc": "화자. 중서부 출신 채권 판매원이고 개츠비의 이웃이며 데이지의 육촌이다."
+  },
+  {
+   "name": "제이 개츠비",
+   "desc": "본명 제임스 개츠. 데이지를 되찾으려 호화 저택을 산 신비로운 부자."
+  },
+  {
+   "name": "데이지 뷰캐넌",
+   "desc": "닉의 육촌, 톰의 아내. 개츠비의 옛 연인."
+  },
+  {
+   "name": "톰 뷰캐넌",
+   "desc": "데이지의 남편. 옛 대학 풋볼 선수이고 오만한 부자이며 머틀의 정부."
+  },
+  {
+   "name": "조던 베이커",
+   "desc": "데이지의 친구인 골프 선수. 닉과 연인 사이가 되며 부정직하다."
+  },
+  {
+   "name": "머틀 윌슨",
+   "desc": "조지의 아내이자 톰의 정부. 차에 치여 죽는다."
+  },
+  {
+   "name": "조지 윌슨",
+   "desc": "정비소 주인, 머틀의 남편. 아내의 죽음 후 개츠비를 쏜다."
+  },
+  {
+   "name": "캐서린",
+   "desc": "머틀의 동생."
+  },
+  {
+   "name": "마이어 울프심",
+   "desc": "도박꾼이자 개츠비의 사업 동료."
+  },
+  {
+   "name": "댄 코디",
+   "desc": "개츠비를 거두어 준 부유한 요트 주인."
+  },
+  {
+   "name": "헨리 C. 개츠",
+   "desc": "개츠비의 아버지."
+  },
+  {
+   "name": "클립스프링어",
+   "desc": "개츠비 집에 얹혀 사는 '식객'."
+  }
+ ],
+ "decide": [
+  {
+   "item": "닉과 조던의 말투",
+   "options": "처음부터 반말 / 처음 -요, 이후 반말 / 끝까지 -요",
+   "draft_choice": "처음 -요, 이후 반말",
+   "why": "처음 만난 사이에서 연인에 가까운 사이로 변하나 본문에 말투를 직접 알려 주는 단서는 없다.",
+   "evidence_ids": [
+    "S000147",
+    "S000906",
+    "S002949"
+   ]
+  },
+  {
+   "item": "닉과 개츠비의 말투",
+   "options": "닉이 계속 -요 / 반말로 변화 / 존대 유지",
+   "draft_choice": "처음 -요, 이후 반말",
+   "why": "닉은 개츠비를 '벗'으로 대하나 존대 여부는 판단할 수 없다.",
+   "evidence_ids": [
+    "S000714",
+    "S002552"
+   ]
+  },
+  {
+   "item": "old sport 번역",
+   "options": "여보게 / 친구 / 이보게, 형씨",
+   "draft_choice": "여보게",
+   "why": "작품 전체에서 쓰이는 영국식 격식체를 살리면서 톰의 비꼼과도 어울린다.",
+   "evidence_ids": [
+    "S000706",
+    "S002076"
+   ]
+  },
+  {
+   "item": "Mr. Gatz에 대한 호칭",
+   "options": "개츠 씨 / 개츠 노인 / 개츠비 씨 아버님",
+   "draft_choice": "개츠 씨",
+   "why": "본문에서 닉이 'Mr. Gatz'로 부르고 본인도 'Gatz is my name'이라 한다.",
+   "evidence_ids": [
+    "S002773",
+    "S002774"
+   ]
+  },
+  {
+   "item": "cousin 번역",
+   "options": "사촌 / 육촌",
+   "draft_choice": "사촌",
+   "why": "원문은 second cousin once removed이나 대화에서는 'cousin'으로만 쓰여 한국어 독자에게 자연스럽다.",
+   "evidence_ids": [
+    "S000078",
+    "S000255"
+   ]
+  },
+  {
+   "item": "Owl Eyes 표기",
+   "options": "올빼미 눈 / 올빼미 눈 안경 / 아울아이즈",
+   "draft_choice": "올빼미 눈",
+   "why": "별명이므로 뜻으로 옮기는 것이 의미 전달에 낫다.",
+   "evidence_ids": [
+    "S000830",
+    "S002917"
+   ]
+  },
+  {
+   "item": "인종·민족 비하 표현의 번역 수위",
+   "options": "원문 그대로 옮김 / 순화 / 주석 병기",
+   "draft_choice": "원문 수위 유지",
+   "why": "인물의 편견을 드러내는 장치이므로 완화하면 서술 의도가 흐려진다.",
+   "evidence_ids": [
+    "S000196",
+    "S000533",
+    "S001030"
+   ]
+  },
+  {
+   "item": "이름 표기: Michaelis",
+   "options": "미컬리스 / 미카엘리스",
+   "draft_choice": "미컬리스",
+   "evidence_ids": [],
+   "why": "자동 초안 3개가 서로 달랐습니다(미컬리스 2표, 미카엘리스 1표). 다수결로 정했습니다."
+  },
+  {
+   "item": "시대 어휘: drugstore",
+   "options": "약국 겸 잡화점 / 약국",
+   "draft_choice": "약국",
+   "evidence_ids": [],
+   "why": "자동 초안 3개가 서로 달랐습니다(약국 겸 잡화점 1표, 약국 1표, 1개는 이 항목을 적지 않음). 과반이 없어 기준 초안의 것을 썼습니다."
+  },
+  {
+   "item": "시대 어휘: hydroplane",
+   "options": "수상비행정 / 수상비행기",
+   "draft_choice": "수상비행기",
+   "evidence_ids": [],
+   "why": "자동 초안 3개가 서로 달랐습니다(수상비행정 1표, 수상비행기 1표, 1개는 이 항목을 적지 않음). 과반이 없어 기준 초안의 것을 썼습니다."
+  },
+  {
+   "item": "말투: 닉 → 조던",
+   "options": "반말 / 바뀜",
+   "draft_choice": "반말",
+   "evidence_ids": [],
+   "why": "자동 초안 3개가 서로 달랐습니다(반말 2표, 바뀜 1표). 다수결로 정했습니다."
+  },
+  {
+   "item": "말투: 조던 → 닉",
+   "options": "반말 / 바뀜",
+   "draft_choice": "바뀜",
+   "evidence_ids": [],
+   "why": "자동 초안 3개가 서로 달랐습니다(반말 1표, 바뀜 2표). 다수결로 정했습니다."
+  },
+  {
+   "item": "말투: 개츠비 → 데이지",
+   "options": "반말 / -요 / 바뀜",
+   "draft_choice": "-요",
+   "evidence_ids": [],
+   "why": "자동 초안 3개가 서로 달랐습니다(반말 1표, -요 1표, 바뀜 1표). 과반이 없어 기준 초안의 것을 썼습니다."
+  },
+  {
+   "item": "말투: 데이지 → 개츠비",
+   "options": "반말 / 바뀜",
+   "draft_choice": "반말",
+   "evidence_ids": [],
+   "why": "자동 초안 3개가 서로 달랐습니다(반말 2표, 바뀜 1표). 다수결로 정했습니다."
+  }
+ ],
+ "names": [
+  {
+   "src": "Mr. McKee",
+   "ko": "맥키"
+  },
+  {
+   "src": "Owl Eyes",
+   "ko": "올빼미 눈"
+  },
+  {
+   "src": "Mr. Sloane",
+   "ko": "슬론"
+  },
+  {
+   "src": "Pammy",
+   "ko": "패미"
+  },
+  {
+   "src": "Gatsby",
+   "ko": "개츠비"
+  },
+  {
+   "src": "Jay Gatsby",
+   "ko": "제이 개츠비"
+  },
+  {
+   "src": "James Gatz",
+   "ko": "제임스 개츠"
+  },
+  {
+   "src": "Nick Carraway",
+   "ko": "닉 캐러웨이"
+  },
+  {
+   "src": "Daisy",
+   "ko": "데이지"
+  },
+  {
+   "src": "Tom Buchanan",
+   "ko": "톰 뷰캐넌"
+  },
+  {
+   "src": "Jordan Baker",
+   "ko": "조던 베이커"
+  },
+  {
+   "src": "Myrtle Wilson",
+   "ko": "머틀 윌슨"
+  },
+  {
+   "src": "George Wilson",
+   "ko": "조지 윌슨"
+  },
+  {
+   "src": "Meyer Wolfshiem",
+   "ko": "마이어 울프심"
+  },
+  {
+   "src": "Dan Cody",
+   "ko": "댄 코디"
+  },
+  {
+   "src": "Catherine",
+   "ko": "캐서린"
+  },
+  {
+   "src": "McKee",
+   "ko": "매키"
+  },
+  {
+   "src": "Klipspringer",
+   "ko": "클립스프링어"
+  },
+  {
+   "src": "Michaelis",
+   "ko": "미컬리스"
+  },
+  {
+   "src": "Henry C. Gatz",
+   "ko": "헨리 C. 개츠"
+  },
+  {
+   "src": "West Egg",
+   "ko": "웨스트에그"
+  },
+  {
+   "src": "East Egg",
+   "ko": "이스트에그"
+  },
+  {
+   "src": "Long Island",
+   "ko": "롱아일랜드"
+  },
+  {
+   "src": "New York",
+   "ko": "뉴욕"
+  },
+  {
+   "src": "Louisville",
+   "ko": "루이빌"
+  },
+  {
+   "src": "Chicago",
+   "ko": "시카고"
+  },
+  {
+   "src": "Plaza Hotel",
+   "ko": "플라자 호텔"
+  },
+  {
+   "src": "Doctor T. J. Eckleburg",
+   "ko": "T. J. 에클버그 박사"
+  },
+  {
+   "src": "Oxford",
+   "ko": "옥스퍼드"
+  },
+  {
+   "src": "New Haven",
+   "ko": "뉴헤이븐"
+  },
+  {
+   "src": "Sloane",
+   "ko": "슬론"
+  },
+  {
+   "src": "Ewing",
+   "ko": "유잉"
+  },
+  {
+   "src": "valley of ashes",
+   "ko": "잿더미 계곡"
+  },
+  {
+   "src": "Montenegro",
+   "ko": "몬테네그로"
+  }
+ ],
+ "era_words": [
+  {
+   "src": "bootlegger",
+   "ko": "밀주업자"
+  },
+  {
+   "src": "roadster",
+   "ko": "로드스터"
+  },
+  {
+   "src": "coupé",
+   "ko": "쿠페"
+  },
+  {
+   "src": "highball",
+   "ko": "하이볼"
+  },
+  {
+   "src": "gin rickey",
+   "ko": "진 리키"
+  },
+  {
+   "src": "bond business",
+   "ko": "채권업"
+  },
+  {
+   "src": "the Great War",
+   "ko": "세계대전"
+  },
+  {
+   "src": "Town Tattle",
+   "ko": "타운 태틀"
+  },
+  {
+   "src": "drugstore",
+   "ko": "약국"
+  },
+  {
+   "src": "hydroplane",
+   "ko": "수상비행기"
+  },
+  {
+   "src": "mint julep",
+   "ko": "민트 줄렙"
+  },
+  {
+   "src": "flapper-era bob",
+   "ko": "단발머리"
+  },
+  {
+   "src": "rotogravure",
+   "ko": "그라비어 화보"
+  },
+  {
+   "src": "negro",
+   "ko": "흑인"
+  },
+  {
+   "src": "Jew",
+   "ko": "유대인"
+  },
+  {
+   "src": "kike",
+   "ko": "유대놈"
+  }
+ ],
+ "catchphrases": [
+  {
+   "who": "개츠비",
+   "src": "old sport",
+   "ko": "여보게"
+  }
+ ],
+ "speech": [
+  {
+   "speaker": "닉",
+   "to": "개츠비",
+   "speaker_src": "Nick",
+   "to_src": "Gatsby",
+   "level": "바뀜",
+   "note": "초반 -요체, 친해진 뒤 반말에 가까워진다"
+  },
+  {
+   "speaker": "머틀",
+   "to": "윌슨",
+   "speaker_src": "Myrtle",
+   "to_src": "Wilson",
+   "level": "반말",
+   "note": "아내가 남편을 멸시한다"
+  },
+  {
+   "speaker": "개츠 씨",
+   "to": "닉",
+   "speaker_src": "Gatz",
+   "to_src": "Nick",
+   "level": "-요",
+   "note": "노인이 젊은이에게 하는 어눌한 말씨"
+  },
+  {
+   "speaker": "닉",
+   "to": "개츠 씨",
+   "speaker_src": "Nick",
+   "to_src": "Gatz",
+   "level": "-습니다",
+   "note": "연로한 조문객에게 공손하게"
+  },
+  {
+   "speaker": "닉",
+   "to": "데이지",
+   "speaker_src": "Nick",
+   "to_src": "Daisy",
+   "level": "반말",
+   "note": "육촌 사이이며 서로 편하게 말한다"
+  },
+  {
+   "speaker": "데이지",
+   "to": "닉",
+   "speaker_src": "Daisy",
+   "to_src": "Nick",
+   "level": "반말",
+   "note": ""
+  },
+  {
+   "speaker": "닉",
+   "to": "톰",
+   "speaker_src": "Nick",
+   "to_src": "Tom",
+   "level": "반말",
+   "note": "대학 동기"
+  },
+  {
+   "speaker": "톰",
+   "to": "닉",
+   "speaker_src": "Tom",
+   "to_src": "Nick",
+   "level": "반말",
+   "note": ""
+  },
+  {
+   "speaker": "닉",
+   "to": "조던",
+   "speaker_src": "Nick",
+   "to_src": "Jordan",
+   "level": "반말",
+   "note": "가까워지면서 편해짐"
+  },
+  {
+   "speaker": "조던",
+   "to": "닉",
+   "speaker_src": "Jordan",
+   "to_src": "Nick",
+   "level": "바뀜",
+   "note": "초반에는 -요체였다가 가까워지면서 반말로 바뀐다"
+  },
+  {
+   "speaker": "닉",
+   "to": "개츠비",
+   "speaker_src": "Gatsby",
+   "to_src": "Gatsby",
+   "level": "바뀜",
+   "note": "처음에는 -습니다/-요체의 격식, 친해진 뒤(4장 이후) 점차 -요체와 반말 혼용으로 변함"
+  },
+  {
+   "speaker": "개츠비",
+   "to": "닉",
+   "speaker_src": "Gatsby",
+   "to_src": "Nick",
+   "level": "-요",
+   "note": "격식 있고 정중한 말씨"
+  },
+  {
+   "speaker": "톰",
+   "to": "개츠비",
+   "speaker_src": "Tom",
+   "to_src": "Gatsby",
+   "level": "바뀜",
+   "note": "처음엔 -요체였다가 적대적이 되면서 반말로 바뀐다"
+  },
+  {
+   "speaker": "개츠비",
+   "to": "데이지",
+   "speaker_src": "Gatsby",
+   "to_src": "Daisy",
+   "level": "-요",
+   "note": "재회 직후 서먹한 -요체에서 친밀해져도 정중함을 유지한다"
+  },
+  {
+   "speaker": "데이지",
+   "to": "개츠비",
+   "speaker_src": "Daisy",
+   "to_src": "Gatsby",
+   "level": "반말",
+   "note": "옛 연인"
+  },
+  {
+   "speaker": "톰",
+   "to": "데이지",
+   "speaker_src": "Tom",
+   "to_src": "Daisy",
+   "level": "반말",
+   "note": ""
+  },
+  {
+   "speaker": "데이지",
+   "to": "톰",
+   "speaker_src": "Daisy",
+   "to_src": "Tom",
+   "level": "반말",
+   "note": ""
+  },
+  {
+   "speaker": "머틀",
+   "to": "톰",
+   "speaker_src": "Myrtle",
+   "to_src": "Tom",
+   "level": "반말",
+   "note": ""
+  },
+  {
+   "speaker": "톰",
+   "to": "머틀",
+   "speaker_src": "Tom",
+   "to_src": "Myrtle",
+   "level": "반말",
+   "note": ""
+  },
+  {
+   "speaker": "톰",
+   "to": "윌슨",
+   "speaker_src": "Tom",
+   "to_src": "Wilson",
+   "level": "반말",
+   "note": "우월한 위치에서 윽박지른다"
+  },
+  {
+   "speaker": "윌슨",
+   "to": "톰",
+   "speaker_src": "Wilson",
+   "to_src": "Tom",
+   "level": "-요",
+   "note": "굽실거리는 어조"
+  },
+  {
+   "speaker": "닉",
+   "to": "울프심",
+   "speaker_src": "Nick",
+   "to_src": "Wolfshiem",
+   "level": "-요",
+   "note": "연장자이자 처음 만난 사이"
+  },
+  {
+   "speaker": "울프심",
+   "to": "닉",
+   "speaker_src": "Wolfshiem",
+   "to_src": "Nick",
+   "level": "-요",
+   "note": "감상적이고 예스러운 말투"
+  },
+  {
+   "speaker": "닉",
+   "to": "개츠 씨",
+   "speaker_src": "Mr. Gatz",
+   "to_src": "Mr. Gatz",
+   "level": "-습니다",
+   "note": "연로한 고인의 부친에게 공손히"
+  },
+  {
+   "speaker": "개츠 씨",
+   "to": "닉",
+   "speaker_src": "Mr. Gatz",
+   "to_src": "Nick",
+   "level": "-요",
+   "note": "시골 노인의 어눌한 말투"
+  }
+ ]
+}

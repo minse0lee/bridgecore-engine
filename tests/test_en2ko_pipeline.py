@@ -156,7 +156,7 @@ def _draft(names, speech, catch=(), intro="소개"):
 
 
 def test_merge_drafts_majority_split_single():
-    d1 = _draft([("Nick", "닉"), ("Michaelis", "미컬리스")], [("닉", "데이지", "Nick", "Daisy", "반말"), ("닉", "톰", "Nick", "Tom", "반말")],
+    d1 = _draft([("Nick", "닉"), ("Michaelis", "미컬리스")], [("닉", "데이지", "Nick", "Daisy", "반말"), ("닉", "톰", "Tom", "Tom", "반말")],   # 영어 이름을 잘못 적은 항목
                 [("old sport", "이보게"), ("I'm p-paralyzed", "마비됐어")], intro="첫째")
     d2 = _draft([("Nick", "닉"), ("Michaelis", "미카엘리스"), ("the Owl Eyes", "올빼미 눈")],
                 [("닉 캐러웨이", "데이지", "nick", "Daisy", "-요"), ("닉", "톰", "Nick", "Tom", "반말")], [("old sport", "친구")], intro="둘째")
@@ -172,6 +172,7 @@ def test_merge_drafts_majority_split_single():
     assert [x["src"] for x in out["catchphrases"]] == ["old sport"]                       # 한 번만 나온 말버릇은 뺀다
     st = {r["item"]: r["status"] for k in rep["items"] for r in rep["items"][k]}
     assert st["old sport"] == "split" and st["닉 → 톰"] == "unanimous" and st["톰 → 윌슨"] == "single"
+    assert PL._norm("Mr. McKee") == PL._norm("McKee") == "mckee"                          # 경칭만 다른 것은 같은 항목
     owl = [r for r in rep["items"]["names"] if "Owl" in r["item"]][0]
     assert owl["status"] == "split" and owl["listed"] == 2                                # 'the'를 떼고 같은 항목으로 센다
     items = [x["item"] for x in out["decide"]]

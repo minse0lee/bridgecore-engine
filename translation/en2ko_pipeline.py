@@ -327,7 +327,7 @@ def render_decide(d: dict) -> str:
 
 def _norm(t: str) -> str:
     t = re.sub(r"\s+", " ", (t or "").strip().lower())
-    return t[4:] if t.startswith("the ") else t
+    return re.sub(r"^(the|mr\.?|mrs\.?|miss|ms\.?|dr\.?) ", "", t)      # 관사·경칭만 다른 것은 같은 항목으로 센다
 
 
 VOTED = {"names": (lambda x: _norm(x["src"]), "ko"), "era_words": (lambda x: _norm(x["src"]), "ko"),
@@ -343,6 +343,23 @@ def merge_drafts(drafts: list) -> tuple:
     한 초안에만 나온 항목: 이름·시대 어휘·말투는 넣고, 말버릇은 뺀다(잘못 잡은 말버릇은 번역을 고정시켜 해롭다)."""
     from collections import Counter
     N = len(drafts)
+    # 말하는 사람과 듣는 사람의 영어 이름이 같게 적힌 항목(모델의 실수)은 다른 항목에서 본 한국어→영어 이름 짝으로 바로잡는다
+    ko2src = {}
+    for d in drafts:
+        for x in d.get("speech", []):
+            if _norm(x.get("speaker_src")) != _norm(x.get("to_src")):
+                for ko, src in ((x["speaker"], x.get("speaker_src")), (x["to"], x.get("to_src"))):
+                    if src:
+                        ko2src.setdefault(ko.strip(), Counter())[_norm(src)] += 1
+    fixed = []
+    for d in drafts:
+        d = dict(d); sp = []
+        for x in d.get("speech", []):
+            if x.get("speaker_src") and _norm(x.get("speaker_src")) == _norm(x.get("to_src")) and x["speaker"].strip() != x["to"].strip():
+                x = dict(x, **{k + "_src": ko2src[x[k].strip()].most_common(1)[0][0] if x[k].strip() in ko2src else x[k] for k in ("speaker", "to")})
+            sp.append(x)
+        d["speech"] = sp; fixed.append(d)
+    drafts = fixed
     tally = {}
     for kind, (keyf, vf) in VOTED.items():
         seen = {}
