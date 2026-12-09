@@ -35,7 +35,7 @@ nano .env
 ```
 
 한 줄만 적는다: `ANTHROPIC_API_KEY=키값` → Ctrl+O, Enter, Ctrl+X.
-키는 채팅에 붙이지 말고 서버에서 직접 넣는다. 끝나면 9번에서 지운다.
+키는 채팅에 붙이지 말고 서버에서 직접 넣는다. 끝나면 8번에서 지운다.
 
 ## 4. 모델 내려받기와 점검
 
@@ -64,7 +64,7 @@ bash gpu_day.sh status      # 진행 상황. 몇 분마다 다시 실행해서 �
 터미널을 닫아도 계속 돈다. 중간에 끊기면 `bash gpu_day.sh a`를 다시 실행한다(끝난 부분은 다시 하지 않는다).
 `status`에 `7 산출`이 보이면 끝이다.
 
-## 8. 결과 내려받기
+## 7. 결과 내려받기
 
 ```bash
 bash gpu_day.sh pack
@@ -72,7 +72,7 @@ bash gpu_day.sh pack
 
 만들어진 `gpu_day_result_*.zip` 하나를 내려받아 Claude에게 올린다. API 키 파일은 들어가지 않는다.
 
-## 9. 끝내기
+## 8. 끝내기
 
 ```bash
 rm -f .env work_*/.env
