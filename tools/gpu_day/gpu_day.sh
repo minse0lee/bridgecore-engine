@@ -2,8 +2,8 @@
 # GPU 서버에서 영→한 파이프라인을 돌리는 날 쓰는 스크립트. 묶음을 푼 폴더에서 실행한다. 순서는 GPU_DAY.md 참고.
 #   bash gpu_day.sh check      환경 점검(GPU, 패키지, API 키, 모델) + 모델 없이 연결 확인
 #   bash gpu_day.sh smoke      1장 앞 3문단만 실제로 끝까지(Gemma + Claude, 몇십 원) — 처음 돌리는 코드의 오류를 먼저 잡는다
-#   bash gpu_day.sh a          1장 전체: 사람이 정한 방침(v1) → 번역·검증·선별·재번역·최종 확인·한국어 편집·산출
-#   bash gpu_day.sh b          (선택) 1장 전체: 12/9 자동 초안(다수결) + 사람이 볼 5개만 사람이 정한 방침으로 같은 과정
+#   bash gpu_day.sh a          1장 전체: 자동 초안(다수결) + 규칙상 사람이 볼 항목만 사람 값 → 번역·검증·선별·재번역·최종 확인·한국어 편집·산출
+#   bash gpu_day.sh b          (계획에 없음, 필요할 때만) 1장 전체: 사람이 정한 방침 v1(11/28 + 12/9 수안님 결정)로 같은 과정
 #   bash gpu_day.sh status     진행 상황 보기
 #   bash gpu_day.sh pack       결과를 내려받을 파일 하나로 묶기(.env는 넣지 않음)
 # 모델·API 없이 흐름만 확인하려면 앞에 DRY=1 을 붙인다(예: DRY=1 bash gpu_day.sh smoke).
@@ -16,13 +16,13 @@ PL="$PY translation/en2ko_pipeline.py"
 EXTRA=""; [ "${DRY:-0}" = "1" ] && EXTRA="--mt fake --api fake"
 now() { date '+%H:%M'; }
 
-init_a() {   # 사람이 정한 방침(v1: 11/28 방침 + 12/9 수안님 결정)으로 작업 폴더 만들기
+init_human() {   # 사람이 정한 방침(v1: 11/28 방침 + 12/9 수안님 결정)으로 작업 폴더 만들기
   [ -f "$1/sentences.jsonl" ] || $PL --work "$1" --init-gatsby --gatsby-policy v1 || exit 1
 }
-init_b() {   # 12/9 자동 초안(다수결) + 사람이 볼 5개만 사람 값인 방침으로 작업 폴더 만들기
+init_auto() {   # 12/9 자동 초안(다수결) + 규칙상 사람이 볼 항목만 사람 값인 방침으로 작업 폴더 만들기
   if [ ! -f "$1/sentences.jsonl" ]; then
     mkdir -p "$1" && cp -r presets/vote_policy/. "$1/" && cp data/book/gatsby/sentences.jsonl "$1/" || exit 1
-    echo "[$(now)] 작업 폴더를 채웠습니다(자동 초안 방침): $1"
+    echo "[$(now)] 작업 폴더를 채웠습니다(자동 초안 + 사람이 볼 항목): $1"
   fi
 }
 link_env() { [ -f .env ] && [ ! -e "$1/.env" ] && ln -s "$(pwd)/.env" "$1/.env"; true; }
@@ -60,12 +60,12 @@ PYEOF
   $PY -c "import sys; sys.path.insert(0,'translation'); import gatsby_full_gpu as g; p=g.local_snapshot(); print('  받아 둠:' , p) if p else print('  아직 없음 ← python translation/gatsby_full_gpu.py --download-only')" 2>/dev/null \
     || echo "  확인하지 못했습니다(huggingface_hub 설치 뒤 다시)"
   echo "== 모델·API 없이 연결 확인"
-  rm -rf work_dry && init_a work_dry >/dev/null && $PL --work work_dry --chapters "$CH" --limit 3 --edit --yes --mt fake --api fake > work_dry.log 2>&1 \
+  rm -rf work_dry && init_auto work_dry >/dev/null && $PL --work work_dry --chapters "$CH" --limit 3 --edit --yes --mt fake --api fake > work_dry.log 2>&1 \
     && echo "  통과(work_dry.log)" || { echo "  실패 ← work_dry.log 의 마지막 20줄을 Claude에게 보여 주세요"; tail -n 20 work_dry.log; }
   rm -rf work_dry
   ;;
 smoke)
-  init_a work_smoke; link_env work_smoke
+  init_auto work_smoke; link_env work_smoke
   echo "[$(now)] 1장 앞 3문단을 끝까지 돌립니다(로그: smoke.log)"
   $PL --work work_smoke --chapters "$CH" --limit 3 --edit --yes $EXTRA 2>&1 | tee smoke.log
   echo "[$(now)] 끝. 위에 '7 산출'이 보이면 통과입니다. 오류가 보이면 smoke.log 를 Claude에게 보여 주세요."
@@ -77,7 +77,7 @@ a|b)
     fi
   done
   W="work_$1"
-  if [ "$1" = a ]; then init_a "$W"; else init_b "$W"; fi
+  if [ "$1" = a ]; then init_auto "$W"; else init_human "$W"; fi
   link_env "$W"
   echo "[$(now)] 1장 전체를 돌립니다($W). 터미널을 닫아도 계속 돕니다. 진행 보기: bash gpu_day.sh status"
   nohup $PL --work "$W" --chapters "$CH" --edit --yes $EXTRA > "run_$1.log" 2>&1 &
