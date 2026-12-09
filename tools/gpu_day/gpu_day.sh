@@ -4,6 +4,7 @@
 #   bash gpu_day.sh smoke      1장 앞 3문단만 실제로 끝까지(Gemma + Claude, 몇십 원) — 처음 돌리는 코드의 오류를 먼저 잡는다
 #   bash gpu_day.sh a          1장 전체: 자동 초안(다수결) + 규칙상 사람이 볼 항목만 사람 값 → 번역·검증·선별·재번역·최종 확인·한국어 편집·산출
 #   bash gpu_day.sh b          (계획에 없음, 필요할 때만) 1장 전체: 사람이 정한 방침 v1(11/28 + 12/9 수안님 결정)로 같은 과정
+#   bash gpu_day.sh all        (a가 끝난 뒤, 선택) 같은 번역·같은 검증 결과에서 선별 없이 짚인 문장을 전부 재번역 — 선별을 쓴 경우와 비교용
 #   bash gpu_day.sh status     진행 상황 보기
 #   bash gpu_day.sh pack       결과를 내려받을 파일 하나로 묶기(.env는 넣지 않음)
 # 모델·API 없이 흐름만 확인하려면 앞에 DRY=1 을 붙인다(예: DRY=1 bash gpu_day.sh smoke).
@@ -71,7 +72,7 @@ smoke)
   echo "[$(now)] 끝. 위에 '7 산출'이 보이면 통과입니다. 오류가 보이면 smoke.log 를 Claude에게 보여 주세요."
   ;;
 a|b)
-  for x in a b; do
+  for x in a b all; do
     if [ -f "run_$x.pid" ] && kill -0 "$(cat run_$x.pid)" 2>/dev/null && [ "${DRY:-0}" != "1" ]; then
       echo "지금 $x 실행이 도는 중입니다. 끝난 뒤에 다시 실행하세요(bash gpu_day.sh status). GPU 한 벌에 모델 하나만 올라갑니다."; exit 1
     fi
@@ -84,8 +85,27 @@ a|b)
   echo $! > "run_$1.pid"
   sleep 5; tail -n 5 "run_$1.log"
   ;;
+all)
+  [ -f work_a/out/7_요약.json ] || { echo "먼저 a 실행이 끝나야 합니다(bash gpu_day.sh status 에서 '7 산출' 확인)."; exit 1; }
+  for x in a b all; do
+    if [ -f "run_$x.pid" ] && kill -0 "$(cat run_$x.pid)" 2>/dev/null && [ "${DRY:-0}" != "1" ]; then
+      echo "지금 $x 실행이 도는 중입니다. 끝난 뒤에 다시 실행하세요."; exit 1
+    fi
+  done
+  if [ ! -d work_a_all ]; then   # a의 번역과 검증 결과만 가져오고, 선별 뒤의 결과는 가져오지 않는다
+    mkdir -p work_a_all/out && cp -r work_a/triage work_a_all/ \
+      && cp work_a/sentences.jsonl work_a/book.json work_a/policy_translate.txt work_a/policy_engine.md work_a/terms.tsv work_a/decide.md work_a_all/ \
+      && cp work_a/out/1_translation.jsonl work_a/out/2_items.jsonl work_a/out/2_flags.jsonl work_a_all/out/ \
+      && cp -r work_a/out/2_verify work_a_all/out/ || exit 1
+  fi
+  link_env work_a_all
+  echo "[$(now)] 선별 없이 짚인 문장을 전부 재번역합니다(work_a_all, 한국어 편집은 하지 않음). 진행 보기: bash gpu_day.sh status"
+  nohup $PL --work work_a_all --chapters "$CH" --no-triage --yes $EXTRA > run_all.log 2>&1 &
+  echo $! > run_all.pid
+  sleep 5; tail -n 5 run_all.log
+  ;;
 status)
-  for x in a b; do
+  for x in a b all; do
     [ -f "run_$x.log" ] || continue
     if [ -f "run_$x.pid" ] && kill -0 "$(cat run_$x.pid)" 2>/dev/null; then s="도는 중"; else s="멈춤(끝났거나 오류)"; fi
     echo "== $x: $s"; grep -E "^\[[0-9:]+\] [0-9] |산출|오류|Error|Traceback|실행하지" "run_$x.log" | tail -n 12; echo "  ..."; tail -n 3 "run_$x.log"
