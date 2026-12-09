@@ -20,7 +20,7 @@ FILES = ["translation/en2ko_pipeline.py", "translation/gatsby_full_gpu.py", "tra
 DIRS = ["bridgecore", "prompts/v1_1"]
 TOP = {"tools/gpu_day/gpu_day.sh": "gpu_day.sh", "tools/gpu_day/GPU_DAY.md": "GPU_DAY.md",
        "tools/gpu_day/requirements_gpu.txt": "requirements_gpu.txt"}
-VOTE = ROOT / "runs/prepare_vote_2026-12-09"          # 12/9 자동 초안(다수결) 방침
+VOTE = ROOT / "data/book/gatsby/profile/vote_policy_reviewed_2026-12-09"   # 12/9 자동 초안(다수결) + 사람이 볼 5개만 사람 값
 VOTE_FILES = ["book.json", "policy_translate.txt", "policy_engine.md", "terms.tsv", "decide.md", "triage/book_intro.txt", "triage/people.txt"]
 SKIP = ("__pycache__", ".pyc", ".env")
 
