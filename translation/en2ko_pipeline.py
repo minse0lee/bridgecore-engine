@@ -920,8 +920,9 @@ class FakeAPI:
 
 
 # ───────────────────────── 실행 ─────────────────────────
-def init_gatsby(W: Path):
-    """작업 폴더를 개츠비 자료로 채운다(11/28 시험과 같은 방침)."""
+def init_gatsby(W: Path, policy: str = "v0"):
+    """작업 폴더를 개츠비 자료로 채운다. 방침 v0 = 11/28 시험과 같은 방침, v1 = 12/9 수안님 결정 반영
+    (닉→데이지 반말, 머틀→톰·윌슨 존댓말. 나머지는 v0와 같음)."""
     import shutil
     D = ROOT / "data/book/gatsby"
     (W / "triage").mkdir(parents=True, exist_ok=True)
@@ -929,12 +930,15 @@ def init_gatsby(W: Path):
     conf = {"자료명": "The Great Gatsby", "저자·기관": "F. Scott Fitzgerald", "장르": "출판 콘텐츠",
             "출처": "Project Gutenberg #64317 (1925, 퍼블릭 도메인)", "목적": "책의 내용과 서술의 기능을 이해", "매체": "출판물 본문"}
     (W / "book.json").write_text(json.dumps({"conf": conf, "base_prompt": "gatsby"}, ensure_ascii=False, indent=1), encoding="utf-8")
-    (W / "policy_translate.txt").write_text(P.POLICY.strip() + "\n", encoding="utf-8")
-    assert translate_system(read_opt(W / "policy_translate.txt")) == P.system_text(gt, "policy_next5")
-    shutil.copy(D / "profile/gatsby_policy_for_engine_v0.md", W / "policy_engine.md")
+    if policy == "v0":
+        (W / "policy_translate.txt").write_text(P.POLICY.strip() + "\n", encoding="utf-8")
+        assert translate_system(read_opt(W / "policy_translate.txt")) == P.system_text(gt, "policy_next5")
+    else:
+        shutil.copy(D / f"profile/gatsby_policy_translate_{policy}.txt", W / "policy_translate.txt")
+    shutil.copy(D / f"profile/gatsby_policy_for_engine_{policy}.md", W / "policy_engine.md")
     for f in ("book_intro.txt", "people.txt"):
         shutil.copy(D / "triage" / f, W / "triage" / f)
-    say(f"작업 폴더를 채웠습니다: {W}")
+    say(f"작업 폴더를 채웠습니다: {W} (방침 {policy})")
 
 
 def run(W: Path, chapters=None, limit=0, mt_kind="gemma", api_kind="live", bs=4, workers=4, yes=False,
@@ -1009,6 +1013,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--work", required=True, help="작업 폴더")
     ap.add_argument("--init-gatsby", action="store_true", help="작업 폴더를 개츠비 자료로 채우고 끝냄")
+    ap.add_argument("--gatsby-policy", default="v0", choices=["v0", "v1"], help="--init-gatsby 에 쓸 방침. v0 = 11/28, v1 = 12/9 결정 반영")
     ap.add_argument("--chapters", help="번역할 장(쉼표로 구분, 예: I,III). 비우면 책 전체")
     ap.add_argument("--limit", type=int, default=0, help="앞에서부터 이 수만큼의 문단만(시험)")
     ap.add_argument("--mt", default="gemma", choices=["gemma", "fake"], help="번역 모델. fake는 모델 없이 연결만 확인")
@@ -1025,7 +1030,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     W = Path(a.work)
     if a.init_gatsby:
-        return init_gatsby(W)
+        return init_gatsby(W, a.gatsby_policy)
     if not (W / "sentences.jsonl").exists():
         sys.exit(f"{W}/sentences.jsonl 이 없습니다. 개츠비라면 --init-gatsby 로 먼저 채우세요.")
     run(W, a.chapters.split(",") if a.chapters else None, a.limit, a.mt, a.api, a.bs, a.workers, a.yes,

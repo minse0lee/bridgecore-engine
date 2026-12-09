@@ -2,7 +2,7 @@
 # GPU 서버에서 영→한 파이프라인을 돌리는 날 쓰는 스크립트. 묶음을 푼 폴더에서 실행한다. 순서는 GPU_DAY.md 참고.
 #   bash gpu_day.sh check      환경 점검(GPU, 패키지, API 키, 모델) + 모델 없이 연결 확인
 #   bash gpu_day.sh smoke      1장 앞 3문단만 실제로 끝까지(Gemma + Claude, 몇십 원) — 처음 돌리는 코드의 오류를 먼저 잡는다
-#   bash gpu_day.sh a          1장 전체: 11/28 방침 → 번역·검증·선별·재번역·최종 확인·한국어 편집·산출
+#   bash gpu_day.sh a          1장 전체: 사람이 정한 방침(v1) → 번역·검증·선별·재번역·최종 확인·한국어 편집·산출
 #   bash gpu_day.sh b          (선택) 1장 전체: 12/9 자동 초안(다수결) 방침으로 같은 과정
 #   bash gpu_day.sh status     진행 상황 보기
 #   bash gpu_day.sh pack       결과를 내려받을 파일 하나로 묶기(.env는 넣지 않음)
@@ -16,8 +16,8 @@ PL="$PY translation/en2ko_pipeline.py"
 EXTRA=""; [ "${DRY:-0}" = "1" ] && EXTRA="--mt fake --api fake"
 now() { date '+%H:%M'; }
 
-init_a() {   # 11/28 방침으로 작업 폴더 만들기
-  [ -f "$1/sentences.jsonl" ] || $PL --work "$1" --init-gatsby || exit 1
+init_a() {   # 사람이 정한 방침(v1: 11/28 방침 + 12/9 수안님 결정)으로 작업 폴더 만들기
+  [ -f "$1/sentences.jsonl" ] || $PL --work "$1" --init-gatsby --gatsby-policy v1 || exit 1
 }
 init_b() {   # 12/9 자동 초안(다수결) 방침으로 작업 폴더 만들기
   if [ ! -f "$1/sentences.jsonl" ]; then

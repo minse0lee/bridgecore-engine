@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 FILES = ["translation/en2ko_pipeline.py", "translation/gatsby_full_gpu.py", "translation/gatsby_policy_gpu.py",
          "translation/gatsby_retranslate_gpu.py", "translation/gemma_translate.py", "tools/engine_kit/verify.py",
          "data/book/gatsby/sentences.jsonl", "data/book/gatsby/profile/gatsby_policy_for_engine_v0.md",
+         "data/book/gatsby/profile/gatsby_policy_for_engine_v1.md", "data/book/gatsby/profile/gatsby_policy_translate_v1.txt",
          "data/book/gatsby/triage/book_intro.txt", "data/book/gatsby/triage/people.txt"]
 DIRS = ["bridgecore", "prompts/v1_1"]
 TOP = {"tools/gpu_day/gpu_day.sh": "gpu_day.sh", "tools/gpu_day/GPU_DAY.md": "GPU_DAY.md",

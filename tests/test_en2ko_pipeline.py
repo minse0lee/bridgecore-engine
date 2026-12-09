@@ -207,3 +207,15 @@ def test_hold_for_review_stops_before_translation_once(tmp_path):
     assert "말버릇: 개츠비의 old sport" in (W / "decide.md").read_text(encoding="utf-8")
     PL.run(W, ["I"], limit=3, mt_kind="fake", client=api, hold_for_review=True, stop_after="translate")
     assert (W / "out/1_translation.jsonl").exists()                                       # 방침이 생긴 뒤에는 멈추지 않고 진행
+
+
+def test_gatsby_policy_v1_only_changes_the_decided_lines(tmp_path):
+    PL.init_gatsby(tmp_path / "v0"); PL.init_gatsby(tmp_path / "v1", "v1")
+    for f in ("policy_translate.txt", "policy_engine.md"):
+        a = (tmp_path / "v0" / f).read_text(encoding="utf-8").splitlines()
+        b = (tmp_path / "v1" / f).read_text(encoding="utf-8").splitlines()
+        diff = [(x, y) for x, y in zip(a, b) if x != y]
+        assert len(a) == len(b) and len(diff) == 2
+        assert "닉: 톰·데이지에게는 반말" in diff[0][1] and "머틀: 캐서린에게 반말, 톰·윌슨과" in diff[1][1]
+    pol = (tmp_path / "v1/policy_translate.txt").read_text(encoding="utf-8")
+    assert 'old sport는 언제나 "친구"' in pol and "부엉이 눈" in pol
