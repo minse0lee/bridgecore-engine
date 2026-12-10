@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtLVKfuVm2V193BZbS3q",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000165\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"Gatsby\",\"tgt_span\":\"개츠비 씨\",\"description\":\"원문에는 없는 호칭 '씨'가 덧붙었고, 방침 11은 Mr. 등 경칭이 있을 때만 '~ 씨'를 쓰도록 하는데 이 문장은 Gatsby를 성만 쓴 것임\"},{\"id\":\"E002\",\"src_span\":\"You must know Gatsby.\",\"tgt_span\":\"개츠비 씨는 아시겠네요.\",\"description\":\"화자(조던)가 닉에게 하는 말인데 '-요'체 대신 '-네요' 종결로 옮긴 점은 방침상 문제 없으나, '아시겠네요'로 높임 '-시-'를 사용한 것은 방침 15의 조던→닉 '-요'체와는 맞음. 단 '씨' 첨가만 문제.\"}],\"axes\":{\"Semantic\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"'must know'의 추론(당신은 개츠비를 알 것이다)이 '아시겠네요'로 유지되어 인물·행위·확실성이 같습니다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"앞 문장 '아는 사람이 있다'와 이어지는 추론 관계가 유지되고 지시·초점이 바뀌지 않았습니다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"상대가 아는 사람을 추측해 말하는 진술 → 추측 진술로 기능이 같습니다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"must가 의무가 아닌 추론의 뜻이므로 규범 의미가 없습니다.\"},\"Register\":{\"judgment\":\"훼손\",\"severity\":\"minor\",\"error_ids\":[\"E001\"],\"reason\":\"판단 질문 2: 방침 11은 Mr. 등이 붙을 때만 '~ 씨'를 쓰는데 원문에는 호칭 없이 Gatsby뿐이라 '씨'가 덧붙었고, 조던이 개츠비를 '씨'로 부르는 호칭 관계가 원문에 없는 것입니다. 뜻은 달라지지 않아 minor입니다.\"},\"Cultural\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"인명만 있고 별도로 판정할 문화·제도 대상이 없습니다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 1475,
+    "output_tokens": 920,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

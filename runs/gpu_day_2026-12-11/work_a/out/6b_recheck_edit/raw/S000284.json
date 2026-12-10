@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtNk4HbP3fM61UJcMEsH",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000284\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"apparently finding the time on the ceiling\",\"tgt_span\":\"천장의 시계를 확인한 듯 말했다\",\"description\":\"천장에서 시간을 찾는 듯한 표현이 '천장의 시계를 확인한 듯'으로 바뀌어 천장에 시계가 있는 것으로 읽힘. 원문은 시계가 아닌 천장을 보며 시간을 찾는 시늉(아이러니)이며, 번역은 존재하지 않는 시계를 덧붙임.\"}],\"axes\":{\"Semantic\":{\"judgment\":\"훼손\",\"severity\":\"minor\",\"error_ids\":[\"E001\"],\"reason\":\"판단 질문 1(행위·대상): 천장을 보며 시간을 찾는 듯하다는 묘사가 천장의 시계를 확인한다는 사실적 묘사로 바뀌었으나, '열 시'라고 말하는 핵심 사실과 요지는 유지되어 minor입니다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"지시·연결·초점 관계에 변화가 없습니다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"시간을 말하는 서술 → 시간을 말하는 서술. 발화 기능이 유지됩니다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"의무·허가·금지 등 규범 표현이 없습니다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"조던이 닉과 다른 청자들에게 하는 말로 '-요'체가 쓰여 조던 → 닉 '-요' 방침과 맞고, 서술문은 '-다'체입니다.\"},\"Cultural\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"별도로 판정할 문화 고유의 제도·관습·단위가 없습니다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 1642,
+    "output_tokens": 733,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

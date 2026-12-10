@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtNm3EsBp7Eqa1mM2kKr",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000331\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"suggested that it was Mr. Gatsby himself, come out to determine what share was his of our local heavens\",\"tgt_span\":\"그는 개츠비 씨 본인인 듯했다. 이 지역 하늘의 어느 부분이 자신의 몫인지 확인하러 나온 모양이었다.\",\"description\":\"'~임을 시사했다(suggested)'는 하나의 추측이 '인 듯했다'와 '나온 모양이었다'로 나뉘어 두 번 추측으로 표현됨. 의미는 유지되며 오류 아님 수준이라 영향 없음\"}],\"axes\":{\"Semantic\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"몸짓과 발 위치로 개츠비 본인임을 짐작하고, 그가 하늘의 자기 몫을 확인하러 나왔다는 내용이 유지됩니다. 'something in'이 '몸짓과 모습으로 보아'로 바뀐 것은 같은 사태 기술입니다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"단서에서 추론으로 이어지는 인과 관계와 'his'가 개츠비를 가리키는 관계가 유지되며, 문장 분할은 오류가 아닙니다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"서술(추측 묘사) → 서술(추측 묘사). 기능이 같습니다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"규범 의미가 없는 서술문입니다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"방침 9의 1인칭 회고 서술 '-다'체를 따르고, 방침 11에 맞게 '개츠비 씨'로 옮겼으며 방침 10의 개츠비 표기도 지켰습니다.\"},\"Cultural\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"문화 고유의 제도·단위·관습이 없고 인명만 있습니다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 2606,
+    "output_tokens": 796,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

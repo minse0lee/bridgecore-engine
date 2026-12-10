@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtQ2PHACeHeb4JwbAF6a",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000302\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"Besides, Nick’s going to look after her\",\"tgt_span\":\"게다가 닉이 조던을 돌봐줄 거잖아\",\"description\":\"원문의 her(앞 문맥의 대상)를 '조던'으로 명시하여 옮김. 문맥상 조던이므로 의미 변화 없음(오류 아님, 참고용)\"}],\"axes\":{\"Semantic\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"이모 한 명, 천 살쯤(과장), 닉의 돌봄, 여름 주말 방문, 가정의 좋은 영향이 모두 유지됩니다. 'a thousand years old'는 '천 살쯤'으로 수치도 보존되어 자동 힌트는 오경보입니다. 'her'를 '조던'으로 명시한 것은 문맥상 같은 대상입니다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"'Besides'가 '게다가'로 추가 연결을 유지하고, her가 조던(그 애)을 가리키는 관계도 유지됩니다. 지시 대상, 연결, 초점 질문 모두 아니오입니다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"톰의 설명·부탁성 발언(닉에게 확인 요청) → 같은 종류의 설명과 확인 요청 기능이 유지됩니다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"의무·허가·금지를 정하는 표현이 없고, 'going to'는 예정·예상입니다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"톰이 닉에게 하는 말은 방침상 반말이며 번역도 반말('~뿐이야', '~거잖아', '~같아')이고 장면 안에서 일관됩니다.\"},\"Cultural\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"이 문장에는 판정할 문화 고유의 제도·단위·관습이 없습니다. 인명만 있습니다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 1482,
+    "output_tokens": 807,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

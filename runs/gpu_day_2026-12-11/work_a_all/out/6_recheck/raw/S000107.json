@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtPxu6vHtLWBweVXW7br",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000107\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"blew curtains in at one end and out the other\",\"tgt_span\":\"한쪽 끝의 커튼은 안으로, 다른 쪽 끝의 커튼은 밖으로\",\"description\":\"같은 커튼 위로 바람이 한쪽 끝에서 들어와 다른 쪽 끝으로 나가듯 분다는 뜻을, 한쪽 끝의 커튼과 다른 쪽 끝의 커튼이 각각 다른 방향으로 불린 것으로 옮겨 바람의 움직임이 달라짐\"},{\"id\":\"E002\",\"src_span\":\"frosted wedding-cake of the ceiling\",\"tgt_span\":\"설탕 가루를 뿌린 웨딩케이크 같은 천장\",\"description\":\"frosted(설탕 옷을 입힌)를 '설탕 가루를 뿌린'으로 옮김. 천장 장식의 비유 이미지가 약간 달라지나 큰 의미 차이는 아님\"}],\"axes\":{\"Semantic\":{\"judgment\":\"훼손\",\"severity\":\"minor\",\"error_ids\":[\"E001\"],\"reason\":\"판단 질문 1: 원문은 바람이 방 한쪽 끝에서 커튼을 안으로 불어넣고 다른 끝에서 밖으로 불어내는 것인데, 번역은 양 끝의 커튼이 각각 안/밖으로 날리는 것으로 읽혀 행위가 달라졌다. 다만 장면의 요지(바람에 커튼이 펄럭임)는 유지되어 minor. frosted의 번역은 이미지 차이로 오류 판정하지 않는다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"'그러고는'으로 시간 순서(and then)가 유지되고, 대명사 '그 위에'는 카펫을 가리켜 지시 관계가 보존된다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"장면 묘사 → 장면 묘사. 서술 기능이 유지된다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"규범 의미가 없는 서술 문장이다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"'-다'체 문어 서술로 방침 9의 회고 서술 어조가 유지된다.\"},\"Cultural\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"문화·제도 고유 대상이 없다. wedding-cake는 비유 이미지이다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 2281,
+    "output_tokens": 952,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

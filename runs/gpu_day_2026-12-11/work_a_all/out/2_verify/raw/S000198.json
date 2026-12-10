@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtLYQpJWvQERZKauaeFn",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000198\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"What was that word we—\",\"tgt_span\":\"우리가 말했던 그 단어가 뭐였지—\",\"description\":\"'that word we—'의 미완 문장에서 동사가 끊겼는데, 번역은 '우리가 말했던'이라는 구체적 동사(말했던)를 보충함. 다만 원문 'we—'가 가리키는 행위가 미정이므로 '말했던'은 추가된 해석임.\"}],\"axes\":{\"Semantic\":{\"judgment\":\"훼손\",\"severity\":\"minor\",\"error_ids\":[\"E001\"],\"reason\":\"판단 질문 1: 원문은 'we' 뒤에서 말이 끊겨 단어와 관련된 행위가 정해지지 않았는데, 번역은 '말했던'으로 행위를 특정해 내용을 더했습니다. 핵심 사실은 유지되고 요지가 크게 달라지지 않아 minor입니다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"'books with long words in them'의 소유·포함 관계는 '단어들이 잔뜩 들어 있는 책들'로 유지되고, 'that word'와 'we'의 지시 대상도 유지되며 연결·초점 변화도 없습니다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"데이지의 설명과 말 끝맺지 못하는 혼잣말식 질문 → 같은 설명과 끊긴 질문. 발화 기능이 유지됩니다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"의무·허가·금지 같은 규범 표현이 없습니다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"데이지가 이야기하는 상대는 닉(육촌)과 일행으로, 방침상 데이지 → 닉은 반말인데 번역은 '-거든', '-지' 반말로 일관되어 방침을 지켰습니다.\"},\"Cultural\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"이 문장에는 판정할 문화 고유의 제도·관습·단위가 없습니다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 1701,
+    "output_tokens": 821,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

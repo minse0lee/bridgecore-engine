@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtLPvXEJYbh1kfYXKrjN",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000102\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"Demaine, the oil man\",\"tgt_span\":\"석유 사업을 하던 드메인 씨\",\"description\":\"'the oil man'(석유업자)을 '석유 사업을 하던'으로 풀어 옮기고 '씨'를 덧붙임. 집의 전 소유주라는 핵심 내용은 유지되어 의미는 달라지지 않음.\"}],\"axes\":{\"Semantic\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"집의 전 소유주가 석유업자 드메인이라는 내용이 유지됩니다. '석유 사업을 하던'은 'the oil man'의 풀어쓴 표현이고, 과거 시제도 belonged에 맞습니다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"'It'은 앞 문장의 '여기 집'을 가리키며 '집이었어'로 지시 관계가 유지됩니다. 연결·초점 표현의 변화는 없습니다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"집의 유래 설명 → 집의 유래 설명. 설명 기능이 그대로 유지됩니다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"의무·허가·금지 등 규범 의미가 없는 서술입니다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"톰이 닉에게 하는 말이므로 방침상 반말이어야 하는데 '-었어' 반말이 지켜졌습니다. '드메인 씨'의 '씨'는 방침의 호칭 규정이 Mr.+성 형태에 대한 것이고 원문에 Mr.는 없어 첨가이지만, 중립적인 지칭이라 태도·관계가 달라지지 않습니다.\"},\"Cultural\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"인명만 있고 문화·제도 고유의 대상이 없습니다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 2061,
+    "output_tokens": 776,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

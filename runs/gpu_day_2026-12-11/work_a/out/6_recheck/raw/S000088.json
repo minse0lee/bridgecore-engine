@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtM5bKC3VvBXcedZsU2N",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000088\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"for a quarter of a mile\",\"tgt_span\":\"4분의 1마일을\",\"description\":\"'quarter of a mile'(4분의 1마일)을 그대로 옮긴 것으로 수치 오류가 아님. 힌트의 숫자 불일치는 오경보.\"},{\"id\":\"E002\",\"src_span\":\"burning gardens\",\"tgt_span\":\"불타듯 붉은 정원들\",\"description\":\"'불타는 듯한' 비유를 '불타듯 붉은'으로 색 의미를 더해 구체화했으나 핵심 사태는 유지됨.\"}],\"axes\":{\"Semantic\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"잔디밭이 해변에서 현관까지 4분의 1마일 뻗고 해시계·벽돌길·정원을 넘어 집에 닿자 덩굴이 되어 벽을 오르는 내용이 모두 유지된다. '불타듯 붉은'은 비유의 구체화일 뿐 사태를 바꾸지 않는다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"주어 '잔디밭'이 일관되게 이어지고 'finally when it reached the house'의 시간 순서 연결이 '마침내 집에 다다르자서는'으로 유지된다. 지시·연결·초점 관계에 변화가 없다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"풍경 묘사 → 풍경 묘사. 잔디밭을 의인화해 서술하는 기능이 유지된다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"풍경 묘사 문장으로 의무·허가·금지 등 규범 표현이 없다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"서술문이 방침(9)의 '-다'체 문어 평서문으로 유지되어 회고 서술의 어조에 맞다.\"},\"Cultural\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"마일 단위를 환산하거나 다른 단위로 바꾸지 않고 '4분의 1마일'로 그대로 옮겨 원문 단위를 유지한다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 2708,
+    "output_tokens": 851,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

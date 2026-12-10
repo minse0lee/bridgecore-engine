@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtQ37H1eRB7aMnwK9GrG",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000059\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"the freedom of the neighbourhood\",\"tgt_span\":\"이 동네를 자유롭게 누릴 권리를 부여해 준 셈이었다\",\"description\":\"'freedom of the neighbourhood'(명예 시민권처럼 동네를 자유롭게 다닐 수 있는 자유)를 '자유롭게 누릴 권리'로 옮겨 의미가 약간 이동했으나 핵심은 유지됨. 영향이 작아 오류로 보기 어려울 수 있으나 기록함.\"}],\"axes\":{\"Semantic\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"그가 무심코 나에게 동네의 자유를 부여했다는 행위자·행위·대상이 유지되며, '자유'를 '자유롭게 누릴 권리'로 옮긴 것은 같은 사태를 기술하는 범위의 차이입니다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"'그'가 앞 문장의 길을 물은 남자를 가리키는 지시 관계와 앞 문장과의 연결이 유지됩니다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"서술 설명 → 서술 설명. 외롭지 않게 된 이유를 아이러니하게 풀어주는 기능이 유지됩니다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"'부여했다'는 비유적 서술이며 독자나 인물에게 의무·허가를 정하는 규범 표현이 아니므로 평가할 대상이 없습니다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"1인칭 회고 서술의 '-다'체 문어체가 방침대로 유지됩니다.\"},\"Cultural\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"고유한 제도·단위·관습이 직접 등장하지 않으며 비유적 표현이라 별도로 판정할 문화 대상이 없습니다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 2287,
+    "output_tokens": 791,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

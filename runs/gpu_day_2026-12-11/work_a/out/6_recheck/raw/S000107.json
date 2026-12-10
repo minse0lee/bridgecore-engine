@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtM5oMVS5hj3yVp4EGmx",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000107\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"blew curtains in at one end and out the other like pale flags\",\"tgt_span\":\"한쪽 끝의 커튼은 안으로, 다른 쪽 끝의 커튼은 밖으로 창백한 깃발처럼 펄럭이게 했고\",\"description\":\"원문은 같은 방 한쪽 끝에서 커튼이 안으로 불려 들어오고 다른 끝에서 밖으로 불려 나간다는 내용이지만, 번역은 한쪽 끝 커튼은 안으로·다른 쪽 끝 커튼은 밖으로로 옮겨 사실상 동일하다. 다만 이는 의미 변화가 없어 오류가 아니므로 이 항목은 방침 위반이 아닌 확인용이다.\"},{\"id\":\"E002\",\"src_span\":\"the frosted wedding-cake of the ceiling\",\"tgt_span\":\"설탕 가루를 뿌린 웨딩케이크 같은 천장\",\"description\":\"frosted(설탕 옷을 입힌, 아이싱을 바른)를 '설탕 가루를 뿌린'으로 옮겼으나 천장 장식을 웨딩케이크에 빗댄 비유는 유지되어 의미 차이가 미미하다.\"},{\"id\":\"E003\",\"src_span\":\"rippled over the wine-coloured rug, making a shadow on it\",\"tgt_span\":\"그러고는 바람이 와인색 카펫 위로 물결치듯 흘러가, 마치 바다 위에 바람이 그러하듯 그 위에 그림자를 드리웠다\",\"description\":\"바람이 카펫 위에서 물결을 일으키며 그림자를 만든다는 내용이, 바람이 물결치듯 흘러가 카펫 위에 그림자를 드리운 것으로 옮겨져 있다. 주체는 같고 의미 차이는 거의 없다.\"}],\"axes\":{\"Semantic\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"바람, 양끝 커튼의 움직임, 천장을 향해 비틀려 올라감, 카펫 위의 물결과 그림자가 모두 유지되며 실질적 내용 변화가 없다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"them이 커튼을 가리키고 and then의 시간 순서가 '그러고는'으로 유지되며 as wind does on the sea 비교 관계도 남아 있다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"장면 묘사 서술 → 장면 묘사 서술로 기능이 유지된다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"규범·의무·허가를 나타내는 표현이 없는 묘사문이다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"서술 방침은 '-다'체인데 번역문은 '-다'체 평서문으로 일관되며 방침에 어긋나지 않는다.\"},\"Cultural\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"문화·제도 고유의 대상이 없고 웨딩케이크는 보편적 비유이다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 2275,
+    "output_tokens": 1179,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

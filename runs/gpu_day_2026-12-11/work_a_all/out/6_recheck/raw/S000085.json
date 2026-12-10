@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtPxUBj5vTTi3tQacj7Y",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000085\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"I had no sight into Daisy’s heart, but I felt that Tom would drift on forever\",\"tgt_span\":\"데이지의 속마음을 전혀 알 길은 없었지만, 톰은 … 영원히 떠돌 것만 같았다\",\"description\":\"'I felt that'(내가 느꼈다)가 '것만 같았다'로 옮겨져 1인칭 직관 표지는 약해졌으나 추측의 확실성은 유지됨. 의미를 바꾸지 않는 차이로 오류 아님.\"}],\"axes\":{\"Semantic\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"영구 이주 주장, 불신, 데이지 속마음 모름, 톰이 영원히 떠돌 것이라는 느낌, 애틋한 그리움 등 핵심 내용이 유지됩니다. 'permanent move'를 '완전히 이주'로 옮긴 것은 같은 사태입니다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"'but'의 대조 관계가 '-지만'으로 유지되고, 대명사 it은 이주 주장으로 자연스럽게 해소되며 초점 표현의 변화도 없습니다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"회고적 서술·화자의 추측 표명 → 회고적 서술·화자의 추측 표명으로 기능이 같습니다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"의무·허가·금지 등 규범 의미가 없는 서술문입니다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"1인칭 회고 서술의 '-다'체 문어체 평서문이 방침대로 유지되고 있습니다.\"},\"Cultural\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"이 문장에는 판정할 문화 고유의 제도·관습·단위가 없고, 인명만 등장합니다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 2491,
+    "output_tokens": 781,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

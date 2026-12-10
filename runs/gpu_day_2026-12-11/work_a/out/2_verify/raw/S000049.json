@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtLK48jfxLQjDb25Svnn",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000049\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"All my aunts and uncles\",\"tgt_span\":\"고모와 삼촌들은\",\"description\":\"aunts and uncles(이모·고모·숙모 등 포괄)가 '고모와 삼촌'으로 좁혀짐. 외삼촌·이모 등이 빠져 친족 범위가 달라짐\"},{\"id\":\"E002\",\"src_span\":\"talked it over as if they were choosing a prep school for me\",\"tgt_span\":\"마치 내 예비 학교를 골라주는 것처럼 진지하게 상의하더니\",\"description\":\"'진지하게'가 첨가됨. 원문은 어른들이 사소한 일처럼 학교 고르듯 상의한다는 아이러니한 비유인데 진지함이 덧붙음\"}],\"axes\":{\"Semantic\":{\"judgment\":\"훼손\",\"severity\":\"minor\",\"error_ids\":[\"E001\",\"E002\"],\"reason\":\"판단 질문 1(인물): 'aunts and uncles'가 '고모와 삼촌'으로 좁혀져 친족 범위가 줄었고, '진지하게'가 원문에 없는 수식으로 첨가됐다. 요지와 독자가 할 행동은 달라지지 않아 minor이다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"'as if' 비유와 'finally' 시간 순서가 '마치~처럼', '마침내'로 유지되고, 지시·초점 관계도 바뀌지 않았다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"서술(회상 속 친척들의 반응 묘사) → 서술. 기능이 같다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"의무·허가·금지를 정하는 규범 표현이 없는 서사 문장이다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"1인칭 회고 서술의 '-다'체 방침을 지켰고, 인용된 친척들의 대사 '글쎄, 그-렇지'는 방침에 따로 정해진 관계가 없어 어색함이 없다.\"},\"Cultural\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"'prep school'은 '예비 학교'로 옮겼고 제도 자체가 쟁점이 되는 문장이 아니다. 별도로 판정할 문화 고유 대상은 없다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 3177,
+    "output_tokens": 907,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

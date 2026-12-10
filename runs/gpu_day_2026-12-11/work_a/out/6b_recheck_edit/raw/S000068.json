@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtNfeQJ26oiSzFoB8STP",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000068\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"a pair of enormous eggs\",\"tgt_span\":\"거대한 달걀 모양의 땅 두 개\",\"description\":\"eggs를 비유적으로 '달걀 모양의 땅'으로 풀어 옮김. 앞 문장에서 두 땅이 이미 언급되어 지시 대상은 유지되며 의미 변화는 없음. 오류 아님이라 판정에는 반영하지 않음.\"},{\"id\":\"E002\",\"src_span\":\"the most domesticated body of salt water in the Western hemisphere, the great wet barnyard of Long Island Sound\",\"tgt_span\":\"서반구에서 가장 길들여진 바다인 롱아일랜드 해협이라는 거대하고 축축한 가축 우리 같은 바다\",\"description\":\"'롱아일랜드 해협'과 '가축 우리 같은 바다'의 동격 구조가 흐려졌으나 지시 대상은 같음. 문체상 차이로 오류 아님.\"}],\"axes\":{\"Semantic\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"20마일, 두 개의 거대한 달걀 모양 땅, 동일한 윤곽, 작은 만으로만 분리, 길들여진 바다·롱아일랜드 해협으로 돌출한다는 내용이 모두 유지됩니다. 'courtesy bay'를 '작은 만'으로 옮긴 것은 정도 차이로 볼 수 있습니다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"'separated only by'의 초점은 '하나를 사이에 두고'로 남아 있고, 동격 관계(해협=가축 우리)도 지시 대상이 바뀌지 않습니다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"풍경 묘사 서술 → 풍경 묘사 서술. 기능이 유지됩니다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"규범 의미가 없는 서술 문장입니다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"1인칭 회고 서술의 '-다'체 문어체 평서문 방침을 따르고 있습니다.\"},\"Cultural\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"마일 단위를 그대로 두고 롱아일랜드 해협을 방침대로 표기해 원문과 같은 지리·단위를 가리킵니다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 2956,
+    "output_tokens": 940,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

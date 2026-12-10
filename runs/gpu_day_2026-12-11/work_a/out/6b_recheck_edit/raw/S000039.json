@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtNfHL2Wea7Xi2HiWY9C",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000039\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"ten thousand miles away\",\"tgt_span\":\"만 마일 밖의\",\"description\":\"ten thousand miles(10,000마일)를 '만 마일'로 옮김. 한국어 '만'은 10,000이므로 수치는 같다. 자동 점검 힌트의 수치 불일치는 표기 차이로 인한 오경보다. 따라서 오류가 아니라 확인 결과이며, 실제 의미 변화는 없다.\"}],\"axes\":{\"Semantic\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"조건(인격이 성공적인 몸짓의 연속이라면), 화려한 구석, 삶의 약속에 대한 예민함, 만 마일 밖 지진을 감지하는 기계라는 비유가 모두 유지된다. '만 마일'은 10,000마일이라 수량도 같다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"if…then의 조건 관계가 '~라면, ~있었다'로 유지되고, 'as if' 비유 관계는 '마치 ~와도 같았다'로 유지된다. 문장 분할은 오류가 아니다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"개츠비의 특성을 묘사하는 서술 → 개츠비의 특성을 묘사하는 서술. 기능이 같은 종류로 유지된다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"인물을 묘사하는 문장이며 의무·허가·금지 등 규범 표현이 없다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"1인칭 회고 서술의 문어체 평서문 '-다'체가 방침 9에 따라 유지된다.\"},\"Cultural\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"거리 단위 mile을 '마일'로 그대로 옮겨 다른 단위로 바꾸지 않았다. 숫자 ten thousand도 '만'으로 정확히 옮겼다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 3553,
+    "output_tokens": 802,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

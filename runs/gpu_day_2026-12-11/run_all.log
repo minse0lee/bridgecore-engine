@@ -1,0 +1,119 @@
+[00:47] 0 준비: 작업 폴더에 방침이 있어 건너뜁니다(policy_translate.txt)
+[00:47] 1 번역: 문단 152(문장 310) · 이미 한 문장 310 · 이번에 할 문단 0 · 방침 있음 · 지침 지문 5ad80ac73d34
+[00:47] 2 검증: 문장 310 · 새로 판정할 문장 3 · 방침 줌
+[00:47]   검증 비용: 3문장 × 문장당 약 1.2센트 = 약 0.04달러
+문항 310개 · 모델 claude-sonnet-5-5 · 프롬프트 v1_1 (fcb6aa426adb) · effort medium · 사고 켜짐
+  S000034: 형식오류 E001: 오류 설명이 비었거나 자리표시 ''; Semantic: 근거(reason)가 비었거나 자리표시 ''; Textual: 근거(reason)가 비었거나 자리표시 ''; Context: 근거(reason)가 비었거나 자리표시 ''; Deontic: 근거(reason)가 비었거나 자리표시 ''; Register: 근거(reason)가 비었거나 자리표시 ''; Cultural: 근거(reason)가 비었거나 자리표시 '' · in 2717 / cache_read 0 / out 303 (사고 0) · 3.5s
+  S000106: 형식오류 E001: 오류 설명이 비었거나 자리표시 'placeholder'; Semantic: 근거(reason)가 비었거나 자리표시 'placeholder'; Textual: 근거(reason)가 비었거나 자리표시 'placeholder'; Context: 근거(reason)가 비었거나 자리표시 'placeholder'; Deontic: 근거(reason)가 비었거나 자리표시 'placeholder'; Register: 근거(reason)가 비었거나 자리표시 'placeholder'; Cultural: 근거(reason)가 비었거나 자리표시 'placeholder' · in 2066 / cache_read 16303 / out 356 (사고 0) · 2.4s
+  S000054: 형식오류 E001: 오류 설명이 비었거나 자리표시 'x'; Semantic: 근거(reason)가 비었거나 자리표시 'x'; Textual: 근거(reason)가 비었거나 자리표시 'x'; Context: 근거(reason)가 비었거나 자리표시 'x'; Deontic: 근거(reason)가 비었거나 자리표시 'x'; Register: 근거(reason)가 비었거나 자리표시 'x'; Cultural: 근거(reason)가 비었거나 자리표시 'x' · in 1816 / cache_read 16303 / out 338 (사고 0) · 3.0s
+재시도 1회차: 3문항 ['S000034', 'S000054', 'S000106']
+  S000034: 형식오류 E001: 오류 설명이 비었거나 자리표시 ''; Semantic: 근거(reason)가 비었거나 자리표시 'x'; Textual: 근거(reason)가 비었거나 자리표시 'x'; Context: 근거(reason)가 비었거나 자리표시 'x'; Deontic: 근거(reason)가 비었거나 자리표시 'x'; Register: 근거(reason)가 비었거나 자리표시 'x'; Cultural: 근거(reason)가 비었거나 자리표시 'x' · in 2717 / cache_read 16303 / out 316 (사고 0) · 2.3s
+  S000054: ok · in 1816 / cache_read 16303 / out 738 (사고 0) · 5.3s
+  S000106: 형식오류 E001: 오류 설명이 비었거나 자리표시 'placeholder'; Semantic: 근거(reason)가 비었거나 자리표시 'placeholder'; Textual: 근거(reason)가 비었거나 자리표시 'placeholder'; Context: 근거(reason)가 비었거나 자리표시 'placeholder'; Deontic: 근거(reason)가 비었거나 자리표시 'placeholder'; Register: 근거(reason)가 비었거나 자리표시 'placeholder'; Cultural: 근거(reason)가 비었거나 자리표시 'placeholder' · in 2066 / cache_read 16303 / out 356 (사고 0) · 2.5s
+재시도 2회차: 2문항 ['S000034', 'S000106']
+  S000034: 형식오류 E001: 오류 설명이 비었거나 자리표시 ''; Semantic: 근거(reason)가 비었거나 자리표시 ''; Textual: 근거(reason)가 비었거나 자리표시 ''; Context: 근거(reason)가 비었거나 자리표시 ''; Deontic: 근거(reason)가 비었거나 자리표시 ''; Register: 근거(reason)가 비었거나 자리표시 ''; Cultural: 근거(reason)가 비었거나 자리표시 '' · in 2717 / cache_read 16303 / out 303 (사고 0) · 2.1s
+  S000106: 형식오류 E001: 오류 설명이 비었거나 자리표시 'x'; Semantic: 근거(reason)가 비었거나 자리표시 'x'; Textual: 근거(reason)가 비었거나 자리표시 'x'; Context: 근거(reason)가 비었거나 자리표시 'x'; Deontic: 근거(reason)가 비었거나 자리표시 'x'; Register: 근거(reason)가 비었거나 자리표시 'x'; Cultural: 근거(reason)가 비었거나 자리표시 'x' · in 2066 / cache_read 16303 / out 335 (사고 0) · 2.4s
+완료 308/310 · 실패 2 ['S000034', 'S000106'] · 미실행 0
+[00:48]   짚인 문장 78 {'minor': 76, 'major': 2, 'critical': 0} · 판정 못 한 문장 2
+[00:48] 3 선별: 끔 — 짚인 78문장을 모두 다시 번역합니다
+[00:48] 4 재번역: 고른 문장 78 · 이미 한 문장 0 · 이번에 할 문단 59
+GPU: NVIDIA L20 44GiB, NVIDIA L20 44GiB, NVIDIA L20 44GiB, NVIDIA L20 44GiB
+Loading weights:   0%|          | 0/1188 [00:00<?, ?it/s]Loading weights:   0%|          | 2/1188 [00:00<01:59,  9.91it/s]Loading weights:   1%|▏         | 15/1188 [00:00<00:19, 59.03it/s]Loading weights:   2%|▏         | 29/1188 [00:00<00:13, 86.09it/s]Loading weights:   3%|▎         | 41/1188 [00:00<00:11, 97.48it/s]Loading weights:   5%|▍         | 55/1188 [00:00<00:10, 104.94it/s]Loading weights:   6%|▌         | 71/1188 [00:00<00:09, 118.62it/s]Loading weights:   7%|▋         | 84/1188 [00:00<00:09, 113.23it/s]Loading weights:   8%|▊         | 98/1188 [00:00<00:09, 118.82it/s]Loading weights:   9%|▉         | 112/1188 [00:01<00:08, 121.65it/s]Loading weights:  11%|█         | 126/1188 [00:01<00:08, 124.15it/s]Loading weights:  12%|█▏        | 140/1188 [00:01<00:08, 125.29it/s]Loading weights:  13%|█▎        | 153/1188 [00:01<00:08, 122.26it/s]Loading weights:  14%|█▍        | 166/1188 [00:01<00:08, 122.01it/s]Loading weights:  15%|█▌        | 179/1188 [00:01<00:08, 119.35it/s]Loading weights:  16%|█▌        | 192/1188 [00:01<00:08, 118.48it/s]Loading weights:  18%|█▊        | 209/1188 [00:01<00:07, 132.27it/s]Loading weights:  19%|█▉        | 223/1188 [00:01<00:07, 131.62it/s]Loading weights:  20%|█▉        | 237/1188 [00:02<00:07, 131.44it/s]Loading weights:  21%|██        | 251/1188 [00:02<00:07, 123.09it/s]Loading weights:  22%|██▏       | 264/1188 [00:02<00:07, 121.91it/s]Loading weights:  23%|██▎       | 278/1188 [00:02<00:07, 125.71it/s]Loading weights:  24%|██▍       | 291/1188 [00:02<00:07, 123.68it/s]Loading weights:  26%|██▌       | 306/1188 [00:02<00:06, 128.37it/s]Loading weights:  27%|██▋       | 319/1188 [00:02<00:06, 128.73it/s]Loading weights:  28%|██▊       | 332/1188 [00:02<00:07, 122.09it/s]Loading weights:  29%|██▉       | 345/1188 [00:02<00:07, 115.56it/s]Loading weights:  30%|███       | 358/1188 [00:03<00:06, 119.19it/s]Loading weights:  31%|███       | 371/1188 [00:03<00:06, 119.76it/s]Loading weights:  32%|███▏      | 386/1188 [00:03<00:06, 119.76it/s]Loading weights:  34%|███▍      | 402/1188 [00:03<00:06, 129.49it/s]Loading weights:  35%|███▌      | 416/1188 [00:03<00:06, 123.53it/s]Loading weights:  36%|███▌      | 429/1188 [00:03<00:06, 123.61it/s]Loading weights:  37%|███▋      | 443/1188 [00:03<00:05, 128.13it/s]Loading weights:  38%|███▊      | 456/1188 [00:03<00:05, 124.79it/s]Loading weights:  40%|███▉      | 472/1188 [00:03<00:05, 132.57it/s]Loading weights:  41%|████      | 486/1188 [00:04<00:05, 131.80it/s]Loading weights:  42%|████▏     | 500/1188 [00:04<00:05, 124.03it/s]Loading weights:  43%|████▎     | 513/1188 [00:04<00:05, 125.36it/s]Loading weights:  44%|████▍     | 526/1188 [00:04<00:05, 123.33it/s]Loading weights:  45%|████▌     | 539/1188 [00:04<00:05, 125.11it/s]Loading weights:  46%|████▋     | 552/1188 [00:04<00:05, 122.96it/s]Loading weights:  48%|████▊     | 567/1188 [00:04<00:04, 127.57it/s]Loading weights:  49%|████▉     | 581/1188 [00:04<00:05, 118.56it/s]Loading weights:  50%|█████     | 596/1188 [00:04<00:04, 124.85it/s]Loading weights:  51%|█████▏    | 609/1188 [00:05<00:04, 123.06it/s]Loading weights:  53%|█████▎    | 624/1188 [00:05<00:04, 126.98it/s]Loading weights:  54%|█████▎    | 637/1188 [00:05<00:04, 124.58it/s]Loading weights:  55%|█████▍    | 650/1188 [00:05<00:04, 125.68it/s]Loading weights:  56%|█████▌    | 664/1188 [00:05<00:04, 123.33it/s]Loading weights:  57%|█████▋    | 677/1188 [00:05<00:04, 120.16it/s]Loading weights:  58%|█████▊    | 690/1188 [00:05<00:04, 116.47it/s]Loading weights:  60%|█████▉    | 707/1188 [00:05<00:03, 128.20it/s]Loading weights:  61%|██████    | 720/1188 [00:05<00:03, 124.80it/s]Loading weights:  62%|██████▏   | 739/1188 [00:06<00:03, 136.36it/s]Loading weights:  63%|██████▎   | 753/1188 [00:06<00:03, 121.64it/s]Loading weights:  65%|██████▍   | 767/1188 [00:06<00:03, 124.17it/s]Loading weights:  66%|██████▌   | 781/1188 [00:06<00:03, 125.88it/s]Loading weights:  67%|██████▋   | 795/1188 [00:06<00:03, 117.94it/s]Loading weights:  68%|██████▊   | 809/1188 [00:06<00:03, 120.70it/s]Loading weights:  69%|██████▉   | 824/1188 [00:06<00:02, 125.20it/s]Loading weights:  87%|████████▋ | 1030/1188 [00:06<00:00, 647.09it/s]Loading weights: 100%|██████████| 1188/1188 [00:06<00:00, 170.58it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 2464.88it/s]
+불러오기 0.2분 · GPU 사용 17.6GB / 18.5GB / 18.5GB / 7.9GB
+[00:49]   20/59 문단 · 1.6분 · 실패 0
+[00:52]   40/59 문단 · 3.8분 · 실패 0
+[00:55]   59/59 문단 · 6.9분 · 실패 0
+[00:55]   재번역 78문장 · 실제로 바뀐 문장 78 · 결과 없는 문장 0
+[00:55] 6 최종 확인
+[00:55]   재번역: 바뀐 문장 78 · 코드 점검에서 되돌림 6 · 엔진으로 다시 볼 문장 72
+[00:55]   재검증 비용: 72문장 × 문장당 약 1.2센트 = 약 0.86달러
+문항 72개 · 모델 claude-sonnet-5-5 · 프롬프트 v1_1 (fcb6aa426adb) · effort medium · 사고 켜짐
+  S000028: ok · in 1745 / cache_read 0 / out 800 (사고 0) · 6.6s
+  S000035: ok · in 3284 / cache_read 16303 / out 512 (사고 0) · 3.9s
+  S000029: ok · in 2668 / cache_read 16303 / out 594 (사고 0) · 4.4s
+  S000030: ok · in 2679 / cache_read 16303 / out 708 (사고 0) · 6.2s
+  S000031: ok · in 2733 / cache_read 16303 / out 836 (사고 0) · 6.3s
+  S000036: ok · in 3431 / cache_read 16303 / out 587 (사고 0) · 4.0s
+  S000041: ok · in 3416 / cache_read 16303 / out 756 (사고 0) · 5.5s
+  S000050: ok · in 3289 / cache_read 16303 / out 697 (사고 0) · 4.7s
+  S000049: ok · in 3184 / cache_read 16303 / out 872 (사고 0) · 6.6s
+  S000054: ok · in 1806 / cache_read 16303 / out 504 (사고 0) · 3.3s
+  S000053: ok · in 2166 / cache_read 16303 / out 873 (사고 0) · 6.3s
+  S000058: ok · in 2268 / cache_read 16303 / out 507 (사고 0) · 3.3s
+  S000059: 형식오류 E001: 오류 설명이 비었거나 자리표시 ''; Semantic: 근거(reason)가 비었거나 자리표시 'x'; Textual: 근거(reason)가 비었거나 자리표시 'x'; Context: 근거(reason)가 비었거나 자리표시 'x'; Deontic: 근거(reason)가 비었거나 자리표시 'x'; Register: 근거(reason)가 비었거나 자리표시 'x'; Cultural: 근거(reason)가 비었거나 자리표시 'x' · in 2287 / cache_read 16303 / out 322 (사고 0) · 2.2s
+  S000061: ok · in 2351 / cache_read 16303 / out 765 (사고 0) · 5.4s
+  S000064: ok · in 2475 / cache_read 16303 / out 732 (사고 0) · 5.2s
+  S000067: ok · in 2772 / cache_read 16303 / out 651 (사고 0) · 4.5s
+  S000065: ok · in 2353 / cache_read 16303 / out 785 (사고 0) · 5.3s
+  S000068: ok · in 2996 / cache_read 16303 / out 984 (사고 0) · 6.3s
+  S000076: ok · in 3275 / cache_read 16303 / out 781 (사고 0) · 5.8s
+  S000077: ok · in 2472 / cache_read 16303 / out 802 (사고 0) · 5.8s
+  S000073: ok · in 3200 / cache_read 16303 / out 947 (사고 0) · 6.6s
+  S000078: ok · in 2345 / cache_read 16303 / out 518 (사고 0) · 3.6s
+  S000080: ok · in 2566 / cache_read 16303 / out 629 (사고 0) · 4.6s
+  S000087: ok · in 2617 / cache_read 16303 / out 747 (사고 0) · 5.1s
+  S000085: ok · in 2491 / cache_read 16303 / out 781 (사고 0) · 5.8s
+  S000088: ok · in 2710 / cache_read 16303 / out 732 (사고 0) · 5.1s
+  S000100: ok · in 1683 / cache_read 16303 / out 537 (사고 0) · 3.8s
+  S000101: ok · in 1891 / cache_read 16303 / out 883 (사고 0) · 5.7s
+  S000114: ok · in 2262 / cache_read 16303 / out 563 (사고 0) · 3.9s
+  S000107: ok · in 2281 / cache_read 16303 / out 952 (사고 0) · 6.6s
+  S000111: ok · in 2460 / cache_read 16303 / out 876 (사고 0) · 6.1s
+  S000116: ok · in 1872 / cache_read 16303 / out 500 (사고 0) · 3.6s
+  S000123: ok · in 2047 / cache_read 16303 / out 715 (사고 0) · 4.9s
+  S000127: ok · in 1709 / cache_read 16303 / out 694 (사고 0) · 5.2s
+  S000131: ok · in 1762 / cache_read 16303 / out 808 (사고 0) · 5.9s
+  S000141: ok · in 1146 / cache_read 16303 / out 733 (사고 0) · 5.9s
+  S000146: ok · in 1434 / cache_read 16303 / out 531 (사고 0) · 3.8s
+  S000145: ok · in 1517 / cache_read 16303 / out 647 (사고 0) · 4.6s
+  S000150: ok · in 1480 / cache_read 16303 / out 585 (사고 0) · 3.7s
+  S000155: ok · in 1466 / cache_read 16303 / out 773 (사고 0) · 5.5s
+  S000148: ok · in 1507 / cache_read 16303 / out 1063 (사고 0) · 7.5s
+  S000154: ok · in 1407 / cache_read 16303 / out 791 (사고 0) · 6.5s
+  S000156: ok · in 1437 / cache_read 16303 / out 734 (사고 0) · 5.2s
+  S000162: ok · in 1358 / cache_read 16303 / out 564 (사고 0) · 3.8s
+  S000166: ok · in 1347 / cache_read 16303 / out 557 (사고 0) · 4.0s
+  S000171: ok · in 1650 / cache_read 16303 / out 474 (사고 0) · 3.4s
+  S000165: ok · in 1473 / cache_read 16303 / out 758 (사고 0) · 5.8s
+  S000179: ok · in 1374 / cache_read 16303 / out 709 (사고 0) · 4.8s
+  S000174: 형식오류 Register: 훼손인데 오류 ID 없음 · in 1740 / cache_read 16303 / out 843 (사고 0) · 6.1s
+  S000192: ok · in 1652 / cache_read 16303 / out 652 (사고 0) · 4.3s
+  S000180: ok · in 1251 / cache_read 16303 / out 703 (사고 0) · 4.8s
+  S000231: ok · in 1070 / cache_read 16303 / out 519 (사고 0) · 3.9s
+  S000217: ok · in 1763 / cache_read 16303 / out 842 (사고 0) · 6.3s
+  S000241: ok · in 1806 / cache_read 16303 / out 775 (사고 0) · 5.4s
+  S000243: ok · in 2373 / cache_read 16303 / out 700 (사고 0) · 5.3s
+  S000259: ok · in 1324 / cache_read 16303 / out 738 (사고 0) · 5.1s
+  S000260: ok · in 1052 / cache_read 16303 / out 528 (사고 0) · 3.6s
+  S000270: ok · in 1692 / cache_read 16303 / out 569 (사고 0) · 3.8s
+  S000267: ok · in 1694 / cache_read 16303 / out 769 (사고 0) · 5.5s
+  S000285: ok · in 1632 / cache_read 16303 / out 551 (사고 0) · 3.7s
+  S000277: ok · in 2267 / cache_read 16303 / out 713 (사고 0) · 5.2s
+  S000284: ok · in 1654 / cache_read 16303 / out 710 (사고 0) · 5.1s
+  S000287: 형식오류 Register: errors에 없는 오류 ID E001 · in 1266 / cache_read 16303 / out 634 (사고 0) · 4.6s
+  S000289: 형식오류 E001: 오류 설명이 비었거나 자리표시 ''; Semantic: 근거(reason)가 비었거나 자리표시 'x'; Textual: 근거(reason)가 비었거나 자리표시 'x'; Context: 근거(reason)가 비었거나 자리표시 'x'; Deontic: 근거(reason)가 비었거나 자리표시 'x'; Register: 근거(reason)가 비었거나 자리표시 'x'; Cultural: 근거(reason)가 비었거나 자리표시 'x' · in 1375 / cache_read 16303 / out 332 (사고 0) · 2.9s
+  S000288: ok · in 1456 / cache_read 16303 / out 918 (사고 0) · 6.1s
+  S000292: ok · in 1314 / cache_read 16303 / out 745 (사고 0) · 5.5s
+  S000306: ok · in 1275 / cache_read 16303 / out 619 (사고 0) · 4.7s
+  S000302: ok · in 1482 / cache_read 16303 / out 807 (사고 0) · 6.0s
+  S000328: 형식오류 E001: 오류 설명이 비었거나 자리표시 ''; Semantic: 근거(reason)가 비었거나 자리표시 'x'; Textual: 근거(reason)가 비었거나 자리표시 'x'; Context: 근거(reason)가 비었거나 자리표시 'x'; Deontic: 근거(reason)가 비었거나 자리표시 'x'; Register: 근거(reason)가 비었거나 자리표시 'x'; Cultural: 근거(reason)가 비었거나 자리표시 'x' · in 2698 / cache_read 16303 / out 328 (사고 0) · 2.3s
+  S000319: ok · in 1533 / cache_read 16303 / out 679 (사고 0) · 4.9s
+  S000307: ok · in 1350 / cache_read 16303 / out 770 (사고 0) · 5.4s
+  S000333: ok · in 2001 / cache_read 16303 / out 550 (사고 0) · 3.9s
+재시도 1회차: 5문항 ['S000059', 'S000174', 'S000287', 'S000289', 'S000328']
+  S000059: ok · in 2287 / cache_read 16303 / out 791 (사고 0) · 5.5s
+  S000174: ok · in 1740 / cache_read 16303 / out 874 (사고 0) · 6.2s
+  S000287: ok · in 1266 / cache_read 16303 / out 587 (사고 0) · 4.0s
+  S000289: 형식오류 E001: 오류 설명이 비었거나 자리표시 ''; Semantic: 근거(reason)가 비었거나 자리표시 'x'; Textual: 근거(reason)가 비었거나 자리표시 'x'; Context: 근거(reason)가 비었거나 자리표시 'x'; Deontic: 근거(reason)가 비었거나 자리표시 'x'; Register: 근거(reason)가 비었거나 자리표시 'x'; Cultural: 근거(reason)가 비었거나 자리표시 'x' · in 1375 / cache_read 16303 / out 327 (사고 0) · 2.7s
+  S000328: 형식오류 E001: 오류 설명이 비었거나 자리표시 ''; Semantic: 근거(reason)가 비었거나 자리표시 'x'; Textual: 근거(reason)가 비었거나 자리표시 'x'; Context: 근거(reason)가 비었거나 자리표시 'x'; Deontic: 근거(reason)가 비었거나 자리표시 'x'; Register: 근거(reason)가 비었거나 자리표시 'x'; Cultural: 근거(reason)가 비었거나 자리표시 'x' · in 2698 / cache_read 16303 / out 314 (사고 0) · 2.3s
+재시도 2회차: 2문항 ['S000289', 'S000328']
+  S000289: 형식오류 E001: 오류 설명이 비었거나 자리표시 'placeholder'; Semantic: 근거(reason)가 비었거나 자리표시 'placeholder'; Textual: 근거(reason)가 비었거나 자리표시 'placeholder'; Context: 근거(reason)가 비었거나 자리표시 'placeholder'; Deontic: 근거(reason)가 비었거나 자리표시 'placeholder'; Register: 근거(reason)가 비었거나 자리표시 'placeholder'; Cultural: 근거(reason)가 비었거나 자리표시 'placeholder' · in 1375 / cache_read 16303 / out 356 (사고 0) · 3.1s
+  S000328: ok · in 2698 / cache_read 16303 / out 740 (사고 0) · 5.7s
+완료 71/72 · 실패 1 ['S000289'] · 미실행 0
+[00:57] 5 한국어 편집: 끔(--edit 를 주면 실행)
+[00:57]   최종: {'처음 번역': 232, '되돌림': 22, '채택': 56}
+문장 310개 · 훼손 표시 78 · 판단보류만 1 · 표시 없음 231
+→ work_a_all/out/7_검증보고서_poc.html
+→ work_a_all/out/7_검증보고서_poc_review.xlsx
+[00:57] 7 산출: work_a_all/out 의 7_번역본.xlsx · 7_검증보고서_poc.html · 7_정해야_할_것.md · 7_요약.json

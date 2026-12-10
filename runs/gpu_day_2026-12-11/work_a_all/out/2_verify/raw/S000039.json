@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtLJ2NJBD3rs71pSjqVM",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000039\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"ten thousand miles away\",\"tgt_span\":\"만 마일 밖의\",\"description\":\"'만 마일'은 ten thousand miles와 같은 수치이므로 번역 오류가 아니다. 자동 점검 힌트가 가리킨 수치 차이는 표기 방식 차이에서 생긴 오경보다.\"}],\"axes\":{\"Semantic\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"조건절, 화려한 구석, 삶의 약속에 대한 예민함, 만 마일 밖의 지진을 감지하는 기계 비유가 모두 유지된다. '만 마일'은 ten thousand miles와 같은 수치다. 'intricate'를 '정밀한'으로 옮긴 것은 정도 차이에 그친다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"If…then 조건 관계가 '~라면, ~있었다'로 유지되고 'him'과 비유 대상도 그대로다. 문장 분할은 오류가 아니다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"개츠비의 특성 서술 → 개츠비의 특성 서술. 설명하는 기능이 그대로 유지된다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"의무·허가·금지 등 규범 의미가 없는 서술문이다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"1인칭 회고 서술의 '-다'체 문어체 평서문이 방침 9대로 유지된다.\"},\"Cultural\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"miles를 '마일'로 그대로 옮겨 단위를 다른 체계로 환산하지 않았고, 평가조건의 요구와도 어긋나지 않는다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 3548,
+    "output_tokens": 728,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

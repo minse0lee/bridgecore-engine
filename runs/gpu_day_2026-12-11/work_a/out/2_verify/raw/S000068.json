@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtLLu4LqHDQ74YfHtwLo",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000068\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"a pair of enormous eggs\",\"tgt_span\":\"거대한 달걀 모양의 땅 두 개\",\"description\":\"비유의 대상인 '달걀'이 '달걀 모양의 땅'으로 풀려 옮겨짐. 같은 대상을 가리키며 의미 변화 없음(오류 아님에 가까운 설명적 번역).\"},{\"id\":\"E002\",\"src_span\":\"separated only by a courtesy bay\",\"tgt_span\":\"작은 만 하나를 사이에 두고\",\"description\":\"only(오직)가 번역되지 않았고 'courtesy bay'(형식상의 만)의 '명목상/예의상'이라는 뉘앙스가 '작은 만'으로 바뀜.\"},{\"id\":\"E003\",\"src_span\":\"the most domesticated body of salt water in the Western hemisphere, the great wet barnyard of Long Island Sound\",\"tgt_span\":\"서반구에서 가장 길들여진 바다, 즉 롱아일랜드 해협이라는 거대하고 축축한 가축 우리 같은 바다\",\"description\":\"동격 구조는 유지되나 'barnyard of Long Island Sound'가 '롱아일랜드 해협이라는 … 가축 우리 같은 바다'로 바뀌어 비유 대상(해협이 가축 우리)이 유지됨. 구조상 차이만 있고 의미는 보존.\"}],\"axes\":{\"Semantic\":{\"judgment\":\"훼손\",\"severity\":\"minor\",\"error_ids\":[\"E002\"],\"reason\":\"판단 질문 1: 'courtesy bay'(명목상의 만)가 '작은 만'으로 바뀌고 only가 빠졌으나 핵심 사실(두 땅이 만을 사이에 두고 해협으로 돌출)은 유지되어 minor.\"},\"Textual\":{\"judgment\":\"훼손\",\"severity\":\"minor\",\"error_ids\":[\"E002\"],\"reason\":\"판단 질문 3: 'separated only by'의 초점 표현 only가 사라져 '오직 만 하나로만 떨어져 있다'는 한정이 약해졌습니다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"지형 묘사 서술 → 지형 묘사 서술. 기능이 유지됩니다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"규범 의미가 없는 묘사 문장입니다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"1인칭 회고 서술의 '-다'체 문어체가 유지됩니다(종결 '있었다').\"},\"Cultural\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"20마일을 그대로 유지하고 롱아일랜드 해협을 방침대로 표기하여 다른 단위나 제도로 바꾸지 않았습니다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 2968,
+    "output_tokens": 1050,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

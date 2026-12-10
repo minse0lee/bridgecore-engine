@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtPy4WDhWFnRkK1Z4kFm",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000111\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"the rugs\",\"tgt_span\":\"러그\",\"description\":\"번역 방침(시대 어휘)에 rug 항목은 없으나 'wine-coloured rug'가 앞 문장에서 '카펫'으로 옮겨져, 같은 대상이 '러그'로 달라졌다. 같은 사물을 가리키는 것으로 이해되므로 뜻은 달라지지 않는다.\"},{\"id\":\"E002\",\"src_span\":\"Then there was a boom as\",\"tgt_span\":\"쾅 닫자\",\"description\":\"소리 명사 'a boom'이 부사 '쾅'으로 옮겨졌다. 소리가 났다는 사건은 유지되므로 의미 차이가 없다.\"}],\"axes\":{\"Semantic\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"톰의 창문 닫기, 바람이 잦아듦, 커튼·러그·두 여성이 천천히 내려앉음이 모두 유지되며, 인물·행위·시간·인과에 달라진 항목이 없다. 2는 'two young women'의 수량이며 '두 젊은 여성'으로 유지된다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"Then과 as의 시간·인과 연결이 '그때 … 닫자 … 잦아들었고 … 내려앉았다'로 남아 있고, 지시·초점 관계의 변화도 없다(질문 1·2·3 모두 아니오).\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"장면 서술 → 장면 서술. 사건을 서술하는 기능이 유지된다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"의무·허가·금지 등 규범 의미가 없는 서술문이다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"방침 9의 1인칭 회고 서술 '-다'체가 '내려앉았다'로 유지되며 인물 간 대화 관계는 없다.\"},\"Cultural\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"인명 Tom Buchanan(방침 표기 '톰 뷰캐넌')만 있고 판정할 문화 고유의 제도·단위·관습은 없다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 2460,
+    "output_tokens": 876,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

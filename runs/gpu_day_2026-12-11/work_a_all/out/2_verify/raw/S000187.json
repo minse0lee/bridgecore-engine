@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtLXMgG3xCb6bYApJ76t",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000187\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"They were here\",\"tgt_span\":\"그들은 이곳에 머물며\",\"description\":\"'~에 있었다'는 단순한 존재 진술이 '머물며'로 바뀌어 체류의 뜻이 더해졌으나 핵심 내용은 유지됨\"},{\"id\":\"E002\",\"src_span\":\"making only a polite pleasant effort to entertain or to be entertained\",\"tgt_span\":\"그저 예의 바르고 즐겁게 상대를 대접하거나 대접받으려는 정도의 노력만을 기울였다\",\"description\":\"'polite pleasant effort'(예의 바르고 유쾌한 노력)가 '예의 바르고 즐겁게'로 옮겨져 부사적으로 읽히나 의미는 유지됨\"}],\"axes\":{\"Semantic\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"그들이 여기 있었고 톰과 나를 받아들였으며 접대하거나 접대받으려는 노력을 예의 바르고 유쾌하게 최소한만 기울였다는 내용이 유지됩니다. '머물며'와 '즐겁게'의 걸린 방식은 의미를 바꾸지 않는 차이입니다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"'그저 … 노력만'이 only의 초점을 effort에 유지하고, 'and'로 이어진 병렬 관계와 '톰과 나' 지시도 그대로입니다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"인물들의 태도 서술 → 인물들의 태도 서술. 서술 기능이 유지됩니다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"소설 서술문으로 의무·허가·금지 등 규범 의미가 없습니다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"1인칭 회고 서술의 '-다'체 문어체 평서문이 방침대로 유지됩니다.\"},\"Cultural\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"인명 외에 문화 고유의 제도·관습·단위가 없습니다. 톰은 방침 표기와 일치합니다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 1970,
+    "output_tokens": 860,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

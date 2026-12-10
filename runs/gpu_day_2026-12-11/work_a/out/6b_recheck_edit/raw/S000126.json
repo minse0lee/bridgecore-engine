@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtNgwP2qwGH67wwFjvQz",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000126\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"found difficult to forget\",\"tgt_span\":\"잊지 못했던 것은\",\"description\":\"'잊기 어려워했다'가 '잊지 못했다'로 바뀌어 정도가 단정으로 강해졌으나 핵심 내용은 유지됨(경미)\"},{\"id\":\"E002\",\"src_span\":\"Her face was sad and lovely with bright things in it\",\"tgt_span\":\"얼굴은 슬프면서도 사랑스러웠고\",\"description\":\"소유격 Her가 번역에서 생략되었으나 앞 문장의 사촌(데이지)으로 복원 가능하며 의미 변화 없음\"}],\"axes\":{\"Semantic\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"얼굴 묘사, 남자들이 잊기 어려워한 목소리의 흥분, 약속의 내용이 모두 유지된다. '잊지 못했던'은 강도만 약간 다른 표현이고 'bright things'의 구체화도 뜻을 바꾸지 않는다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"but의 대조 관계가 '하지만'으로 유지되고, 생략된 '그녀의'도 문맥상 같은 인물을 가리켜 지시 관계가 바뀌지 않는다(질문 1·2·3 모두 아니오).\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"인물 묘사 서술 → 인물 묘사 서술. 데이지의 목소리가 지닌 매력을 서술하는 기능이 유지된다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"규범·의무·허가를 나타내는 표현이 없는 묘사문이다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"1인칭 회고 서술의 '-다'체 문어체가 방침 9대로 유지된다. 인용된 '들어봐'는 속삭이는 말로 화자 관계상 문제가 없다.\"},\"Cultural\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"이 문장에는 문화·제도 고유의 대상이 없다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 2294,
+    "output_tokens": 843,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

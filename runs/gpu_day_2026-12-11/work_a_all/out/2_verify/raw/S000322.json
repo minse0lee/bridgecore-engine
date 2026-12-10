@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtLit89Wh3tuyniq6L4e",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000322\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"gossip had published the banns\",\"tgt_span\":\"세간의 소문이 이미 결혼 공고라도 낸 것처럼 떠들고 다닌 것\",\"description\":\"소문이 실제로 결혼 공고를 냈다는 비유적 표현이 '낸 것처럼 떠들고 다닌'이라는 직유로 풀려 옮겨졌고, '이미'가 덧붙었다. 소문이 결혼을 기정사실처럼 퍼뜨렸다는 핵심 의미는 유지된다.\"}],\"axes\":{\"Semantic\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"소문이 결혼 공고를 낸 것(결혼 소문을 퍼뜨림)과 동부로 온 이유 중 하나라는 내용이 유지되며, 비유를 직유로 푼 것은 같은 사태를 기술하므로 원문과 달라진 항목이 없다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"지시·연결·초점 표현의 변화가 없고, 'The fact that…was one of the reasons' 구조가 '~것이 …이유 중 하나였다'로 유지된다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"회고 서술의 설명 → 회고 서술의 설명. 화자가 동부로 온 이유를 밝히는 기능이 유지된다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"의무·허가·금지 같은 규범 표현이 없는 서술문이다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"'-다'체 1인칭 회고 서술이라는 방침에 맞는 문어체 평서문으로 옮겨졌다.\"},\"Cultural\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"banns(교회의 결혼 예고)를 '결혼 공고'로 옮겨 결혼 사실을 공개적으로 알린다는 제도적 의미가 한국어 독자에게 전달된다. 같은 대상을 가리키며 East의 '동부'도 적절하다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 1844,
+    "output_tokens": 833,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

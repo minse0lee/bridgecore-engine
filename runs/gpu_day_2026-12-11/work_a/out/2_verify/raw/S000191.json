@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtLXgGx19yHM3XK6Nt76",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000191\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"Can’t you talk about crops or something?\",\"tgt_span\":\"농작물 같은 얘기는 안 해?\",\"description\":\"'talk about crops or something'을 해 달라는 부정 의문형 제안·요청이 '안 해?'라는 습관·사실 여부 질문으로 바뀌었고 '너희가(you)' 대상이 흐려짐\"}],\"axes\":{\"Semantic\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"농작물 같은 화제로 이야기하자는 내용과 'or something'의 '같은'이 유지되어 행위·대상이 같고, 의문 형식 변화는 Context에서 다룹니다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"지시·연결·초점 표현의 변화가 없습니다.\"},\"Context\":{\"judgment\":\"훼손\",\"severity\":\"minor\",\"error_ids\":[\"E001\"],\"reason\":\"원문 기능은 '다른 화제로 이야기해 달라'는 반어적 요청·제안인데, 번역 '안 해?'는 평소 그런 얘기를 하지 않느냐는 사실 질문으로 읽혀 요청 → 단순 질문으로 기능이 바뀌었습니다. 다만 앞 문맥상 요청의 뉘앙스가 어느 정도 읽히고 요지는 같아 minor로 봅니다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"Can't you는 대화 속 개인적 제안·부탁으로 규범적 의무·허가가 아니어서 평가 대상이 없습니다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"닉 → 데이지는 반말이라는 방침에 맞게 반말로 옮겼습니다.\"},\"Cultural\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"문화 고유의 제도·단위·관습이 없습니다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 1879,
+    "output_tokens": 752,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

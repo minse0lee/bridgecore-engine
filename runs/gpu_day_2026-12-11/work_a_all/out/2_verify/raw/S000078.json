@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtLMm1vd1mvsC1UwJM3z",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000078\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"my second cousin once removed\",\"tgt_span\":\"나의 사촌\",\"description\":\"'육촌(second cousin once removed)'이 '사촌'으로 옮겨졌다. 방침 12는 본문에서 '사촌'으로 통일하라고 하므로 방침대로 옮긴 것이며 오류가 아니다. 다만 아래 E002와 구분하기 위한 참고 항목이다.\"},{\"id\":\"E002\",\"src_span\":\"I’d known Tom in college\",\"tgt_span\":\"톰은 대학 시절부터 알고 지낸 사이였다\",\"description\":\"'대학에서 톰을 알았다(알게 되었다)'가 '대학 시절부터 알고 지낸 사이'로 바뀌어, 대학 시절 이후 계속 알고 지냈다는 의미가 더해졌다.\"}],\"axes\":{\"Semantic\":{\"judgment\":\"훼손\",\"severity\":\"minor\",\"error_ids\":[\"E002\"],\"reason\":\"판단 질문 1(시간): 원문은 대학 때 톰을 알았다는 것인데 번역문은 '대학 시절부터' 지금까지 이어진 관계로 읽혀 시간 범위가 달라졌다. 다만 핵심 사실은 유지되고 독자가 해야 할 행동도 바뀌지 않으므로 minor이다. 사촌 표기는 방침 12를 따른 것이라 훼손이 아니다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"'Daisy'와 'Tom'의 지시 관계, 'and'의 병렬 연결, 초점 표현에 변화가 없다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"배경 설명 → 배경 설명. 인물 관계를 소개하는 서술 기능이 유지된다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"의무·허가·금지 등 규범 의미가 없는 서술문이다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"1인칭 회고 서술의 '-다'체 문어 평서문이 방침 9에 맞게 유지된다.\"},\"Cultural\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"인명·지명 외에 별도로 판정할 문화·제도 고유 대상이 없다. 친족 호칭 통일은 방침 12를 따른 것이다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 2362,
+    "output_tokens": 918,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtLL8mKRJKWFeHLr3b2w",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000061\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"so much fine health to be pulled down out of the young breath-giving air\",\"tgt_span\":\"건강한 활력 또한 가득했다\",\"description\":\"공기에서 '끌어내려' 얻어야 할 건강이라는 능동적 획득의 뜻이 '누릴 수 있는 건강한 활력이 가득했다'는 존재·상태 서술로 바뀌고, 앞 구절과 병렬된 '읽을 것이 많다'와 '얻을 건강이 많다'의 구조도 달라짐\"}],\"axes\":{\"Semantic\":{\"judgment\":\"훼손\",\"severity\":\"minor\",\"error_ids\":[\"E001\"],\"reason\":\"판단 질문 1: '공기에서 끌어낼 수 있는 좋은 건강이 많았다'는 내용이 '누릴 수 있는 활력이 가득했다'로 바뀌어 건강을 얻는 대상의 성격이 일부 달라졌으나 책과 건강이라는 핵심 요지는 유지되어 minor입니다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"'우선'이 for one thing을, '또한'이 and를 대응하여 열거 연결이 유지됩니다(질문 1~3 모두 아니오).\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"회고 서술의 설명 → 회고 서술의 설명. 발화 기능이 동일합니다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"의무·허가·금지 등 규범 의미가 없는 서술문입니다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"'-다'체 문어체 회고 서술이 방침 9에 맞게 유지됩니다.\"},\"Cultural\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"문화·제도 고유의 대상이 없습니다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 2356,
+    "output_tokens": 741,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

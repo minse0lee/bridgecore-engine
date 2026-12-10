@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtLHmz7CqcPBNwHiLzju",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000036\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"but after a certain point I don’t care what it’s founded on\",\"tgt_span\":\"어느 시점이 지나면 그것이 무엇에 근거했는지는 더 이상 상관없어지기 때문이다\",\"description\":\"화자 'I don't care'(화자의 무관심)가 '상관없어지기 때문이다'로 바뀌어 화자 주체가 사라지고 일반적 사태로 읽힘. 또한 앞 문장의 '한계'를 설명하는 이유절('-기 때문이다')로 연결 관계가 새로 생김\"}],\"axes\":{\"Semantic\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"행실이 바위 위든 늪지 위든 일정 시점 이후에는 무엇에 근거했는지 상관하지 않는다는 내용이 유지된다. 주체가 '나'에서 일반 사태로 읽히는 정도는 한국어 어순상 허용되는 범위의 표현 차이다.\"},\"Textual\":{\"judgment\":\"훼손\",\"severity\":\"minor\",\"error_ids\":[\"E001\"],\"reason\":\"판단 질문 2(연결 관계): 원문은 앞 문장에 '한계'의 구체적 내용을 이어 서술하는데, 번역은 '-기 때문이다'로 앞 문장의 인정에 대한 이유절로 만들어 인과 관계가 새로 생겼다. 다만 문단 흐름상 한계의 설명으로도 읽혀 요지는 유지되므로 minor이며 번역 방침 위반은 아니다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"화자의 관용 한계 설명(서술) → 관용 한계 설명(서술). 기능이 같다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"may는 가능성(~일 수 있다)을 나타내는 양보 표현이며 규범 의미가 아니다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"1인칭 회고 서술의 '-다'체 방침에 맞게 문어체 평서문으로 옮겼다.\"},\"Cultural\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"이 문장에는 판정할 문화 고유의 제도·관습·단위가 없다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 3444,
+    "output_tokens": 877,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

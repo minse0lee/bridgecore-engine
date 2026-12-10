@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtM6QohUgDkTJN2nkrxK",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000217\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"Doesn’t he?\",\"tgt_span\":\"그렇지?\",\"description\":\"원문은 제3자(베이커 양)를 향해 닉에 대해 'he'로 묻는 말인데, 번역은 닉에게 직접 말하는 듯한 '그렇지?'로 옮겨 청자가 모호해짐. 다만 직후 문장에서 베이커 양에게 고개를 돌린다는 서술이 있어 청자 파악은 가능함.\"}],\"axes\":{\"Semantic\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"식탁에서 닉을 보는 기쁨, 장미 같다는 비유, 완전한 장미라는 평가가 모두 유지됩니다. 'Doesn't he?'의 동의 요구도 '그렇지?'로 전달됩니다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"질문 1: 'he'가 닉을 가리키는 관계는 '그렇지?'가 앞의 평가에 대한 동의를 구하는 말로 이어져 유지되며, 직후 서술에서 베이커 양에게 돌아섬이 명시되어 대상이 바뀌지 않습니다. 질문 2·3: 연결·초점 변화는 없습니다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"애정 표현과 동의를 구하는 말 → 애정 표현과 동의를 구하는 말. 발화 기능이 같습니다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"의무·허가·금지 등 규범 표현이 없습니다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"데이지 → 닉은 방침상 반말이며 번역문도 반말로 일관됩니다. 호칭 '닉'과 '네가'도 방침에 맞습니다.\"},\"Cultural\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"문화·제도 고유의 대상이 없고 인명만 있습니다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 1755,
+    "output_tokens": 801,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

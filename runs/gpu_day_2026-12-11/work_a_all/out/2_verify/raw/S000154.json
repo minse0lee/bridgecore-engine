@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtLnEGSGqYj2kDnhaWHH",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000154\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"“You are!”\",\"tgt_span\":\"“정말?”\",\"description\":\"상대(조던)의 말을 받아 '(훈련 중이라니) 그렇군요!' 하고 놀라 확인하는 감탄/반응이 '정말?'이라는 질문 형태로 바뀜. 훈련 중이라는 점을 받는 뜻은 유지되며 놀람·불신의 반응은 남음.\"}],\"axes\":{\"Semantic\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"'You are!'는 조던이 훈련 중이라는 말에 대한 불신 섞인 반응이고, '정말?'도 같은 내용을 받는 반응이라 인물·행위·부정·수량 등에서 달라진 항목을 특정할 수 없습니다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"앞 발화(훈련 중이라는 말)를 받는 응답 관계가 '정말?'로 유지되며 지시·연결·초점 관계가 바뀌지 않았습니다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"믿기지 않는다는 반응 표현 → 믿기지 않는다는 반응 표현. 직전 서술(incredulously)과도 맞는 같은 종류의 기능입니다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"의무·허가·금지 등 규범 표현이 없습니다.\"},\"Register\":{\"judgment\":\"훼손\",\"severity\":\"minor\",\"error_ids\":[\"E001\"],\"reason\":\"판단 질문 1: 번역 방침 15에서 톰→조던 관계의 말투 규정은 없으나 집주인 톰이 조던에게 하는 말이라 원칙 4를 따르며, '정말?'은 반말로 읽힙니다. 한편 방침 11은 호칭만 다루고 이 관계의 말투를 규정하지 않아 위반 근거가 불충분하고, 어색함만으로는 훼손이 아니므로 재검토하면 보존에 가깝습니다.\"},\"Cultural\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"문화 고유의 제도·관습·단위가 없습니다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 1402,
+    "output_tokens": 854,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

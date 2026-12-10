@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtNkWUwGVHtzFG1iZJaR",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000321\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"I wasn’t even vaguely engaged\",\"tgt_span\":\"나는 약혼 근처에도 가본 적이 없었다\",\"description\":\"'약혼 상태가 아니었다'(현재 시점의 상태)가 '약혼 근처에도 가본 적이 없다'(과거 경험 전체)로 바뀌어 시간 범위가 넓어짐. 다만 '약혼한 적 없음'은 원문 취지와 크게 어긋나지 않음.\"}],\"axes\":{\"Semantic\":{\"judgment\":\"훼손\",\"severity\":\"minor\",\"error_ids\":[\"E001\"],\"reason\":\"판단 질문 1(시간·부정): '그때 약혼 상태가 아니었다'는 서술이 '약혼 근처에도 가본 적 없다'는 평생 경험 서술로 확장되어 시간 범위가 달라졌으나, 약혼하지 않았다는 핵심 사실과 이어지는 문맥은 유지되어 요지 이해는 달라지지 않으므로 minor입니다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"but의 대조 관계('알았지만')와 even의 강조('근처에도')가 유지되고 지시 관계도 바뀌지 않았습니다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"1인칭 화자의 사실 서술·해명 → 사실 서술·해명. 발화 기능이 같습니다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"의무·허가·금지 등 규범 의미가 없는 서술문입니다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"방침 9의 1인칭 회고 서술 '-다'체(문어체 평서문)가 '알았지만…없었다'로 지켜졌습니다.\"},\"Cultural\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"이 문장에는 별도로 판정할 문화 고유의 제도·관습·단위가 없습니다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 1829,
+    "output_tokens": 787,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

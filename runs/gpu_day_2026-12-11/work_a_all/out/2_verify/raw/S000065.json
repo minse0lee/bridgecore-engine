@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtLLZMRHjGcCtkyetheJ",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000065\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"epigram\",\"tgt_span\":\"재치 있는 말장난\",\"description\":\"격언·경구(epigram)를 '말장난'으로 옮겨 경구라는 글의 성격이 달라짐. 다만 '재치 있는'이 남아 의미 변화는 작음\"},{\"id\":\"E002\",\"src_span\":\"life is much more successfully looked at from a single window, after all\",\"tgt_span\":\"인생이란 단 하나의 창문을 통해 바라볼 때 훨씬 더 성공적으로 보이기 마련이니까\",\"description\":\"'-니까'로 앞 문장의 이유처럼 연결하고 '마련이다'로 일반 진리화했으나, 원문의 대시 뒤 보충 설명 관계는 대체로 유지됨\"}],\"axes\":{\"Semantic\":{\"judgment\":\"훼손\",\"severity\":\"minor\",\"error_ids\":[\"E001\"],\"reason\":\"판단 질문 1: epigram(경구)이 '말장난'으로 바뀌어 대상의 종류가 달라졌으나 '재치 있는'이 남아 있고 요지는 같아 요지 이해는 크게 달라지지 않는다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"'-니까'로 앞 문장을 뒷받침하는 연결이 유지되고 지시·초점 변화도 없다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"화자의 자기 견해 설명 → 자기 견해 설명. 기능이 유지된다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"규범·의무 표현이 없는 서술문이다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"1인칭 회고 서술의 '-다'체 어조가 방침대로 유지된다.\"},\"Cultural\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"문화 고유의 제도·단위·관습 대상이 없다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 2356,
+    "output_tokens": 764,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

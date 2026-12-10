@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtJEgm1dhZ2ZogVuuBkf",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000032\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"unsought\",\"tgt_span\":\"내가 원해서 들은 것이 아니었다\",\"description\":\"'구하지 않은(요청하지 않은)'이 '원해서 들은 것이 아닌'으로 옮겨져 약간 달라졌으나 취지는 유지됨. 오류로 보기 어려운 수준.\"},{\"id\":\"E002\",\"src_span\":\"or a hostile levity\",\"tgt_span\":\"혹은 적대적일 만큼 가벼운 태도를 보였다\",\"description\":\"'적대적인 경박함'이 '적대적일 만큼 가벼운 태도'로 바뀌어 적대성이 경박함의 정도로 읽히나 큰 의미 변화는 아님.\"},{\"id\":\"E003\",\"src_span\":\"I have feigned sleep, preoccupation\",\"tgt_span\":\"자는 척을 하거나 딴생각에 빠진 척\",\"description\":\"'자주 ~ 해왔다'의 현재완료 의미가 과거 '-했다'로 옮겨져 현재까지의 습관 의미가 약해짐. 경미함.\"}],\"axes\":{\"Semantic\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"고백 대부분이 요청하지 않은 것, 자는 척·딴생각·적대적 경박함으로 피한 것, 젊은이들의 고백이 표절적이고 뻔한 생략투성이라는 내용이 모두 유지된다. 달라진 점은 표현의 미세한 뉘앙스에 그친다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"세미콜론 뒤 'for'의 이유 연결이 '-기 때문이다'로 유지되고, 'at least'의 초점도 '적어도 ~ 방식만큼은'으로 유지된다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"회고 서술에서 자신의 태도와 그 이유를 설명하는 기능 → 같은 설명 기능.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"의무·허가·금지 등 규범 표현이 없는 서술문이다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"1인칭 회고 서술의 '-다'체 문어체 평서문이 방침 9대로 유지된다.\"},\"Cultural\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"문화 고유의 제도·단위·관습 등 별도로 판정할 대상이 없다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 2074,
+    "output_tokens": 953,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

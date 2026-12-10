@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtM6UrXs6KyJAy2TgRWq",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000243\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"I think must be a nightingale\",\"tgt_span\":\"내 생각엔 … 나이팅게일인 게 틀림없어\",\"description\":\"'I think must be'(내 생각엔 ~임이 틀림없다)는 추측인데, 번역은 '내 생각엔'과 '틀림없어'가 함께 쓰여 확신에 가까워짐. 다만 '내 생각엔'이 남아 있어 확실성 변화는 경미함.\"}],\"axes\":{\"Semantic\":{\"judgment\":\"훼손\",\"severity\":\"minor\",\"error_ids\":[\"E001\"],\"reason\":\"판단 질문 1(확실성): 'I think must be'의 추측이 '틀림없어'라는 단정에 가까운 표현으로 바뀌었으나, '내 생각엔'이 남아 있고 핵심 사실(나이팅게일, 큐나드·화이트 스타 라인)은 유지되어 minor입니다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"지시·연결·초점 표현이 바뀌지 않았습니다. 'Her voice sang'과 톰을 향한 부가의문문의 관계도 유지됩니다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"데이지가 분위기를 돌리려 말하는 서술 → 같은 기능의 말. 톰에게 동의를 구하는 부가의문문도 유지됩니다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"must는 추론의 뜻이며 규범 의미가 없으므로 평가 대상이 없습니다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"데이지 → 톰은 반말이라는 방침대로 '-더라고', '-지, 그치, 톰?'을 썼고 베이커 양 호칭도 방침에 맞습니다.\"},\"Cultural\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"Cunard와 White Star Line을 '큐나드', '화이트 스타 라인'으로 통용 음역해 같은 대서양 정기선 회사를 가리킵니다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 2377,
+    "output_tokens": 822,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

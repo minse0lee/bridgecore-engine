@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtM59ebivxwwhg9Qvw46",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000077\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"courtesy bay\",\"tgt_span\":\"작은 만\",\"description\":\"courtesy bay(명목상 '예의상' 만이라 부르는 작은 만)가 '작은 만'으로 옮겨져 '명목상'이라는 아이러니 뉘앙스가 약해짐. 다만 가리키는 대상(만)과 위치 관계는 유지됨.\"}],\"axes\":{\"Semantic\":{\"judgment\":\"훼손\",\"severity\":\"minor\",\"error_ids\":[\"E001\"],\"reason\":\"판단 질문 1: 'courtesy bay'의 '명목상 만'이라는 의미가 '작은 만'으로 바뀌어 수식 내용이 달라졌으나, 만 너머 이스트에그가 반짝이고 톰 부부 집으로 저녁 먹으러 간 핵심 사실은 유지되어 요지 이해는 달라지지 않는다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"'that evening ... 그곳'의 지시 대상(이스트에그)과 'and'의 병렬 연결이 '~는데'로 유지되며 초점·범위 표현 변화도 없다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"서술 → 서술. 회고 서술에서 이야기의 시작점을 제시하는 기능이 유지된다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"규범 의미가 없는 서사 문장이다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"1인칭 회고 서술의 '-다'체 방침을 지켰다('반짝였는데', '시작된다').\"},\"Cultural\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"이스트에그, 톰 뷰캐넌 부부가 방침 표기대로 옮겨졌고 다른 제도로 바뀌지 않았다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 2477,
+    "output_tokens": 747,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

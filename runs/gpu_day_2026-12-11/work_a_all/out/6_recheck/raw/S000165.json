@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtPzVkY76NX5UWzuUSYz",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000165\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"You must know Gatsby.\",\"tgt_span\":\"개츠비는 아시겠네요.\",\"description\":\"확신에 찬 추론(must know, 분명히 알 것이다)이 '-시겠네요'로 옮겨져 확신의 정도가 다소 약해짐. 다만 추론 표현은 유지됨.\"}],\"axes\":{\"Semantic\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"행위자(너)·대상(개츠비)·'알다'가 유지되고, must의 추론 의미도 '아시겠네요'의 추측으로 대응되어 확실성이 실질적으로 유지됩니다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"앞 문장에서 웨스트에그 거주를 말한 데서 이어지는 연결이 유지되고, 지시·초점 관계의 변화는 없습니다. 보조사 '는'은 대조 초점이 아니라 화제 표지로 읽힙니다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"상대가 개츠비를 알 것이라는 추정 제시 → 같은 추정 제시. 발화 기능이 유지됩니다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"이 must는 추론의 must이며 규범 의미가 없으므로 평가 대상이 없습니다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"조던이 닉에게 하는 말이므로 방침 15의 '-요' 체가 요구되는데, '아시겠네요'는 -요체로 이 관계에 맞습니다. 호칭·태도도 달라지지 않았습니다.\"},\"Cultural\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"인명만 있고 문화·제도 고유 대상이 없습니다. 개츠비 표기는 방침 10에 맞습니다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 1473,
+    "output_tokens": 758,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

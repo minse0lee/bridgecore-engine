@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtLH9xRHTuPWsunrXQhE",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000030\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"the victim of not a few veteran bores\",\"tgt_span\":\"적지 않은 지독한 지루함의 희생양이 되기도 했다\",\"description\":\"지루한 사람들(bores, 노련한 따분한 인물들)이 '지독한 지루함'이라는 추상적 상태로 바뀌어, 희생양이 된 대상이 사람에서 지루함으로 달라지고 veteran(노련한)의 의미도 사라짐\"},{\"id\":\"E002\",\"src_span\":\"I’m inclined to reserve all judgements\",\"tgt_span\":\"나는 모든 판단을 유보하는 경향이 생겼는데\",\"description\":\"현재의 성향(I'm inclined)이 '경향이 생겼다'로 변화·형성된 것으로 옮겨져 시제·상태가 약간 달라짐\"}],\"axes\":{\"Semantic\":{\"judgment\":\"훼손\",\"severity\":\"major\",\"error_ids\":[\"E001\"],\"reason\":\"판단 질문 1(인물·대상): 'veteran bores'(지루한 사람들)가 '지독한 지루함'이라는 추상 개념으로 바뀌어 희생양이 된 대상이 달라졌고 veteran의 뜻도 사라져, 독자가 요지를 다르게 이해합니다. E002는 의미 차이가 미미합니다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"In consequence의 인과 연결이 '그 결과'로 유지되고, 'a habit'의 지시 대상도 '이런 습관'으로 유지되며 초점 표현의 변화도 없습니다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"회고 서술의 자기 설명 → 회고 서술의 자기 설명으로 기능이 유지됩니다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"의무·허가·금지 등 규범 표현이 없는 서술문입니다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"1인칭 회고 서술의 '-다'체 문어체가 방침대로 유지됩니다.\"},\"Cultural\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"이 문장에는 판정할 문화·제도 고유의 대상이 없습니다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 2675,
+    "output_tokens": 875,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

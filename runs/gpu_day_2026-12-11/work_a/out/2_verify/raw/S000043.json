@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtLJQSaz31DMuzwyiRS7",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000043\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"the Civil War\",\"tgt_span\":\"남북 전쟁\",\"description\":\"방침 14에 없는 용어이나 통용 번역이며 뜻은 같음(오류 아님으로 판단 가능)\"}],\"axes\":{\"Semantic\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"캐러웨이 가문, 공작가 후손 전설, 종조부(할아버지의 형제)가 시조, 51년 도래, 대리인을 보내 남북 전쟁 불참, 철물 도매업 창업과 아버지의 계승 내용이 모두 유지된다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"but의 대조(전설 vs 실제 시조)가 '~지만'으로 유지되고 who 관계절의 지시 대상(종조부)도 '그'로 유지되며 문장 분할은 허용된다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"가문 내력 설명(서술) → 가문 내력 설명(서술)으로 기능이 같다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"규범·의무·허가를 정하는 표현이 없는 서술 문장이다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"1인칭 회고 서술의 '-다'체가 유지된다. '시작하셨다'의 높임은 아버지에 대한 것으로 관계에 어긋나지 않는다.\"},\"Cultural\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"Civil War를 남북 전쟁으로 옮겨 같은 역사적 사건을 가리키며, 'Dukes of Buccleuch'도 공작가로 이해 가능하고 종조부는 방침 12를 따른 것이다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 2566,
+    "output_tokens": 718,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

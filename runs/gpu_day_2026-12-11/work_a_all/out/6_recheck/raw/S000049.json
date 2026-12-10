@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtPw3vgepspnq6iUE9z1",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000049\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"All my aunts and uncles\",\"tgt_span\":\"친척 어른들은\",\"description\":\"'내 이모·고모·삼촌 등 숙부모' 전원이 '친척 어른들'로 일반화됨. 'All'(전부)의 수량 한정이 사라지고 범위가 넓어짐. 다만 같은 가족 어른들을 가리키므로 영향은 작음.\"}],\"axes\":{\"Semantic\":{\"judgment\":\"훼손\",\"severity\":\"minor\",\"error_ids\":[\"E001\"],\"reason\":\"판단 질문 1(수량·대상): 'All my aunts and uncles'가 '친척 어른들'로 바뀌어 'All'의 전원 범위와 aunts·uncles라는 구체적 대상이 일반화되었으나, 상의하고 망설이며 승낙하는 핵심 사태는 유지되어 요지와 행동 이해는 달라지지 않으므로 minor입니다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"대명사·연결 관계(as if 비유, '상의하시더니 마침내 말씀하셨다'의 시간 순서)가 유지되어 질문 1·2·3 모두 아니오입니다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"회고 서술에서 일어난 사건을 아이러니하게 묘사 → 동일한 서술 기능 유지.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"의무·허가·금지 등 규범 표현이 없는 서술문입니다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"방침 9의 1인칭 회고 서술 '-다'체를 유지합니다. 친척 어른에 대한 높임('상의하시더니, 말씀하셨다')은 관계에 맞고, 인용된 대사 '글쎄, 그-렇지'는 어른들이 망설이며 하는 말로 방침 위반이 없습니다.\"},\"Cultural\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"prep school을 '예비 학교'로 옮겨 미국 입시 준비 학교를 다른 제도로 바꾸지 않았고 독자가 이해할 수 있는 수준이므로 보존입니다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 3184,
+    "output_tokens": 872,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

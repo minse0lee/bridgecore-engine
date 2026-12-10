@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtLZrHWnNy5V4cjF1MTL",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000216\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"quickened something within her\",\"tgt_span\":\"내면의 무언가가 자극된 듯\",\"description\":\"'그의 부재가 그녀 안의 무언가를 활기차게 했다'는 인과가 '그가 사라지자'(시간)와 '내면의 무언가가 자극된 듯'으로 나뉘어, 자극을 받는 대상이 데이지 자신이라는 점이 약해졌으나 뜻은 대체로 유지됨\"}],\"axes\":{\"Semantic\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"톰의 부재, 데이지 내면의 활기, 다시 몸을 앞으로 기울임, 빛나며 노래하는 목소리가 모두 전달된다. '환희에 차'는 glowing의 정도·표현 차이에 그친다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"질문 2: 'As if his absence quickened…'의 인과적 추측 관계가 '그가 사라지자 마치 … 자극된 듯'으로 시간+추측 구조로 재구성되어 관계가 남아 있다. '내면의'가 데이지를 가리키는 것도 문맥상 분명하다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"서사 묘사 → 서사 묘사. 인물의 행동과 분위기를 서술하는 기능이 유지된다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"의무·허가·금지 등 규범 의미가 없는 서사 문장이다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"방침 9의 1인칭 회고 서정 서술 '-다'체가 '울려 퍼졌다'로 유지된다. 대화가 아니므로 인물 간 말투 방침은 적용되지 않는다.\"},\"Cultural\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"인명 Daisy는 방침 10의 '데이지'와 일치하나 이 문장에는 판정할 문화·제도 고유 대상이 없다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 1848,
+    "output_tokens": 819,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

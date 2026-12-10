@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtNgqtt2m1wsb2Xofw7W",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000113\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"at her end of the divan\",\"tgt_span\":\"소파 끝에\",\"description\":\"'her end'(그녀 쪽 끝)가 단순히 '소파 끝'으로 바뀌어 '자기 쪽 끝'이라는 소유 표시가 사라졌으나, 어느 한쪽 끝에 있다는 장면은 유지됨\"},{\"id\":\"E002\",\"src_span\":\"extended full length\",\"tgt_span\":\"몸을 길게 뻗고 … 누워 있었는데\",\"description\":\"'누워'가 첨가되었으나 앞 문장의 소파에 몸을 뻗은 자세로 자연스럽게 읽혀 의미 변화는 없음\"}],\"axes\":{\"Semantic\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"소파 끝에 몸을 뻗고 미동 없이 턱을 치켜들어 무언가 떨어질 듯한 것의 균형을 잡는 듯한 모습이 모두 유지되며, '그녀 쪽 끝'이 '소파 끝'이 된 것과 '누워'의 첨가는 사태를 바꾸지 않습니다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"'그녀'의 지시 대상과 'as if' 비유 연결이 '-듯했다'로 유지됩니다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"인물의 모습을 묘사하는 서술 → 인물의 모습을 묘사하는 서술로 기능이 같습니다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"의무·허가·금지 등 규범 의미가 없는 묘사문입니다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"1인칭 회고 서술의 '-다'체 문어체가 방침에 맞게 유지됩니다.\"},\"Cultural\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"문화·제도 고유의 대상이 없습니다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 2270,
+    "output_tokens": 793,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

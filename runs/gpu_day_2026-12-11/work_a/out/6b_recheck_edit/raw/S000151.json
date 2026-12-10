@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtNhasGukjjasto7zUF6",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000151\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"to the four cocktails\",\"tgt_span\":\"칵테일 네 잔을 보며\",\"description\":\"'~에게 말하다'(칵테일을 향한 거절의 말)가 '~을 보며 말하다'로 바뀌어 말하는 대상이 약해졌으나, 칵테일 쪽을 향해 거절한 상황은 읽혀 의미 차이는 미미함\"}],\"axes\":{\"Semantic\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"No, thanks의 거절, 베이커 양, 팬트리에서 막 나온 칵테일 네 잔의 수량과 대상이 모두 유지된다. 'to'가 '보며'로 바뀐 것은 같은 사태를 기술하는 표현 차이이고, pantry를 '식료품 저장실'로 옮긴 것도 통상적 대응이다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"지시·연결·초점 표현이 바뀌지 않았다. 'said … to'가 '보며 말했다'로 재구성되었으나 관계는 유지된다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"칵테일 권유에 대한 정중한 거절 → 정중한 거절. 발화 기능이 유지된다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"의무·허가·금지 등 규범 의미가 없는 대화 속 거절 표현이다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"방침상 조던(베이커 양)의 말투는 -요체이며 '아니요, 전 괜찮아요'가 이를 따른다. 베이커 양 호칭도 방침대로 유지된다.\"},\"Cultural\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"이 문장에는 별도로 판정할 문화 고유의 제도·관습·단위가 없다. 칵테일과 인명은 판정 대상이 아니다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 1428,
+    "output_tokens": 786,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

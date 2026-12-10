@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtNfXSqXsWMHck1pC98m",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000067\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"among other natural curiosities, two unusual formations of land\",\"tgt_span\":\"여러 자연적 경이 중에서도 유독 특이한 지형 두 곳\",\"description\":\"'다른 자연적 신기한 것들 가운데 두 곳의 특이한 지형'이 '여러 자연적 경이 중에서도 유독 특이한'으로 바뀌어, 두 지형이 여러 신기한 것 중 하나라는 병렬적 서술이 '그중에서도 유독 특이하다'는 비교·강조로 바뀜\"}],\"axes\":{\"Semantic\":{\"judgment\":\"훼손\",\"severity\":\"minor\",\"error_ids\":[\"E001\"],\"reason\":\"판단 질문 1·2: 원문은 여러 자연적 진기함 중에 특이한 지형 두 곳도 있다고 덧붙이는 서술인데, 번역은 '유독' 특이하다는 정도·평가를 더해 내용이 약간 달라졌으나 섬의 위치와 두 지형이라는 핵심 사실은 유지되어 요지는 크게 바뀌지 않습니다.\"},\"Textual\":{\"judgment\":\"훼손\",\"severity\":\"minor\",\"error_ids\":[\"E001\"],\"reason\":\"판단 질문 3(초점·범위): 'among other'의 '그 밖의 것들 가운데 하나'라는 범위 표현이 '그중에서도 유독'이라는 초점 표현으로 바뀌어 두 지형이 다른 경이들보다 두드러진 것처럼 읽힙니다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"장소·지형 설명 → 장소·지형 설명. 서술의 기능이 유지됩니다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"규범 의미가 없는 서술문입니다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"1인칭 회고 서술의 '-다'체 문어 어조가 방침대로 유지됩니다.\"},\"Cultural\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"뉴욕을 방침대로 표기했고 다른 제도나 단위로 바꾸지 않았습니다. 인명·지명만 있어 문화 판정 대상은 아닙니다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 2739,
+    "output_tokens": 868,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

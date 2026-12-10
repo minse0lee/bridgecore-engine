@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtLeayALahvnR7Nh69rh",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000271\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"I hope she’ll be a fool\",\"tgt_span\":\"이 아이가 바보가 되었으면 좋겠어\",\"description\":\"미래 소망(will be)이 '되었으면'(완료형)으로 옮겨졌으나 소망의 의미는 유지되어 의미 차이는 없음. 오류 아님으로 처리 가능하나 시제 표현 차이로 기록하지 않음.\"}],\"axes\":{\"Semantic\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"다행이라는 감정, 딸이 바보이기를 바라는 소망, 여자에게 가장 좋은 것이 아름다운 작은 바보라는 내용이 모두 유지됩니다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"that's the best thing…의 이유 관계가 '-니까'로 유지되고 지시 대상도 바뀌지 않았습니다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"과거 자신의 발언을 인용해 쓰라린 냉소를 전하는 서술 → 같은 기능의 인용 서술.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"can은 가능성·평가의 뜻이며 의무·허가·금지 같은 규범 표현이 없습니다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"데이지가 간호사에게 한 말에서 '-요'체를 쓰고 닉에게 하는 말은 반말이어서 방침(데이지→닉 반말)에 맞고, 한 장면 안의 말투 전환은 인용 구분에 따른 것입니다.\"},\"Cultural\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"이 문장에는 별도로 판정할 문화 고유의 제도·단위·관습 표현이 없습니다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 1898,
+    "output_tokens": 741,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

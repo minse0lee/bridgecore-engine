@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtLizeoNq5L5bUtHouBR",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000324\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"Their interest rather touched me\",\"tgt_span\":\"그들의 관심에 다소 감동했고\",\"description\":\"touched(마음이 움직였다)를 '감동했고'로 옮겨 정도가 다소 강해졌으나 같은 평가 방향이라 의미 변화는 아님. 문체상 '-다'체에서 벗어나지 않음.\"},{\"id\":\"E002\",\"src_span\":\"made them less remotely rich\",\"tgt_span\":\"그들이 아주 멀게만 느껴지는 부자로 보이지는 않았다\",\"description\":\"'덜 멀게 느껴지는 부자'를 '아주 멀게만 느껴지는 부자로 보이지는 않았다'로 옮김. 정도 표현이 부정문으로 바뀌었으나 같은 취지임.\"}],\"axes\":{\"Semantic\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"판단 질문 2: 관심에 마음이 움직임, 그들이 덜 멀게 느껴짐, 혼란과 약간의 혐오라는 내용이 유지되고 달라진 것은 평가어의 정도뿐입니다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"nevertheless의 양보 관계가 '그럼에도'로 유지되고 지시·초점 관계도 바뀌지 않았습니다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"회고 서술 → 회고 서술. 화자의 감정을 서술하는 기능이 유지됩니다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"이 문장에는 의무·허가·금지 같은 규범 표현이 없습니다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"번역 방침 9의 1인칭 회고 서술 '-다'체가 유지됩니다.\"},\"Cultural\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"이 문장에는 별도로 판정할 문화 고유의 제도·관습·단위가 없습니다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 2406,
+    "output_tokens": 806,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

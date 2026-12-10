@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtNhNuw2cXWgzw7WbHmW",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000148\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"for she yawned\",\"tgt_span\":\"그녀는 하품을 하더니\",\"description\":\"'놀란 것이 분명하다'는 이유(for)를 뒷받침하는 하품이 이유 관계 없이 시간적 순서(~하더니)로 이어져 인과 연결이 약해짐\"},{\"id\":\"E002\",\"src_span\":\"stood up into the room\",\"tgt_span\":\"몸을 일으켜 세웠다\",\"description\":\"'into the room'(방 안으로 일어서 나아감)에 해당하는 공간 표현이 빠짐\"}],\"axes\":{\"Semantic\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"판단 질문 1·2: 'Evidently'는 '모양이었다'로 확실성이 유지되고, 그녀도 놀랐다는 내용·하품·빠르고 능숙한 동작·일어섬이 모두 옮겨졌다. 'into the room'의 누락은 사태를 바꾸지 않는다.\"},\"Textual\":{\"judgment\":\"훼손\",\"severity\":\"minor\",\"error_ids\":[\"E001\"],\"reason\":\"판단 질문 2(연결 관계): for가 하품을 놀람의 근거로 제시하는 인과·근거 관계인데 '하품을 하더니'는 시간 순서로만 읽혀 연결 관계가 바뀌었다. 요지는 크게 바뀌지 않아 minor.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"인물 행동 서술 → 인물 행동 서술. 기능이 유지된다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"소설 서술 문장으로 의무·허가·금지 등 규범 의미가 없다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"방침 9의 1인칭 회고 서술 '-다'체(~모양이었다, ~세웠다)가 유지된다.\"},\"Cultural\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"문화·제도 고유의 대상이 없다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 1491,
+    "output_tokens": 795,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

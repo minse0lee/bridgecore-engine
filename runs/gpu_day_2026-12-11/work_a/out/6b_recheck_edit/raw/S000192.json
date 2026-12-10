@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtNi7ZEamByS1bEPME58",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000192\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"it was taken up in an unexpected way\",\"tgt_span\":\"대화는 예상치 못한 방향으로 흘러갔다\",\"description\":\"'이 말(this remark)'이 예상 밖의 방식으로 받아들여지거나 이어졌다는 내용이 '대화가 예상치 못한 방향으로 흘러갔다'로 바뀜. 주어가 발언에서 대화로 바뀌었으나 상대(톰)가 그 말을 받아 이어갔다는 핵심은 거의 유지됨.\"}],\"axes\":{\"Semantic\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"특별한 의도 없이 한 말이 예상 밖의 방식으로 다뤄졌다는 내용이 유지된다. 'taken up'을 대화가 흘러갔다고 옮겨 주어가 달라졌지만 같은 사태를 기술한다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"'but'의 대조가 '-으나'로 유지되고, 'it'은 앞의 말을 이어받아 대화로 재구성되어도 지시 관계가 크게 바뀌지 않는다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"서술자의 상황 설명 → 서술자의 상황 설명. 기능이 동일하다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"의무·허가·금지 등 규범 의미가 없는 서술 문장이다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"방침 9의 1인칭 회고 서술 '-다'체 평서문이 '흘러갔다'로 유지된다. 번역문 '한 말은 아니었으나'도 문어체 서술이다.\"},\"Cultural\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"이 문장에는 판정할 문화 고유의 제도·관습·단위가 없다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 1633,
+    "output_tokens": 770,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

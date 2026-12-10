@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtPwxPLTKqiAS9hnYCjm",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000068\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"a pair of enormous eggs\",\"tgt_span\":\"거대한 달걀 모양의 땅 두 개\",\"description\":\"은유 'eggs'를 '달걀 모양의 땅'으로 풀어 옮겼으나, 두 개의 땅이라는 지시 대상과 수량은 유지됨. 의미 변화 없는 해석적 풀이.\"},{\"id\":\"E002\",\"src_span\":\"the most domesticated body of salt water in the Western hemisphere, the great wet barnyard of Long Island Sound\",\"tgt_span\":\"서반구에서 가장 길들여진 바다, 즉 롱아일랜드 해협이라는 거대하고 축축한 가축 우리 같은 바다\",\"description\":\"동격 구조를 '즉 …라는 … 같은 바다'로 풀어 옮김. 'barnyard'를 직유(같은)로 바꾸었으나 지시 대상과 비유 내용은 유지됨.\"}],\"axes\":{\"Semantic\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"20마일, 윤곽이 같은 거대한 달걀 두 개, 예의상의 만, 가장 길들여진 바다, 롱아일랜드 해협이 모두 유지된다. 달걀을 '달걀 모양의 땅'으로 풀고 비유를 직유로 바꾼 것은 같은 사태를 기술하므로 보존이다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"'only'가 '만을 사이에 두고'의 '만'에 붙어 초점이 유지되고, 롱아일랜드 해협과 바다의 동격 관계도 '즉'으로 유지된다. 지시나 연결 관계의 변화는 없다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"지형 묘사 서술 → 지형 묘사 서술. 아이러니한 서술 기능이 유지된다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"의무·허가·금지 등 규범 의미가 없는 서술문이다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"1인칭 회고 서술의 '-다'체 문어체가 방침 9에 맞게 유지된다.\"},\"Cultural\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"마일 단위를 환산하지 않고 그대로 두었고, 롱아일랜드를 방침 10의 표기대로 옮겼다. 서반구, 롱아일랜드 해협도 같은 대상을 가리킨다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 2996,
+    "output_tokens": 984,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

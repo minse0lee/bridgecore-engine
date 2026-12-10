@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtLmnJEiPijBDpjwYcRn",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000145\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"as if he were alert for something more\",\"tgt_span\":\"마치 무언가 더 찾아내려는 듯 기민한 태도였다.\",\"description\":\"'무언가 더(something more)를 경계하며/기다리며 주시하는' 상태가 '더 찾아내려는' 능동적 탐색 행위로 바뀜. 다만 핵심 사태(톰이 더 반응을 살핌)는 유지.\"}],\"axes\":{\"Semantic\":{\"judgment\":\"훼손\",\"severity\":\"minor\",\"error_ids\":[\"E001\"],\"reason\":\"판단 질문 1: alert for something more(더 무엇이 있을지 경계·기대하며 살핌)가 '더 찾아내려는' 탐색 행위로 바뀌어 내용이 약간 달라졌으나, 톰이 데이지와 닉을 번갈아 보며 반응을 살핀다는 요지는 유지되어 독자가 요지를 다르게 이해하지는 않으므로 minor입니다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"대명사·연결·초점 관계가 유지됩니다. 'as if' 구문은 문장 분할되었으나 '마치 ~듯'으로 양태 관계가 남아 있습니다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"서술과 인물 발화(안심시키는 대답) → 서술과 인물 발화. 기능이 유지됩니다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"'don't you worry'는 규범적 의무·금지가 아니라 안심시키는 말이므로 규범 의미가 없습니다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"톰 → 닉은 반말(대학 동기) 방침이며 '있을 거니까 걱정 마'로 반말이 유지됩니다. 서술은 '-다'체로 방침에 맞습니다.\"},\"Cultural\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"이 문장에는 문화·제도 고유의 대상이 없고 인명(데이지)은 방침 표기대로입니다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 1509,
+    "output_tokens": 831,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

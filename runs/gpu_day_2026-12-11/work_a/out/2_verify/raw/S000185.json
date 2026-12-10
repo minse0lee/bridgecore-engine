@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtLX4TusVKkNssVMksaT",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000185\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"“Hulking,”\",\"tgt_span\":\"\\\"덩치만 컸다고.\\\"\",\"description\":\"'hulking'(덩치 크고 투박한)을 '덩치만 컸다고'로 옮겨 '덩치만 크다'는 한정적 의미가 더해졌고, 앞 문장에서 쓴 '덩치만 크고 투박한'과 같은 어휘로 이어짐. 평가어의 정도·뉘앙스 차이에 그침\"}],\"axes\":{\"Semantic\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"'hulking'을 되풀이하며 고집하는 내용이 '덩치만 컸다고'로 유지되며, 달라진 것은 평가어의 뉘앙스 정도뿐입니다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"앞서 톰이 싫어한 단어를 데이지가 다시 반복하는 지시 관계가 앞 문장 번역의 '덩치만 크다'와 이어져 유지됩니다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"톰의 반박에 대해 단어를 고집하며 놀리는 발화 → 같은 기능의 고집·반복 발화로 유지됩니다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"의무·허가·금지 등 규범 의미가 없는 소설 속 발화입니다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"데이지 → 톰은 반말 방침인데, '덩치만 컸다고.'는 반말이며 지문은 '-다'체로 유지됩니다.\"},\"Cultural\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"이 문장에는 판정할 문화 고유의 제도·관습·단위가 없습니다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 1643,
+    "output_tokens": 736,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

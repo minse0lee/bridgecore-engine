@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtNkRV3yvZkR3HVT2yUJ",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000306\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"Our white girlhood\",\"tgt_span\":\"함께 소녀 시절을\",\"description\":\"'white'(백인 소녀 시절, 인종·계급적 함의)가 번역되지 않고 누락됨\"},{\"id\":\"E002\",\"src_span\":\"Our beautiful white—\",\"tgt_span\":\"우리의 아름다운—\",\"description\":\"'white'가 누락되어 끊긴 말의 인종적 함의가 사라지고 이어지는 'Nordic race' 대화와의 연결 단서가 없어짐\"}],\"axes\":{\"Semantic\":{\"judgment\":\"훼손\",\"severity\":\"minor\",\"error_ids\":[\"E001\",\"E002\"],\"reason\":\"판단 질문 1(대상): 'white girlhood'와 'beautiful white'의 'white'가 빠져 '백인 소녀 시절'이 단순한 '소녀 시절'로 바뀌었으나 루이빌 출신, 함께 보낸 소녀 시절이라는 핵심 사실은 유지되어 minor입니다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"지시·연결·초점 관계는 바뀌지 않았고 'white'의 누락은 내용 누락이므로 Semantic에서만 판정합니다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"질문에 대한 답변 및 회상 → 질문에 대한 답변 및 회상으로 기능이 같습니다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"의무·허가·금지 등 규범 의미가 없는 대화입니다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"데이지가 닉에게 하는 말이며 방침(데이지 → 닉: 반말)대로 반말을 썼습니다.\"},\"Cultural\":{\"judgment\":\"훼손\",\"severity\":\"minor\",\"error_ids\":[\"E001\",\"E002\"],\"reason\":\"판단 질문 2: 'white'가 나타내는 1920년대 미국 상류층의 인종 의식과 이어지는 Nordic race 대화로의 연결이라는 문화적 함의가 한국어 독자에게 전달되지 않습니다. 방침상 문화 함의 변경 불허를 어겼으나 'Louisville'은 정확히 옮겨져 심각도는 minor입니다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 1261,
+    "output_tokens": 883,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtJFdsQrkqrCdgmoE1AP",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000034\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"a sense of the fundamental decencies\",\"tgt_span\":\"기본적인 예의범절이라는 것은\",\"description\":\"'기본적 품위·도리에 대한 감각'이 '기본적인 예의범절' 자체로 바뀌어 'a sense of'(감각)가 빠짐. 다만 문맥상 의미 차이는 작음.\"},{\"id\":\"E002\",\"src_span\":\"something\",\"tgt_span\":\"무언가 중요한 것을\",\"description\":\"원문의 something에 없는 '중요한'이 더해짐. 핵심 의미는 유지.\"}],\"axes\":{\"Semantic\":{\"judgment\":\"훼손\",\"severity\":\"minor\",\"error_ids\":[\"E001\",\"E002\"],\"reason\":\"판단 질문 1: 'a sense of the fundamental decencies'(품위에 대한 감각)가 '예의범절'로 바뀌어 대상이 약간 달라졌고, something에 '중요한'이 첨가되었으나 요지와 독자의 이해는 크게 달라지지 않아 minor입니다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"if 조건 관계와 삽입된 as 절(아버지/나의 속물적 암시·되풀이)의 연결이 '~이지만' 구조로 유지되며 지시·초점 관계가 바뀌지 않았습니다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"화자의 내면 서술(회고적 고백) → 내면 서술. 기능이 유지됩니다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"의무·허가·금지를 정하는 규범 표현이 없습니다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"방침 9의 1인칭 회고 서술 '-다'체가 유지되고, 아버지에 대한 높임('암시하셨고')도 적절하며 snobbishly의 아이러니한 태도도 '속물적으로'로 보존됩니다.\"},\"Cultural\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"이 문장에는 판정할 문화 고유의 제도·단위·관습 대상이 없습니다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 1940,
+    "output_tokens": 838,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtLfcg8cmijHB2HnnEif",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000285\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"this good girl\",\"tgt_span\":\"착한 소녀\",\"description\":\"'this good girl'이 화자 자신을 가리키는 장난스러운 자기 지칭인데, 'this'가 빠져 '착한 소녀'가 일반적·제3자적 표현으로 읽혀 지시 대상이 불분명해짐\"}],\"axes\":{\"Semantic\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"잠자리에 들 시간이라는 내용과 '착한 소녀'가 그대로 옮겨졌으며, 달라진 인물·행위·시간 항목이 없습니다.\"},\"Textual\":{\"judgment\":\"훼손\",\"severity\":\"minor\",\"error_ids\":[\"E001\"],\"reason\":\"판단 질문 1(지시): 화자가 자신을 가리키는 'this good girl'에서 지시어 'this'가 빠져 자기 지칭이 불특정 '착한 소녀'로 읽힐 수 있게 되었습니다. 요지는 문맥상 이해되므로 minor입니다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"자리를 뜨겠다는 장난스러운 알림 → 자리를 뜨겠다는 알림. 기능이 유지됩니다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"의무·허가·금지를 정하는 규범 표현이 없는 일상 발화입니다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"조던이 청자들에게 하는 말투는 번역 방침의 조던→닉 '-요'와 같은 계열의 '-죠'로 유지되어 관계에 맞고, 장난스러운 태도도 남아 있습니다.\"},\"Cultural\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"문화 고유의 제도·관습·단위 등 판정할 대상이 없습니다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 1629,
+    "output_tokens": 746,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

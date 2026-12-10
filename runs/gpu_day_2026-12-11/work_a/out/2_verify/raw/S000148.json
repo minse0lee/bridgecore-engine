@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtLTojoNCdkYFBhCNbiv",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000148\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"Evidently it surprised her as much as it did me, for she yawned\",\"tgt_span\":\"그 말은 나만큼이나 그녀 자신도 놀라게 한 모양이었다. 그녀는 하품을 하더니\",\"description\":\"for(이유 접속)로 이어진 '놀란 것이 분명했다, 하품을 했으니까'라는 인과 근거 관계가 두 문장의 병렬 서술('~모양이었다. 하품을 하더니')로 바뀜. 단, '하더니'가 시간적 연속을 나타내 근거 관계가 불분명해짐\"}],\"axes\":{\"Semantic\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"그 말이 그녀도 놀라게 했다는 추정, 하품, 빠르고 능숙한 일련의 동작으로 일어섬이 모두 유지됩니다. 'evidently'는 '모양이었다'로 추정 확실성이 유지됩니다.\"},\"Textual\":{\"judgment\":\"훼손\",\"severity\":\"minor\",\"error_ids\":[\"E001\"],\"reason\":\"판단 질문 2(연결 관계): 'for'가 나타내는 추정의 근거(하품했으므로 놀랐음이 분명) 관계가 '하품을 하더니'의 시간적 연속으로 읽혀 인과·근거 관계가 약해졌습니다. 다만 핵심 사실은 유지되어 minor입니다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"서술(상황 묘사) → 서술. 인물의 반응을 묘사하는 기능이 유지됩니다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"규범·의무·허가를 나타내는 표현이 없는 소설 서술문입니다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"방침 9의 1인칭 회고 서술 '-다'체(문어체 평서문)가 '모양이었다', '일어섰다'로 유지됩니다. 호칭·말투 관계가 걸린 대화가 아닙니다.\"},\"Cultural\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"이 문장에는 별도로 판정할 문화 고유의 제도·관습·단위가 없습니다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 1507,
+    "output_tokens": 876,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

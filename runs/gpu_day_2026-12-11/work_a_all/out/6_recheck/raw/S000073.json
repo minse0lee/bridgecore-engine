@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtPx2Ao6HB4VaxGAqu75",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000073\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"a factual imitation\",\"tgt_span\":\"그대로 모방한 듯한 모습\",\"description\":\"'factual imitation'(사실상 정확한 모방)이 '그대로 모방한 듯한'으로 옮겨져 확실성이 약간 달라졌으나 핵심 사실(모방한 건물)은 유지됨\"},{\"id\":\"E002\",\"src_span\":\"Hôtel de Ville\",\"tgt_span\":\"시청사\",\"description\":\"프랑스 시청사 건물을 가리키는 Hôtel de Ville을 일반 어휘 '시청사'로 옮겼으나 같은 대상을 가리킴\"},{\"id\":\"E003\",\"src_span\":\"raw ivy\",\"tgt_span\":\"덜 자란 담쟁이덩굴\",\"description\":\"raw(막 자란, 아직 거친)를 '덜 자란'으로 옮겼으나 새로 심은 어린 덩굴이라는 뜻에 가까움\"}],\"axes\":{\"Semantic\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"오른쪽 집의 거대함, 노르망디 시청사 모방, 탑, 새 건물, 담쟁이, 대리석 수영장, 40에이커 이상의 잔디밭·정원이 모두 유지된다. 'factual imitation'과 'raw ivy'의 뉘앙스 차이는 사태 자체를 바꾸지 않는다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"'The one on my right'가 '오른쪽에 있는 집'으로 지시 대상이 유지되고 열거 관계도 유지된다. 문장 분할은 오류가 아니다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"저택 묘사 서술 → 저택 묘사 서술. 설명 기능이 유지된다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"의무·허가·금지 등 규범 의미가 없는 묘사문이다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"방침 9의 1인칭 회고 서술 '-다'체(문어체 평서문)가 '-했다/-있었다'로 유지된다.\"},\"Cultural\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"노르망디의 시청사를 같은 대상으로 옮겼고, 에이커 단위도 그대로 유지해 다른 단위·제도로 바꾸지 않았다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 3200,
+    "output_tokens": 947,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

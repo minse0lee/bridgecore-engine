@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtLN8aDa677WjtRZpjqQ",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000081\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"a string of polo ponies\",\"tgt_span\":\"폴로 포니 한 무리를 통째로\",\"description\":\"'a string of polo ponies'(한 줄로 이어진 폴로 조랑말 무리)를 '한 무리를 통째로'로 옮기고 '통째로'를 덧붙였으나, 말을 데려왔다는 핵심 사태는 유지되어 뜻은 달라지지 않음(참고용, 오류 아님에 가까움).\"}],\"axes\":{\"Semantic\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"집안의 부, 대학 시절의 돈 씀씀이에 대한 비난, 시카고에서 동부로의 이주, 레이크 포레스트에서 폴로 조랑말 무리를 데려온 사실이 모두 유지됩니다. '통째로'는 정도 표현의 차이일 뿐입니다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"'그런데 이제'로 과거의 부와 현재의 이주 사이 대조 연결이 유지되고, 'for instance'는 '예를 들면'으로 옮겨져 예시 관계가 남아 있습니다. 문장 분할은 오류가 아닙니다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"인물 배경 서술 → 인물 배경 서술. 회고 서술의 기능이 유지됩니다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"의무·허가·금지 등 규범 표현이 없는 서술문입니다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"방침 9의 1인칭 회고 서술 '-다'체가 유지됩니다. 'a fashion that rather took your breath away'의 아이러니한 어조도 '숨이 턱 막힐 만큼'으로 대체로 전달됩니다.\"},\"Cultural\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"시카고는 방침 10의 표기를 따랐고, 레이크 포레스트는 지명이라 별도 문화 판정 대상이 아닙니다. 폴로 포니는 통용 표기이며 다른 제도·대상으로 바꾸지 않았습니다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 2562,
+    "output_tokens": 880,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

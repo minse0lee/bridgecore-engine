@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtLhZpXuV2uCzHk7jGhn",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000306\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"Our white girlhood\",\"tgt_span\":\"순백의 소녀 시절\",\"description\":\"인종적 의미의 'white'(백인)가 순수함을 뜻하는 '순백'으로 바뀌어 인종 함의가 사라짐\"},{\"id\":\"E002\",\"src_span\":\"Our beautiful white—\",\"tgt_span\":\"우리의 아름다운 순백의—\",\"description\":\"'white'를 '순백'으로 옮겨 톰이 곧 이어 인종 이야기를 꺼내는 흐름과 연결되는 백인 정체성의 함의가 사라짐\"}],\"axes\":{\"Semantic\":{\"judgment\":\"훼손\",\"severity\":\"minor\",\"error_ids\":[\"E001\",\"E002\"],\"reason\":\"판단 질문 1: 'white girlhood'(백인 소녀 시절)가 '순백의 소녀 시절'로 바뀌어 순수함을 말하는 것처럼 읽힌다. 다만 루이빌 출신, 함께 보냄이라는 핵심 사실은 유지되어 요지는 크게 달라지지 않으므로 minor이다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"'There'는 '거기서'로, 'Our'는 '우린/우리의'로 지시 대상이 유지되고 연결·초점 관계도 변하지 않았다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"질문에 답하는 설명 → 설명, 그리고 말을 잇다 끊기는 발화 기능이 유지된다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"의무·허가·금지 등 규범 의미가 없는 서술 문장이다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"데이지가 닉에게 하는 반말 방침에 맞게 '-야/-지' 반말로 옮겼다.\"},\"Cultural\":{\"judgment\":\"훼손\",\"severity\":\"minor\",\"error_ids\":[\"E001\",\"E002\"],\"reason\":\"판단 질문 2: 'white'가 당시 미국 상류층의 백인 우월 의식을 드러내는 인종적 함의인데 '순백'이라는 일반 어휘로 옮겨 그 문화적 의미가 한국어 독자에게 전달되지 않는다. 의미 변화가 크지 않아 minor이다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 1276,
+    "output_tokens": 895,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

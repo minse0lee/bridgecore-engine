@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtLLgLNLCtuCF1zVbNoo",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000067\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"among other natural curiosities, two unusual formations of land\",\"tgt_span\":\"여러 자연적 경이 중에서도 유독 특이한 지형 두 곳\",\"description\":\"'among other natural curiosities'(다른 자연 진기물들 가운데)가 '여러 자연적 경이 중에서도 유독'으로 옮겨져, 단순히 나열된 한 항목이 다른 것들보다 특별히 두드러진다는 뜻이 더해짐. 다만 핵심 사실(섬에 특이한 지형 두 곳이 있음)은 유지됨.\"}],\"axes\":{\"Semantic\":{\"judgment\":\"훼손\",\"severity\":\"minor\",\"error_ids\":[\"E001\"],\"reason\":\"판단 질문 1: 'among other'(여러 진기물 중 하나)가 '유독'으로 바뀌어 다른 것들보다 특별하다는 의미가 더해졌으나, 섬·정동쪽·지형 두 곳이라는 핵심 사실은 같아 요지 변화는 미미하므로 minor입니다.\"},\"Textual\":{\"judgment\":\"훼손\",\"severity\":\"minor\",\"error_ids\":[\"E001\"],\"reason\":\"판단 질문 3(초점·범위): 'among other ...'의 단순 포함 관계가 '중에서도 유독'이라는 초점 표현으로 바뀌어 두 지형이 여러 경이 가운데 유독 두드러진다는 초점이 새로 생겼습니다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"장소 서술 → 장소 서술. 서술 기능이 그대로 유지됩니다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"규범·의무 표현이 없는 서술문입니다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"'-다'체 문어체 회고 서술 방침이 지켜졌습니다.\"},\"Cultural\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"뉴욕은 방침의 표기대로 옮겼고, 별도의 문화 고유 제도·단위는 잘못 옮겨지지 않았습니다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 2755,
+    "output_tokens": 825,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

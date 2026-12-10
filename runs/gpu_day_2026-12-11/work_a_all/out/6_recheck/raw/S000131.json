@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtPyWm2jRyj6pA87vFKz",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000131\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"You ought to see the baby.\",\"tgt_span\":\"너 아기도 봐야 해.\",\"description\":\"'the baby'를 보라는 권유가 '아기도'로 옮겨져 '도'(too/also)의 초점이 첨가됨. 앞서 가자고 한 것에 더하는 뜻으로 읽힐 수 있음\"}],\"axes\":{\"Semantic\":{\"judgment\":\"훼손\",\"severity\":\"minor\",\"error_ids\":[\"E001\"],\"reason\":\"판단 질문 1: 원문에 없는 '도'가 더해져 '(다른 것에 더해) 아기도 봐야 한다'는 뜻이 추가되었다. 다만 누가 누구의 아기를 봐야 하는지라는 핵심 내용은 유지되어 minor이다.\"},\"Textual\":{\"judgment\":\"훼손\",\"severity\":\"minor\",\"error_ids\":[\"E001\"],\"reason\":\"판단 질문 3: 원문에는 없는 첨가 초점 표현 '도'가 붙어 범위가 달라졌다. 앞 발화의 '가자'에 더해 '아기도'라는 추가 관계가 생긴다. 다만 irrelevantly로 인해 무관한 화제 전환이라는 흐름은 남아 있다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"아기를 보도록 권하는 말 → 아기를 보도록 권하는 말. 기능이 동일하다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"ought to는 아기를 보라는 개인적인 권유이며 규범적 의무·규칙을 정하는 문장이 아니다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"데이지가 톰에게 하는 말은 반말이어야 하는데, 닉에게 하는 문맥에서 '너 … 봐야 해'는 데이지 → 닉 반말 방침에 맞는다.\"},\"Cultural\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"이 문장에는 판정할 문화 고유의 제도·관습·단위가 없다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 1762,
+    "output_tokens": 808,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

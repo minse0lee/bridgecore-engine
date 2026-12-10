@@ -1,0 +1,53 @@
+{
+  "n": 310,
+  "n_ok": 310,
+  "n_flagged": 78,
+  "n_held_only": 1,
+  "n_clean": 231,
+  "n_not_evaluable": 0,
+  "n_no_output": 0,
+  "by_max_sev": {
+    "minor": 76,
+    "major": 2
+  },
+  "per_axis": {
+    "Semantic": {
+      "보존": 249,
+      "훼손": 61,
+      "minor": 59,
+      "major": 2
+    },
+    "Textual": {
+      "보존": 290,
+      "훼손": 17,
+      "minor": 17,
+      "N/A": 3
+    },
+    "Context": {
+      "보존": 308,
+      "훼손": 2,
+      "minor": 2
+    },
+    "Deontic": {
+      "N/A": 305,
+      "판단보류": 2,
+      "보존": 3
+    },
+    "Register": {
+      "보존": 300,
+      "훼손": 9,
+      "minor": 9,
+      "판단보류": 1
+    },
+    "Cultural": {
+      "N/A": 266,
+      "보존": 43,
+      "훼손": 1,
+      "minor": 1
+    }
+  },
+  "cost_usd": null,
+  "run": "2_verify",
+  "model": "claude-sonnet-5-5",
+  "prompt_version": "v1_1"
+}

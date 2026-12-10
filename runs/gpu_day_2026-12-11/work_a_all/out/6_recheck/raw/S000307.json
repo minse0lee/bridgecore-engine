@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtQ2gJ6XhXMG1EwXMiuw",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000307\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"Did you give Nick a little heart to heart talk\",\"tgt_span\":\"닉이랑 속 깊은 이야기를 좀 나누었어?\",\"description\":\"'give Nick a talk'(데이지가 닉에게 말을 건넴)가 '닉이랑 이야기를 나누었어'(함께 대화)로 바뀜. 경미한 차이이며 누가 누구와 대화했는지는 유지됨.\"}],\"axes\":{\"Semantic\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"질문의 대상(데이지가 닉과 베란다에서 속마음 대화를 했는가), 장소, 'little'의 정도, 'suddenly'의 뜻이 모두 유지된다. 'give a talk'가 '나누다'로 바뀐 것은 같은 사태를 기술하며 요지를 바꾸지 않는다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"지시·연결·초점 표현이 바뀌지 않았다. 'you'가 생략됐지만 앞뒤 맥락상 데이지로 복원된다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"추궁하는 질문 → 다그치는 질문. 'demanded'의 추궁 기능이 '다그치듯 물었다'로 유지된다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"의무·허가·금지 등 규범 의미가 없는 질문 문장이다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"톰→데이지는 반말이라는 방침에 맞게 '나누었어?'로 옮겼다. 서술문은 '-다'체로 유지된다.\"},\"Cultural\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"판정할 문화 고유의 제도·관습·단위가 없다. 인명 '닉'만 나오며 표기도 방침에 맞는다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 1350,
+    "output_tokens": 770,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

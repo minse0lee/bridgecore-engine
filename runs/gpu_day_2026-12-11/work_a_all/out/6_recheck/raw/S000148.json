@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtPywu8CS2eaUEt2ooo4",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000148\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"Evidently it surprised her as much as it did me, for she yawned\",\"tgt_span\":\"하품을 하는 모양새가 나만큼이나 그녀 자신도 놀란 것이 분명했기에\",\"description\":\"'그녀가 놀랐음이 분명하다'는 판단과 그 근거('하품을 했다')가 뒤바뀌어, 하품하는 모양새가 놀랐다는 증거가 아니라 놀람의 원인처럼 읽힘. 원문은 하품이 놀란 것을 숨기려는 증거인데, 번역은 하품하는 모양새로 놀란 것이 분명하다는 식으로 바뀜. 또한 'she yawned' 이후 동작 연쇄에서 하품이 일어난 동작이 아니라 놀람의 근거 표지로 바뀌고 '그녀는' 일어났다는 별도 행위와 분리됨\"},{\"id\":\"E002\",\"src_span\":\"stood up into the room\",\"tgt_span\":\"방 안으로 일어섰다\",\"description\":\"'stood up into the room'(방 안에서 일어서 서다)을 '방 안으로 일어섰다'로 옮겨 방향 이동처럼 어색하게 표현. 뜻은 대체로 해석 가능\"}],\"axes\":{\"Semantic\":{\"judgment\":\"훼손\",\"severity\":\"minor\",\"error_ids\":[\"E001\"],\"reason\":\"판단 질문 1(인과): 'she yawned'가 놀람의 증거로 제시되는 관계가 '하품하는 모양새로 보아 놀란 것이 분명하다'로 바뀌어 하품이 근거인 점은 유지되나, 하품이라는 행위가 '모양새'로 바뀌고 이어지는 일어서는 동작과의 연쇄가 약해짐. 핵심 사실(놀랐고, 하품하고, 일어났다)은 유지되어 minor.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"for의 근거 연결이 '-했기에'로 유지되어 연결 관계가 남아 있고, 지시 대상도 바뀌지 않았습니다(질문 1·2·3 모두 아니오).\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"서술 → 서술. 인물의 행동을 묘사하는 기능이 유지됩니다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"규범 의미가 없는 서술 문장입니다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"1인칭 회고 서술의 '-다'체 문어체가 유지되어 번역 방침(9)에 맞습니다.\"},\"Cultural\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"문화 고유의 제도·관습·단위가 없습니다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 1507,
+    "output_tokens": 1063,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

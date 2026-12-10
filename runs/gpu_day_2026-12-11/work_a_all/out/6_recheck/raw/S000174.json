@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtQ3X12ayHbUJi7DXo2X",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000174\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"Do you always watch\",\"tgt_span\":\"너희도 항상 … 놓치곤 하니?\",\"description\":\"2인칭 'you'를 '너희도'로 옮기며 '도'(too)를 덧붙임. 청자는 닉과 조던(둘)이라 '너희'는 맞지만 '도'는 원문에 없음. 내용·기능에는 영향이 없는 미세한 차이.\"},{\"id\":\"E002\",\"src_span\":\"Do you always watch for the longest day of the year and then miss it?\",\"tgt_span\":\"너희도 항상 일 년 중 낮이 가장 긴 날을 기다렸다가 정작 그날을 놓치곤 하니?\",\"description\":\"데이지→닉 반말 방침은 지켰으나, 이 장면에서 데이지가 조던에게도 말하는 상황이라 '너희'는 문제 없음. 차이 없음에 가까워 실질 오류 아님.\"}],\"axes\":{\"Semantic\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"항상 일 년 중 가장 긴 날을 기다렸다가 놓친다는 내용과 질문·진술 구조가 유지됩니다. '너희도'의 '도'는 의미를 바꾸지 않는 사소한 차이입니다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"'기다렸다가 놓치다'의 시간 순서와 질문에서 자기 진술로 이어지는 대응 관계가 유지되며 지시·초점 변화가 없습니다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"청자에게 묻고 자신의 경험을 말하는 대화 → 같은 기능의 대화로 유지됩니다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"의무·허가·금지 등 규범 의미가 없는 대화입니다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"데이지가 닉에게 반말로 말한다는 방침에 맞게 '-니', '-더라고' 반말이 일관되게 쓰였습니다.\"},\"Cultural\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"문화·제도 고유의 대상이 없습니다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 1740,
+    "output_tokens": 874,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

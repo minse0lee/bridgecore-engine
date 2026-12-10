@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtJQM8bBDa5WmDbGDEkA",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000031\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"The abnormal mind\",\"tgt_span\":\"정신적으로 불안정한 이들\",\"description\":\"'abnormal mind(비정상적인 정신)'가 '정신적으로 불안정한 이들'로 바뀌어 비정상성이 불안정성으로 약화·변경됨(평가어의 정도 차이 수준)\"},{\"id\":\"E002\",\"src_span\":\"I was privy to the secret griefs\",\"tgt_span\":\"은밀한 슬픔을 공유했다는\",\"description\":\"'비밀을 알고 있었다(privy to)'가 '공유했다'로 바뀌어 단순히 알게 된 입장이 슬픔을 함께 나눈 것으로 읽힘\"}],\"axes\":{\"Semantic\":{\"judgment\":\"훼손\",\"severity\":\"minor\",\"error_ids\":[\"E002\"],\"reason\":\"판단 질문 1: 'privy to(알고 있었다)'가 '공유했다'로 바뀌어 행위의 성격이 다소 달라졌으나, 정치꾼이라 오해받은 핵심 사실과 인과는 유지되어 요지는 같다. 'abnormal mind'의 '불안정한'은 평가어의 정도 차이로 보존.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"'this quality'가 '이런 기질'로, 'and so it came about'이 '그래서'로 이어져 지시·인과 관계가 유지되며 문장 분할은 허용 범위이다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"회고적 서술·설명 → 회고적 서술·설명으로 기능이 같다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"의무·허가·금지 등 규범 표현이 없는 서술문이다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"방침 9의 1인칭 회고 서술 '-다'체 문어체 평서문이 유지되어 방침 위반이 없다.\"},\"Cultural\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"이 문장에는 판정할 문화 고유의 제도·단위·관습이 없다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 1953,
+    "output_tokens": 833,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

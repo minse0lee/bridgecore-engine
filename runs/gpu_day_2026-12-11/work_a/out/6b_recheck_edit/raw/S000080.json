@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtNn8zuvpA1DBJD9rcPP",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000080\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"Her husband\",\"tgt_span\":\"그의 남편은\",\"description\":\"Her(데이지)가 '그의'로 옮겨져 남편이 누구의 남편인지 알 수 없게 됨. 앞 문장에서 가리키는 대상이 데이지인데 '그'로 바뀌어 지시 대상이 흐려지고 다른 인물로 읽힐 수 있음\"},{\"id\":\"E002\",\"src_span\":\"had been one of the most powerful ends that ever played football at New Haven\",\"tgt_span\":\"뉴헤이븐에서 미식축구를 했던 선수들 중 가장 강력한 엔드 중 한 명이었다\",\"description\":\"'ever played'의 '역대'(이제껏) 범위가 '했던 선수들 중'으로 옮겨져 대체로 유지됨. 의미 변화 없음으로 오류 아님\"}],\"axes\":{\"Semantic\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"신체적 재능, 뉴헤이븐 미식축구의 강력한 엔드, 전국적 인물, 21세에 한정된 탁월함 도달 후 이후가 용두사미라는 내용이 모두 유지된다.\"},\"Textual\":{\"judgment\":\"훼손\",\"severity\":\"minor\",\"error_ids\":[\"E001\"],\"reason\":\"판단 질문 1(소유 관계): 'Her husband'의 Her(데이지)가 '그의 남편'으로 옮겨져 소유 관계가 바뀌고 가리키는 대상이 불분명해졌다. 앞 문장에 데이지가 있으나 '그의'는 남성으로 읽혀 요지를 바꿀 정도는 아니어서 minor.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"인물 묘사·서술 → 인물 묘사·서술. 기능이 유지된다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"규범 의미가 없는 서술문이다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"1인칭 회고 서술의 '-다'체가 유지되고 방침 9에 맞는다.\"},\"Cultural\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"New Haven을 방침대로 '뉴헤이븐'으로, 미식축구와 엔드 포지션을 같은 대상으로 옮겼다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 2567,
+    "output_tokens": 909,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

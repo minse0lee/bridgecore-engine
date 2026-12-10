@@ -1,0 +1,35 @@
+{
+  "id": "msg_011ChtLgPcb9ihZcuJfuhNNZ",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"item_id\":\"S000293\",\"evaluable\":true,\"evaluable_note\":null,\"errors\":[{\"id\":\"E001\",\"src_span\":\"Good night, Mr. Carraway.\",\"tgt_span\":\"안녕히 주무세요, 캐러웨이 씨.\",\"description\":\"Miss Baker가 닉에게 하는 작별 인사로, 호칭 'Mr. Carraway'를 '캐러웨이 씨'로 옮김. 방침 11은 Mr.+성을 '~ 씨'가 아니라 '씨/부인/양'으로 옮기도록 하나 실질적으로 같은 처리이며 의미 변화 없음(오류 아님 후보). 다만 '안녕히 주무세요'는 조던→닉 '-요'체 방침과 일치하므로 오류 아님.\"}],\"axes\":{\"Semantic\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"I will(그럴게요), 밤 인사, 'See you anon'(곧 또 봬요)의 내용이 모두 유지된다.\"},\"Textual\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"'I will'이 앞의 '깨워달라'는 요청에 답하는 관계가 '그럴게요'로 유지되고 지시·연결·초점 관계에 변화가 없다.\"},\"Context\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"수락 응답과 작별 인사 → 수락 응답과 작별 인사. 발화 기능이 같다.\"},\"Deontic\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"'I will'은 상대 요청에 대한 개인적 수락이며 의무·허가·금지를 정하는 규범 표현이 아니다.\"},\"Register\":{\"judgment\":\"보존\",\"severity\":null,\"error_ids\":[],\"reason\":\"조던→닉은 '-요'체 방침이며 '그럴게요', '안녕히 주무세요', '봬요'가 이에 맞고 호칭 '캐러웨이 씨'도 방침 11에 부합한다.\"},\"Cultural\":{\"judgment\":\"N/A\",\"severity\":null,\"error_ids\":[],\"reason\":\"판정할 문화 고유의 제도·단위·관습 대상이 없고 인명 호칭만 있다.\"}}}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 16303,
+    "inference_geo": "global",
+    "input_tokens": 1360,
+    "output_tokens": 810,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}
