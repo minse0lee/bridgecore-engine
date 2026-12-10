@@ -216,6 +216,24 @@ def _call_one(client, iid: str, req: dict, model: str, out: Path) -> dict:
     return process_response(iid, resp, model, round(time.time() - t0, 1))
 
 
+RETRY_HINT = ("\n\n[다시 요청] 직전 응답은 아래 이유로 쓸 수 없었습니다. 판정을 처음부터 다시 하고, 모든 축의 reason과 "
+              "모든 오류의 description을 한 문장 이상의 실제 설명으로 채우세요. 오류가 없다고 판단하면 errors는 빈 목록으로 두세요.\n")
+
+
+def with_retry_hint(req: dict, errors: list[str]) -> dict:
+    """요청의 마지막 user 메시지 끝에 직전 응답의 형식 오류를 덧붙인 새 요청(원래 요청은 그대로 둔다)."""
+    import copy
+    new = copy.deepcopy(req)
+    hint = RETRY_HINT + "\n".join(f"- {e}" for e in errors[:8])
+    last = new["messages"][-1]
+    if isinstance(last["content"], str):
+        last["content"] += hint
+    else:                                             # 블록 목록이면 마지막 글 블록 끝에 붙인다(블록 수와 순서는 그대로)
+        blk = [b for b in last["content"] if b.get("type") == "text"][-1]
+        blk["text"] += hint
+    return new
+
+
 def _log(rec: dict) -> None:
     u = rec.get("usage") or {}
     status = ("형식오류 " + "; ".join(rec["errors"])) if rec["errors"] else "ok"
@@ -227,8 +245,9 @@ def _log(rec: dict) -> None:
 def run(items: list[dict], model: str, version: str, run_name: str | None, live: bool,
         out_root: Path, max_tokens: int = 16000, screen: bool = False, client=None,
         extra_meta: dict | None = None, effort: str | None = "medium", thinking: bool = True,
-        workers: int = 1, retries: int = 2) -> Path:
-    """workers>1이면 동시에 호출한다. 프롬프트 캐시가 먼저 만들어지도록 첫 문항은 혼자 부른다."""
+        workers: int = 1, retries: int = 2, retry_hint: bool = False) -> Path:
+    """workers>1이면 동시에 호출한다. 프롬프트 캐시가 먼저 만들어지도록 첫 문항은 혼자 부른다.
+    retry_hint=True면 재시도할 때 직전 응답의 형식 오류를 요청 끝에 알려 준다(기본은 끔: 같은 요청을 그대로 다시 보냄 — 평가 실행의 사전등록 규칙)."""
     out, reqs = prepare_run(items, model, version, run_name, live, out_root, max_tokens, screen,
                             extra_meta, effort, thinking)
     if not live:
@@ -267,8 +286,13 @@ def run(items: list[dict], model: str, version: str, run_name: str | None, live:
             break
         print(f"재시도 {attempt + 1}회차: {len(again)}문항 {[i for i, _ in again][:10]}")
         for iid, req in again:
+            hinted = retry_hint and bool((cur.get(iid) or {}).get("output"))
+            if hinted:
+                req = with_retry_hint(req, cur[iid].get("errors") or [])
             rec = _call_one(client, iid, req, model, out)
             rec["attempt"] = attempt + 2
+            if hinted:
+                rec["retry_hint"] = True
             _append(out, rec)
             _log(rec)
     _print_summary(out, finalize(out))

@@ -236,3 +236,40 @@ def test_paragraph_only_item():
     it = {**ITEMS["P036"], "tgt": ""}
     text = user_text(it)
     assert PARAGRAPH_ONLY_NOTE in text and "(빈 출력)" not in text
+
+
+class _StickyClient(FakeClient):
+    """같은 요청에는 근거 칸이 빈 응답을 되풀이하고, 요청 끝에 '[다시 요청]'이 붙어야 제대로 답한다(12/11 실행에서 본 모습)."""
+    def __init__(self, sticky):
+        super().__init__()
+        self.sticky, self.requests = set(sticky), []
+        outer = self
+
+        class _M:
+            def create(self, **req):
+                iid = _item_id_of(req)
+                outer.calls.append(iid); outer.requests.append(req)
+                msg = _message(iid, req["model"], outer.policy)
+                if iid in outer.sticky and "[다시 요청]" not in json.dumps(req["messages"], ensure_ascii=False):
+                    out = json.loads(msg["content"][-1]["text"])
+                    for a in out["axes"].values():
+                        a["reason"] = ""
+                    msg["content"][-1]["text"] = json.dumps(out, ensure_ascii=False)
+                return msg
+        self.messages = _M()
+
+
+def test_retry_hint_tells_the_model_what_was_wrong(tmp_path):
+    # 기본(평가 실행): 같은 요청을 그대로 다시 보내므로 끝까지 실패
+    c = _StickyClient({"P010"})
+    out = RN.run(_items(), "claude-haiku-5-5", "v0", "h0", True, tmp_path, client=c)
+    assert c.calls.count("P010") == 3 and not RN._ok(RN.latest_records(out)["P010"])
+    assert all("[다시 요청]" not in json.dumps(r["messages"], ensure_ascii=False) for r in c.requests)
+    # retry_hint: 재시도 요청에만 직전 오류가 붙고, 그 한 번으로 통과
+    c = _StickyClient({"P010"})
+    out = RN.run(_items(), "claude-haiku-5-5", "v0", "h1", True, tmp_path, client=c, retry_hint=True)
+    rec = RN.latest_records(out)["P010"]
+    assert c.calls.count("P010") == 2 and RN._ok(rec) and rec["retry_hint"] is True
+    hinted = [r for r in c.requests if "[다시 요청]" in json.dumps(r["messages"], ensure_ascii=False)]
+    assert len(hinted) == 1 and "근거(reason)" in json.dumps(hinted[0]["messages"], ensure_ascii=False)
+    assert "[다시 요청]" not in (out / "requests.jsonl").read_text(encoding="utf-8")      # 기록된 원래 요청은 그대로

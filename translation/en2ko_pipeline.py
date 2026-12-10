@@ -567,11 +567,16 @@ def sentence_table(allb, idx, mt: dict) -> list[dict]:
     return rows
 
 
+# 형식 오류(근거 칸이 비거나 'x') 재시도. 12/11 1장 실행에서 같은 요청을 다시 보내면 두 번째 재시도는 10번 중 9번 또 실패했다
+# (응답이 거의 그대로 반복됨). 그래서 재시도할 때는 무엇이 잘못됐는지 요청 끝에 알려 준다(runner의 retry_hint).
+ENGINE_RETRIES = 3
+
+
 def run_engine(W: Path, name: str, items: list[dict], client, workers: int, live: bool = True):
     from bridgecore.runner import latest_records, run
     with V._quiet():
         out = run(items, model=MODEL, version="v1_1", run_name=name, live=live, out_root=W / "out", max_tokens=16000,
-                  client=client, extra_meta={"pipeline": "en2ko"}, effort="medium", thinking=True, workers=workers, retries=2)
+                  client=client, extra_meta={"pipeline": "en2ko"}, effort="medium", thinking=True, workers=workers, retries=ENGINE_RETRIES, retry_hint=True)
     return out, latest_records(out)
 
 
@@ -815,30 +820,89 @@ def stage_edit(W: Path, make_mt, allb, idx, final, table, conf, policy_t, policy
 
 
 # ───────────────────────── 7 산출 ─────────────────────────
+HUMAN_COLS = ["사람 확인 (BridgeCore)", "사람 확인 (출판사)", "확인 메모"]
+HUMAN_VALUES = ["확인함", "수정함"]
+
+
+def read_human_checks(xlsx: Path) -> dict:
+    """이전 7_번역본.xlsx에서 사람이 채운 확인 칸을 읽는다: 문장 id → {mt: 그때의 번역, cells: [BridgeCore, 출판사, 메모]}."""
+    if not Path(xlsx).exists():
+        return {}
+    from openpyxl import load_workbook
+    try:
+        ws = load_workbook(xlsx)["번역본"]
+    except Exception:
+        return {}
+    head = [c.value for c in ws[1]]
+    if any(h not in head for h in HUMAN_COLS):
+        return {}
+    at = [head.index(h) for h in HUMAN_COLS]
+    out = {}
+    for row in ws.iter_rows(min_row=2, values_only=True):
+        cells = [row[k] for k in at]
+        if any(cells):
+            out[row[0]] = {"mt": row[3], "cells": cells}
+    return out
+
+
 def stage_output(W: Path, conf, items, final, flags, tri: dict, noj, miss):
     from collections import Counter
 
     from openpyxl import Workbook
     from openpyxl.styles import Alignment, Font, PatternFill
     title = conf.get("자료명") or "번역"
+    xlsx = W / "out/7_번역본.xlsx"
+    kept = read_human_checks(xlsx)                      # 다시 만들 때 사람이 적어 둔 확인 칸을 잃지 않게
     wb = Workbook(); ws = wb.active; ws.title = "번역본"
-    ws.append(["번호", "장", "원문", "번역", "상태", "엔진 지적(처음 번역)", "선별", "비고", "편집"])
+    ws.append(["번호", "장", "원문", "번역", "상태", "엔진 지적(처음 번역)", "선별", "비고", "편집"] + HUMAN_COLS)
     fl = {f["id"]: f for f in flags}
+    carried = 0
     for r in final:
         f = fl.get(r["id"])
         note = "\n".join(triage.flag_lines(f)) if f else ""
         dec = (tri.get(r["id"], {}).get("output") or {}).get("decision", "") if f else ""
+        k = kept.get(r["id"])
+        human = list(k["cells"]) if k and k["mt"] == r["mt"] else [None] * len(HUMAN_COLS)   # 번역이 바뀐 문장의 확인은 버린다
+        carried += any(human)
         ws.append([r["id"], r["chapter"], r["en"], r["mt"], r["status"], note, dec, r["why"],
-                   (r["edit"] + (": " + r["edit_why"] if r["edit"] == "되돌림" else "")) if r.get("edit") else ""])
+                   (r["edit"] + (": " + r["edit_why"] if r["edit"] == "되돌림" else "")) if r.get("edit") else ""] + human)
     for row in ws.iter_rows():
         for c in row:
             c.font, c.alignment = Font(name="Arial", size=10, bold=c.row == 1), Alignment(wrap_text=True, vertical="top")
     for c in ws[1]:
         c.fill = PatternFill("solid", start_color="D9E1F2")
-    for col, w in zip("ABCDEFGHI", (10, 6, 50, 50, 10, 46, 8, 30, 24)):
+    for col, w in zip("ABCDEFGHIJKL", (10, 6, 50, 50, 10, 46, 8, 30, 24, 14, 14, 30)):
         ws.column_dimensions[col].width = w
+    n = len(final)
+    if n:
+        from openpyxl.worksheet.datavalidation import DataValidation
+        dv = DataValidation(type="list", formula1='"' + ",".join(HUMAN_VALUES) + '"', allow_blank=True)
+        ws.add_data_validation(dv); dv.add(f"J2:K{n + 1}")
+        for row in ws.iter_rows(min_row=2, max_row=n + 1, min_col=10, max_col=12):
+            for c in row:
+                c.fill = PatternFill("solid", start_color="FFF2CC")
     ws.freeze_panes = "A2"
-    wb.save(W / "out/7_번역본.xlsx")
+    ws2 = wb.create_sheet("확인 범위")
+    rng = lambda col: f"번역본!${col}$2:${col}${max(n, 1) + 1}"
+    rows2 = [("자료", title), ("문장 수", n), ("엔진이 짚은 문장(처음 번역)", len(flags)),
+             ("다시 번역해 채택한 문장", sum(r["status"] == "채택" for r in final)),
+             ("엔진이 판정하지 못한 문장", len(noj)), ("", ""),
+             ("사람이 확인한 문장 — BridgeCore", f'=COUNTA({rng("J")})'),
+             ("  그중 사람이 고친 문장", f'=COUNTIF({rng("J")},"수정함")'),
+             ("사람이 확인한 문장 — 출판사", f'=COUNTA({rng("K")})'),
+             ("  그중 사람이 고친 문장", f'=COUNTIF({rng("K")},"수정함")'), ("", ""),
+             ("표기 문구(초안)", f'="AI 번역 · 엔진 검증 "&(B2-B5)&"문장 · 사람 확인 BridgeCore "&B7&"문장, 출판사 "&B9&"문장"'), ("", ""),
+             ("적는 법", "번역본 시트의 노란 칸(J, K)에 문장을 읽은 사람의 소속 칸을 골라 채웁니다: 확인함 = 읽고 그대로 둠, 수정함 = 읽고 번역(D 칸)을 고침. 비어 있으면 사람이 보지 않은 문장입니다."),
+             ("주의", "엔진 검증은 사람 확인이 아닙니다. 엔진은 틀릴 수 있고, 같은 문장을 다시 돌리면 가벼운 지적은 바뀔 수 있습니다.")]
+    for r2 in rows2:
+        ws2.append(list(r2))
+    for row in ws2.iter_rows():
+        for c in row:
+            c.font, c.alignment = Font(name="Arial", size=10, bold=c.column == 1), Alignment(wrap_text=True, vertical="top")
+    ws2.column_dimensions["A"].width, ws2.column_dimensions["B"].width = 34, 90
+    wb.save(xlsx)
+    if carried:
+        say(f"  사람 확인 칸: 이전 파일에서 {carried}문장을 옮김(번역이 바뀐 문장은 비움)")
     wl(W / "out/7_translation.jsonl", [{"id": r["id"], "en": r["en"], "mt": r["mt"], "status": r["status"], "edit": r.get("edit", "")} for r in final])
     wl(W / "out/6_final.jsonl", final)
 
@@ -864,6 +928,8 @@ def stage_output(W: Path, conf, items, final, flags, tri: dict, noj, miss):
     (W / "out/7_정해야_할_것.md").write_text("\n".join(lines), encoding="utf-8")
     summary = {"sentences": len(final), "flagged": len(flags), "selected": sum(1 for t in tri.values() if t.get("fix")) if tri else len(flags),
                "status": dict(st), "unjudged": len(noj), "untranslated": len(miss)}
+    summary["human_check"] = {"where": "7_번역본.xlsx의 J·K 칸(소속별), 집계는 '확인 범위' 시트",
+                              "carried_over": carried}
     if any(r.get("edit") for r in final):
         summary["edit"] = dict(Counter(r["edit"] for r in final if r.get("edit")))
     (W / "out/7_요약.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")

@@ -219,3 +219,22 @@ def test_gatsby_policy_v1_only_changes_the_decided_lines(tmp_path):
         assert "닉: 톰·데이지에게는 반말" in diff[0][1] and "머틀: 캐서린에게 반말, 톰·윌슨과" in diff[1][1]
     pol = (tmp_path / "v1/policy_translate.txt").read_text(encoding="utf-8")
     assert 'old sport는 언제나 "친구"' in pol and "부엉이 눈" in pol
+
+
+def test_human_check_columns_survive_a_rerun(tmp_path):
+    from openpyxl import load_workbook
+    W = _work(tmp_path)
+    api = PL.FakeAPI()
+    PL.run(W, ["I"], limit=40, mt_kind="fake", client=api)
+    x = W / "out/7_번역본.xlsx"
+    wb = load_workbook(x); ws = wb["번역본"]
+    assert [c.value for c in ws[1]][-3:] == PL.HUMAN_COLS and all(ws.cell(2, c).value is None for c in (10, 11, 12))
+    cov = {r[0]: r[1] for r in wb["확인 범위"].iter_rows(values_only=True)}
+    assert cov["문장 수"] == 108 and cov["사람이 확인한 문장 — BridgeCore"].startswith("=COUNTA(번역본!$J$2:$J$109)")
+    ws["J2"], ws["K3"], ws["L3"] = "확인함", "수정함", "호칭 고침"
+    ws["J4"], ws["D4"] = "확인함", "사람이 본 뒤에 달라진 번역"            # 번역이 달라진 문장의 확인은 버려야 한다
+    wb.save(x)
+    s = PL.run(W, ["I"], limit=40, mt_kind="fake", client=api)
+    ws = load_workbook(x)["번역본"]
+    assert ws["J2"].value == "확인함" and ws["K3"].value == "수정함" and ws["L3"].value == "호칭 고침" and ws["J4"].value is None
+    assert s["human_check"]["carried_over"] == 2
